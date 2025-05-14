@@ -14,6 +14,7 @@ import com.tb.pro.common.Constant;
 import com.tb.pro.main.OfficeListPanel;
 import com.tb.pro.main.TestFileDBListPanel;
 import com.tb.pro.main.UserListPanel;
+import com.tb.pro.main.sys.MainViewPanel;
 import com.tb.pro.utils.JTreeBean;
 import com.tb.pro.utils.JTreeUtils;
 
@@ -42,16 +43,18 @@ public class menuPanel extends BasePanel{
 			//文件数据库示例
 			jTreeUtils.putItem("文件数据库测试", "", "",  
 					new JTreeUtils()
-					.putItem("列表测试",TestFileDBListPanel.pannelNameFinal, null)
+					.putItem("列表测试",TestFileDBListPanel.class.getName(), null)
 					.getJTreeBeans());
 			//将面板加入到右侧内容面板中
 			new TestFileDBListPanel(main.rightPanel).addToParent();
 		}else {
 			//正常mysql数据库示例
-			jTreeUtils.putItem("系统管理", "sysmanager", ""
+			jTreeUtils
+			.putItem("首页", MainViewPanel.class.getName(), null)
+			.putItem("系统管理", "sysmanager", ""
 					, new JTreeUtils()
-					.putItem("用户管理", UserListPanel.pannelName, null)
-					.putItem("机构管理", OfficeListPanel.pannelName, null)
+					.putItem("用户管理", UserListPanel.class.getName(), null)
+					.putItem("机构管理", OfficeListPanel.class.getName(), null)
 					.getJTreeBeans())
 			.putItem("商品管理", "goodsmanager", ""
 					, new JTreeUtils()
@@ -60,6 +63,7 @@ public class menuPanel extends BasePanel{
 					.getJTreeBeans());
 
 			//将面板加入到右侧内容面板中
+			new MainViewPanel(main.rightPanel).addToParent();
 			new UserListPanel(main.rightPanel).addToParent();
 			new OfficeListPanel(main.rightPanel).addToParent();
 		}

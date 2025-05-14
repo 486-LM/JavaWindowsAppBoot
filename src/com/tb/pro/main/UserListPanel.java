@@ -8,6 +8,7 @@ import java.util.Map;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 
+import com.tb.pro.common.BaseFormPanel;
 import com.tb.pro.common.BasePanel;
 import com.tb.pro.common.BaseQueryPanel;
 import com.tb.pro.common.BaseTablePanel;
@@ -23,9 +24,6 @@ import com.tb.pro.utils.JTableUtils;
 public class UserListPanel extends BasePanel{
 	
 	private UserDao userDao = new UserDao();
-
-	//面板名称
-	public final static String pannelName = UserListPanel.class.getName();
 	
 	public UserListPanel(Object parent) {
 		super(parent);
@@ -54,7 +52,7 @@ public class UserListPanel extends BasePanel{
 			}
 
 			@Override
-			protected BasePanel addButtonClick(BasePanel addFormPanel) {
+			protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
 				
 				//弹出表单
 				if (addFormPanel == null) {

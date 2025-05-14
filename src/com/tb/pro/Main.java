@@ -87,8 +87,12 @@ public class Main extends JFrame{
 			
 			loginFormPanel.loginSuccess = true;
 		}else {
-			//显示登录界面
-			loginFormPanel.dialog();
+			if (false) {
+				//显示登录界面
+				loginFormPanel.dialog();
+			}else {
+				loginFormPanel.loginSuccess = true;
+			}
 		}
 
 		if (loginFormPanel.loginSuccess) {

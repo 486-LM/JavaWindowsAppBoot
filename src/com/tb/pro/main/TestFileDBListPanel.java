@@ -8,6 +8,7 @@ import java.util.Map;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 
+import com.tb.pro.common.BaseFormPanel;
 import com.tb.pro.common.BasePanel;
 import com.tb.pro.common.BaseQueryPanel;
 import com.tb.pro.common.BaseTablePanel;
@@ -23,9 +24,6 @@ import com.tb.pro.utils.JTableUtils;
 public class TestFileDBListPanel extends BasePanel{
 	
 	private TestFileDao testFileDao = new TestFileDao();
-
-	//面板名称
-	public final static String pannelNameFinal = TestFileDBListPanel.class.getName();
 	
 	public TestFileDBListPanel(Object parent) {
 		super(parent);
@@ -51,7 +49,7 @@ public class TestFileDBListPanel extends BasePanel{
 			}
 
 			@Override
-			protected BasePanel addButtonClick(BasePanel addFormPanel) {
+			protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
 				
 				if (addFormPanel == null) {
 					addFormPanel = new OfficeFormPanel(TestFileDBListPanel.this);
@@ -122,11 +120,5 @@ public class TestFileDBListPanel extends BasePanel{
 		
 		return jPanel;
 	}
-
-	@Override
-	protected String getName() {
-		return pannelNameFinal;
-	}
-	
 	
 }

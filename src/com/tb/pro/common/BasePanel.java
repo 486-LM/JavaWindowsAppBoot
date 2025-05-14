@@ -108,8 +108,10 @@ public abstract class BasePanel extends BaseDialog{
 	 */
 	public BasePanel addToParent() {
 		if (this instanceof BasePanel && parent instanceof BasePanel) {
-			((BasePanel)parent).setComponent(getName(), this);
-			((BasePanel)parent).getPanel().add(getPanel());
+			BasePanel basePanel = (BasePanel)parent;
+			basePanel.setComponent(this.getClass().getName(), this);
+			basePanel.getPanel().add(getPanel());
+			basePanel.getPanel().repaint();
 		}
 		return this;
 	}
@@ -188,10 +190,6 @@ public abstract class BasePanel extends BaseDialog{
 	 * 需要自定义重置大小，例如刷新面板里面的元素什么大小的
 	 */
 	protected void resize() {};
-	/**
-	 * pannel名称
-	 */
-	protected String getName() {return "默认面板名称";};
 	/**
 	 * 所有监听事件
 	 */

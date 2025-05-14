@@ -119,8 +119,8 @@ public abstract class BaseFormPanel extends BasePanel{
 		};
 		
 		itemPanel.setBorder();
-		formPanel.jPanel.repaint();
 		formPanel.jPanel.add(itemPanel.getPanel());
+		formPanel.jPanel.repaint();
 		
 	}
 	
@@ -154,6 +154,7 @@ public abstract class BaseFormPanel extends BasePanel{
 		
 		jPanel.add(formPanel.getPanel(),BorderLayout.CENTER);
 		jPanel.add(buttonPanel.getPanel(),BorderLayout.SOUTH);
+		jPanel.repaint();
 	}
 	/**
 	 * 新增的业务逻辑实现
@@ -173,12 +174,12 @@ public abstract class BaseFormPanel extends BasePanel{
 	/**
 	 * 清空输入
 	 */
-	private void clearForm() {
+	public void clearForm() {
 		
 		for(String name : formComponentNames) {
 			
-			JTextField tf = (JTextField) getComponent(name+"TextField");
-			tf.setText("");
+			CommonTextField tf = (CommonTextField) getComponent(name+"TextField");
+			tf.gettField().setText("");
 		}
 		
 	}

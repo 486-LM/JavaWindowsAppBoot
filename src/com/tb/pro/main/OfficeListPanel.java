@@ -8,6 +8,7 @@ import java.util.Map;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 
+import com.tb.pro.common.BaseFormPanel;
 import com.tb.pro.common.BasePanel;
 import com.tb.pro.common.BaseQueryPanel;
 import com.tb.pro.common.BaseTablePanel;
@@ -22,8 +23,6 @@ import com.tb.pro.utils.JTableUtils;
 public class OfficeListPanel extends BasePanel{
 	
 	private OfficeDao officeDao = new OfficeDao();
-	//面板名称
-	public final static String pannelName = OfficeListPanel.class.getName();
 	
 	public OfficeListPanel(Object parent) {
 		super(parent);
@@ -49,7 +48,7 @@ public class OfficeListPanel extends BasePanel{
 			}
 
 			@Override
-			protected BasePanel addButtonClick(BasePanel addFormPanel) {
+			protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
 				
 				if (addFormPanel == null) {
 					addFormPanel = new OfficeFormPanel(OfficeListPanel.this);

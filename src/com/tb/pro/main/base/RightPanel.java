@@ -33,24 +33,17 @@ public class RightPanel extends BasePanel{
 	protected void addCompont() {
 		
 		/*
-		 * if (Constant.DB.beFileDB()) {
-		 * 
-		 * TestFileDBListPanel testFileDBListPanel = new TestFileDBListPanel(this);
-		 * setComponent(TestFileDBListPanel.pannelName, testFileDBListPanel); JPanel
-		 * tfdPanel = testFileDBListPanel.getPanel(); jPanel.add(tfdPanel);
-		 * 
-		 * }else {
-		 * 
-		 * UserListPanel userListPanel = new UserListPanel(this);
-		 * setComponent(UserListPanel.pannelName, userListPanel); JPanel ulPanel =
-		 * userListPanel.getPanel();
-		 * 
-		 * OfficeListPanel officeListPanel = new OfficeListPanel(this);
-		 * setComponent(OfficeListPanel.pannelName, officeListPanel); JPanel olPanel =
-		 * officeListPanel.getPanel();
-		 * 
-		 * jPanel.add(ulPanel); jPanel.add(olPanel); }
-		 */
+		UserListPanel UserListPanel = new UserListPanel(this);
+		setComponent("userListPanel", UserListPanel);
+		JPanel ulPanel = UserListPanel.getPanel();
+		
+		OfficeListPanel officeListPanel = new OfficeListPanel(this);
+		setComponent("officeListPanel", officeListPanel);
+		JPanel olPanel = officeListPanel.getPanel();
+
+		jPanel.add(ulPanel);
+		jPanel.add(olPanel);
+		*/
 
 		jPanel.repaint();
 	}

@@ -14,8 +14,6 @@ import com.tb.pro.dao.OfficeDao;
 public class OfficeFormPanel extends BaseFormPanel{
 	
 	private OfficeDao officeDao = new OfficeDao();
-	//面板名称
-	public final static String pannelName = OfficeFormPanel.class.getName();
 
 	public OfficeFormPanel(Object parent) {
 		super(parent);

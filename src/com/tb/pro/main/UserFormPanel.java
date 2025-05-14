@@ -16,9 +16,6 @@ public class UserFormPanel extends BaseFormPanel{
 	
 	private UserDao userDao = new UserDao();
 
-	//面板名称
-	public final static String pannelName = UserFormPanel.class.getName();
-
 	public UserFormPanel(Object parent) {
 		super(parent);
 		// TODO Auto-generated constructor stub

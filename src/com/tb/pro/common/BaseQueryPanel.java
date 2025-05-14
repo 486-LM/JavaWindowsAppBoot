@@ -110,7 +110,7 @@ public abstract class BaseQueryPanel extends BasePanel{
 	/**
 	 * 新增按钮
 	 */
-	protected BasePanel addButtonClick(BasePanel addFromPanel) { return null;};
+	protected BaseFormPanel addButtonClick(BaseFormPanel addFromPanel) { return null;};
 	
 	private void tAddComponent() {
 		
@@ -164,8 +164,10 @@ public abstract class BaseQueryPanel extends BasePanel{
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					
-					BasePanel addFormPanel = (BasePanel) getComponent("addFormPanel");
-					
+					BaseFormPanel addFormPanel = (BaseFormPanel) getComponent("addFormPanel");
+					if (addFormPanel != null) {
+						addFormPanel.clearForm();
+					}
 					addFormPanel = addButtonClick(addFormPanel);
 					
 					setComponent("addFormPanel", addFormPanel);
