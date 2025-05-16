@@ -3,9 +3,9 @@ package com.tb.pro.main;
 import java.sql.SQLException;
 import java.util.Map;
 
-import com.tb.pro.common.BaseFormPanel;
 import com.tb.pro.common.Constant;
 import com.tb.pro.dao.UserDao;
+import com.tb.pro.main.common.BaseFormPanel;
 
 /**
  * 用户表单
@@ -32,31 +32,48 @@ public class UserFormPanel extends BaseFormPanel{
 	}
 
 	@Override
-	protected int insertData(Map<String, Object> parameters) throws SQLException {
+	protected int insertData(Map<String, Object> parameters){
 		
 		String name = (String) parameters.get("name");
 		String loginName = (String) parameters.get("login_name");
 		String loginPwd = (String) parameters.get(Constant.LOGIN_PWD_CLOUMNNAME);
 		String id = (String) parameters.get("id");
 		
-		return userDao.insertUsers(id, name, loginName,loginPwd);
-		
+		try {
+			return userDao.insertUsers(id, name, loginName,loginPwd);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return 0;
 	}
 
 	@Override
-	protected int updateData(Map<String, Object> parameters) throws SQLException {
+	protected int updateData(Map<String, Object> parameters){
 		// TODO Auto-generated method stub
 		String name = (String) parameters.get("name");
 		String loginName = (String) parameters.get("login_name");
 		String loginPwd = (String) parameters.get(Constant.LOGIN_PWD_CLOUMNNAME);
 		String id = (String) parameters.get("id");
-		return userDao.updateUser(id, name, loginName,loginPwd);
+		try {
+			return userDao.updateUser(id, name, loginName,loginPwd);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return 0;
 	}
 	
 	@Override
-	protected Map<String, Object> getData(String id) throws SQLException {
+	protected Map<String, Object> getData(String id){
 		
-		Map<String, Object> bean = userDao.getUser(id);
+		Map<String, Object> bean = null;
+		try {
+			bean = userDao.getUser(id);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 		return bean;
 	}

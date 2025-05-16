@@ -1,4 +1,4 @@
-package com.tb.pro.common;
+package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
 import java.awt.event.WindowAdapter;

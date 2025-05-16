@@ -1,7 +1,6 @@
 package com.tb.pro.common.dbmodel;
 
 import com.tb.pro.common.Constant;
-import com.tb.pro.common.dbmodel.fileDBModel.FileDbBuild;
 import com.tb.pro.common.dbmodel.mysqlModel.JdbcBuild;
 import com.tb.pro.common.enums.EnumsDataBaseModel;
 
@@ -15,11 +14,7 @@ public class DBFactory {
 		if (Constant.DB.DB_TYPE.compareTo(EnumsDataBaseModel.MYSQL) == 0) {
 			return new JdbcBuild() {
 			};
-		}else if (Constant.DB.DB_TYPE.compareTo(EnumsDataBaseModel.FileDB) == 0) {
-			return new FileDbBuild() {
-				
-			};
-		};
+		}
 		
 		return null;
 	}

@@ -1,4 +1,4 @@
-package com.tb.pro.common;
+package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -21,6 +21,8 @@ import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.border.Border;
+
+import com.tb.pro.utils.LogUtils;
 
 public abstract class BaseTablePanel extends BasePanel{
 	
@@ -69,18 +71,22 @@ public abstract class BaseTablePanel extends BasePanel{
 		addListener();
 		
 		tAddComponent();
-		if (UserUtils.isAdmin()) {
-			tTableListener();
-		}
+		tTableListener();
+		/*if (UserUtils.isAdmin()) {
+		}*/
 
 		return jPanel;
 	};
 	/**
 	 * 重新加载table数据
 	 */
+	@Override
 	public JPanel reloadData() {
 
 		JTable jTable = getDataTable();
+		if (jTable == null) {
+			LogUtils.error("未获取到数据表格pannel实例", this.getClass());
+		}
 		setComponent("jTable", jTable);
 		
 		JScrollPane jScrollPane = (JScrollPane)getComponent("jScrollPane");
@@ -137,8 +143,11 @@ public abstract class BaseTablePanel extends BasePanel{
 		try {
 			jTable = getDataTable();
 		} catch (Exception e) {
-			showMessage(e.getLocalizedMessage());
+			LogUtils.error("表格组件创建失败", this.getClass(),e);
 			return;
+		}
+		if (jTable == null) {
+			LogUtils.error("表格组件创建失败", this.getClass());
 		}
 		setComponent("jTable", jTable);
 		
@@ -151,6 +160,9 @@ public abstract class BaseTablePanel extends BasePanel{
 	private void tTableListener() {
 		
 		JTable jTable = (JTable) getComponent("jTable");
+		if (jTable == null) {
+			return;
+		}
 		jTable.addMouseListener(new MouseAdapter() {
 
 			@Override

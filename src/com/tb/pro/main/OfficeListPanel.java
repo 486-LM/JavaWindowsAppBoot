@@ -1,18 +1,17 @@
 package com.tb.pro.main;
 
-import java.awt.BorderLayout;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.JPanel;
 import javax.swing.JTable;
 
-import com.tb.pro.common.BaseFormPanel;
-import com.tb.pro.common.BasePanel;
-import com.tb.pro.common.BaseQueryPanel;
-import com.tb.pro.common.BaseTablePanel;
 import com.tb.pro.dao.OfficeDao;
+import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.common.BaseListPanel;
+import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.common.BaseQueryPanel;
+import com.tb.pro.main.common.BaseTablePanel;
 import com.tb.pro.utils.JTableUtils;
 
 /**
@@ -20,7 +19,7 @@ import com.tb.pro.utils.JTableUtils;
  * @author tb
  *
  */
-public class OfficeListPanel extends BasePanel{
+public class OfficeListPanel extends BaseListPanel{
 	
 	private OfficeDao officeDao = new OfficeDao();
 	
@@ -29,36 +28,32 @@ public class OfficeListPanel extends BasePanel{
 	}
 
 	@Override
-	protected void init() {
-		
-		jPanel.setLayout(new BorderLayout());
-		
+	protected BaseQueryPanel createQueryPanel(Object parent) {
+		//query panel
+		return new BaseQueryPanel(this) {
+					
+					@Override
+					protected void addCompont() {
+						// TODO Auto-generated method stub
+						addTextFieldComponent("name", "机构名");
+					}
+
+					@Override
+					protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
+						
+						if (addFormPanel == null) {
+							addFormPanel = new OfficeFormPanel(OfficeListPanel.this);
+						}
+						dialogOpen("新增机构", 510, 500, addFormPanel);
+						
+						return addFormPanel;
+					}
+				};
 	}
 
 	@Override
-	protected void addCompont() {
-		
-		//query panel
-		BaseQueryPanel queryPanel = new BaseQueryPanel(this) {
-			
-			@Override
-			protected void addCompont() {
-				// TODO Auto-generated method stub
-				addTextFieldComponent("name", "机构名");
-			}
-
-			@Override
-			protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
-				
-				if (addFormPanel == null) {
-					addFormPanel = new OfficeFormPanel(OfficeListPanel.this);
-				}
-				dialogOpen("新增机构", 510, 500, addFormPanel);
-				
-				return addFormPanel;
-			}
-		};
-		BaseTablePanel tablePanel = new BaseTablePanel(this) {
+	protected BaseTablePanel createTablePanel(Object parent) {
+		return new BaseTablePanel(this) {
 
 			@Override
 			protected JTable getDataTable() {
@@ -100,20 +95,7 @@ public class OfficeListPanel extends BasePanel{
 				return updateFormPanel;
 			}
 		};
-		
-		jPanel.add(queryPanel.getPanel(),BorderLayout.NORTH);
-		jPanel.add(tablePanel.getPanel(),BorderLayout.CENTER);
-		
-		setComponent("queryPanel", queryPanel);
-		setComponent("tablePanel", tablePanel);
 	}
-
-	@Override
-	public JPanel reloadData() {
-		
-		BaseTablePanel tablePanel = (BaseTablePanel) getComponent("tablePanel");
-		tablePanel.reloadData(parameters);
-		
-		return jPanel;
-	}
+	
+	
 }

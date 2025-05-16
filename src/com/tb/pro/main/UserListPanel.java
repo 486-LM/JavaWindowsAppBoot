@@ -1,19 +1,17 @@
 package com.tb.pro.main;
 
-import java.awt.BorderLayout;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.JPanel;
 import javax.swing.JTable;
 
-import com.tb.pro.common.BaseFormPanel;
-import com.tb.pro.common.BasePanel;
-import com.tb.pro.common.BaseQueryPanel;
-import com.tb.pro.common.BaseTablePanel;
-import com.tb.pro.common.UserUtils;
 import com.tb.pro.dao.UserDao;
+import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.common.BaseListPanel;
+import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.common.BaseQueryPanel;
+import com.tb.pro.main.common.BaseTablePanel;
 import com.tb.pro.utils.JTableUtils;
 
 /**
@@ -21,7 +19,7 @@ import com.tb.pro.utils.JTableUtils;
  * @author tb
  *
  */
-public class UserListPanel extends BasePanel{
+public class UserListPanel extends BaseListPanel{
 	
 	private UserDao userDao = new UserDao();
 	
@@ -30,18 +28,10 @@ public class UserListPanel extends BasePanel{
 		// TODO Auto-generated constructor stub
 	}
 
+	
 	@Override
-	protected void init() {
-		
-		jPanel.setLayout(new BorderLayout());
-		
-	}
-
-	@Override
-	protected void addCompont() {
-		
-		//query panel
-		BaseQueryPanel queryPanel = new BaseQueryPanel(this) {
+	protected BaseQueryPanel createQueryPanel(Object parent) {
+		return new BaseQueryPanel(this) {
 			
 			@Override
 			protected void addCompont() {
@@ -63,7 +53,13 @@ public class UserListPanel extends BasePanel{
 				return addFormPanel;
 			}
 		};
-		BaseTablePanel tablePanel = new BaseTablePanel(this) {
+	}
+
+
+	@Override
+	protected BaseTablePanel createTablePanel(Object parent) {
+		
+		return new BaseTablePanel(this) {
 
 			@Override
 			protected JTable getDataTable() {
@@ -110,23 +106,6 @@ public class UserListPanel extends BasePanel{
 			}
 		};
 
-		if (!UserUtils.isAdmin()) {
-			//非超级管理员，不可添加用户信息
-			queryPanel.setShowAddButton(false);
-		}
-		jPanel.add(queryPanel.getPanel(),BorderLayout.NORTH);
-		jPanel.add(tablePanel.getPanel(),BorderLayout.CENTER);
-		
-		setComponent("queryPanel", queryPanel);
-		setComponent("tablePanel", tablePanel);
 	}
 
-	@Override
-	public JPanel reloadData() {
-		
-		BaseTablePanel tablePanel = (BaseTablePanel) getComponent("tablePanel");
-		tablePanel.reloadData(parameters);
-		
-		return jPanel;
-	}
 }

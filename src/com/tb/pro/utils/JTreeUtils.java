@@ -6,8 +6,6 @@ import java.util.List;
 import javax.swing.JTree;
 import javax.swing.tree.DefaultTreeModel;
 
-import com.tb.pro.common.BasePanel;
-
 public class JTreeUtils {
 	
 	private List<JTreeBean> treeDatas = new ArrayList<JTreeBean>();

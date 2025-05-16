@@ -2,7 +2,8 @@ package com.tb.pro.common.enums;
 
 public enum EnumsDataBaseModel {
 	MYSQL("mysql","mysql"),
-	FileDB("fileDB","文件保存形式");
+	FileDB("fileDB","pgsql"),
+	pgsql("pgsql","pgsql");
 	
 	public String model;
 	

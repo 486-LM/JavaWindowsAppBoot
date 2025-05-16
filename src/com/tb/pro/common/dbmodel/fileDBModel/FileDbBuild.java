@@ -3,16 +3,14 @@ package com.tb.pro.common.dbmodel.fileDBModel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Vector;
 
 import com.coolsn.modules.tb.fileDB.DBHandle;
 import com.coolsn.modules.tb.fileDB.DBTableHandle;
-import com.tb.pro.common.dbmodel.DBBuildImpl;
 import com.tb.pro.common.tbToolsCommonResult.TbToolsCommonResult;
 
 import net.sf.json.JSONObject;
 
-public abstract class FileDbBuild implements DBBuildImpl{
+public class FileDbBuild{
 	
 	public static DBHandle dbHandle = null;
 	
@@ -23,18 +21,41 @@ public abstract class FileDbBuild implements DBBuildImpl{
 	}
 
 	/**
-	 * params
-	 * int idnex,String column,Object value
+	 * 插入
+	 * @param tableName 表名
+	 * @param columns 列名
+	 * @param values 列值
+	 * @return
 	 */
-	@Override
-	public TbToolsCommonResult<Integer> getupdate(String tableName, Object... params) {
+	public TbToolsCommonResult<Integer> add(String tableName,String[] columns,Object...values) {
 
 		TbToolsCommonResult<Integer> tbToolsCommonResult = new TbToolsCommonResult<Integer>();
 		
 		try {
 
 			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
-			dbTableHandle.updateValue((int)params[0], params[1].toString(), params[2]);
+			dbTableHandle.addRow(columns, values);
+			
+			return tbToolsCommonResult.success(null);
+		} catch (Exception e) {
+			return tbToolsCommonResult.error(e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * 更新值
+	 * @param tableName 表名
+	 * @param rows 行数据列表
+	 * @return
+	 */
+	public TbToolsCommonResult<Integer> update(String tableName,List<JSONObject> rows) {
+
+		TbToolsCommonResult<Integer> tbToolsCommonResult = new TbToolsCommonResult<Integer>();
+		
+		try {
+
+			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
+			dbTableHandle.setRows(rows);
 			
 			return tbToolsCommonResult.success(null);
 		} catch (Exception e) {
@@ -42,14 +63,13 @@ public abstract class FileDbBuild implements DBBuildImpl{
 		}
 	}
 
-	@Override
-	public TbToolsCommonResult<Map<String, Object>> getForMap(String tableName, Object... params) {
+	public TbToolsCommonResult<Map<String, Object>> get(String tableName, String columnName,String queryValue) {
 		
 		TbToolsCommonResult<Map<String, Object>> tbToolsCommonResult = new TbToolsCommonResult<Map<String, Object>>();
 		
 		try {
 			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
-			JSONObject jsonObject = dbTableHandle.find(params[1].toString(), params[2].toString());
+			JSONObject jsonObject = dbTableHandle.find(columnName,queryValue);
 			return tbToolsCommonResult.success(jsonObject);
 		} catch (Exception e) {
 			return tbToolsCommonResult.error(e.getLocalizedMessage());
@@ -59,8 +79,7 @@ public abstract class FileDbBuild implements DBBuildImpl{
 		
 	}
 
-	@Override
-	public TbToolsCommonResult<List<Map<String, Object>>> findAllList(String tableName, Object... params) {
+	public TbToolsCommonResult<List<Map<String, Object>>> findAllList(String tableName,Map<String, String> querys) {
 		
 		TbToolsCommonResult<List<Map<String, Object>>> tbToolsCommonResult = new TbToolsCommonResult<List<Map<String, Object>>>();
 		
@@ -77,35 +96,9 @@ public abstract class FileDbBuild implements DBBuildImpl{
 			return tbToolsCommonResult.success(resList);
 			
 		} catch (Exception e) {
-			return tbToolsCommonResult.error(e.getLocalizedMessage());
+			return tbToolsCommonResult.error(e.getLocalizedMessage(),e);
 		}
 		
 	}
-
-	@Override
-	public TbToolsCommonResult<Boolean> findAllBoolean(String sql, Object... params) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public TbToolsCommonResult<Boolean> updateAllForBoolean(String sql, Object... params) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public TbToolsCommonResult<Vector<Object>> findNames(String sql, Object... params) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public TbToolsCommonResult<Vector<Vector<Object>>> findData(String sql, Object... params) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	
 	
 }

@@ -4,7 +4,7 @@ import java.awt.BorderLayout;
 
 import javax.swing.JFrame;
 
-import com.tb.pro.common.BasePanel;
+import com.tb.pro.main.common.BasePanel;
 
 /**
  * 左侧菜单窗口

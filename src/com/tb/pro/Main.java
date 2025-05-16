@@ -9,6 +9,7 @@ import java.awt.event.WindowEvent;
 import javax.swing.JFrame;
 
 import com.tb.pro.common.Constant;
+import com.tb.pro.main.base.BottomPanel;
 import com.tb.pro.main.base.LeftPanel;
 import com.tb.pro.main.base.RightPanel;
 import com.tb.pro.main.base.TopPanel;
@@ -27,13 +28,13 @@ public class Main extends JFrame{
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	
 	private int mainSizeHeight=850;
 	private int mainSizeWidth=820;
 	
 	public TopPanel topPanel;
 	public LeftPanel leftPanel;
 	public RightPanel rightPanel;
+	public BottomPanel bottomPanel;
 	public LoginFormPanel loginFormPanel;
 	
 	public Main(String title) {
@@ -100,10 +101,12 @@ public class Main extends JFrame{
 			topPanel = new TopPanel(this);
 			leftPanel = new LeftPanel(this);
 			rightPanel= new RightPanel(this);
+			bottomPanel = new BottomPanel(this);
 			
 			this.add(topPanel.getPanel(),BorderLayout.NORTH);
 			this.add(leftPanel.getPanel(),BorderLayout.WEST);
 			this.add(rightPanel.getPanel(), BorderLayout.CENTER);
+			this.add(bottomPanel.getPanel(), BorderLayout.SOUTH);
 			
 		}
 	}

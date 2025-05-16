@@ -121,7 +121,7 @@ public abstract class JdbcBuild implements DBBuildImpl {
 		TbToolsCommonResult<List<Map<String, Object>>> tbToolsCommonResult = new TbToolsCommonResult<List<Map<String, Object>>>();
 		
 		Log log = new Log("取列表");
-		log.append("db sql : "+sql+" , params : "+JSONArray.fromObject(params));
+		log.append("db sql : "+sql+" , params : "+params);
 		
 		List<Object> qList = new ArrayList<Object>();
 		for(Object param : params) {
@@ -132,7 +132,7 @@ public abstract class JdbcBuild implements DBBuildImpl {
 			
 		}
 		params = qList.toArray();
-		log.append("db sql deled : "+sql+" , params : "+JSONArray.fromObject(params));
+		log.append("db sql deled : "+sql);
 		Connection conn = null;
 		List<Map<String, Object>> list = new ArrayList<Map<String, Object>>();
 		try {

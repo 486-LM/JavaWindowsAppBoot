@@ -3,11 +3,13 @@ package com.tb.pro.main.base;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 
-import com.tb.pro.common.BasePanel;
+import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.utils.JButtonUtils;
 
 /**
@@ -32,10 +34,12 @@ public class TopPanel extends BasePanel{
 	protected void addCompont() {
 		
 		JButton fileButton = JButtonUtils.getButton("文件", Color.LIGHT_GRAY);
-		
 		this.jPanel.add(fileButton);
-		
 		setComponent("fileButton", fileButton);
+		
+		JButton logButton = JButtonUtils.getButton("日志", Color.LIGHT_GRAY);
+		this.jPanel.add(fileButton);
+		setComponent("logButton", logButton);
 	}
 
 	@Override
@@ -47,9 +51,12 @@ public class TopPanel extends BasePanel{
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				
-				showMessage("这个只是放在这里而已=-=");
-				
+				JFileChooser fileChooser = new JFileChooser();
+                int returnValue = fileChooser.showOpenDialog(null); // 显示文件选择对话框
+                if (returnValue == JFileChooser.APPROVE_OPTION) {
+                    File selectedFile = fileChooser.getSelectedFile();
+                    showMessage("Selected file: " + selectedFile.getAbsolutePath());
+                }
 			}
 		});
 	}

@@ -1,4 +1,4 @@
-package com.tb.pro.common;
+package com.tb.pro.main.common;
 
 import java.awt.FlowLayout;
 import java.util.HashMap;
@@ -7,6 +7,10 @@ import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
+
+import com.tb.pro.Main;
+import com.tb.pro.main.common.enums.EnumsComponentsNameSuffix;
+import com.tb.pro.utils.LogUtils;
 
 import net.sf.json.JSONObject;
 
@@ -25,8 +29,10 @@ public abstract class BasePanel extends BaseDialog{
 	protected JPanel jPanel;
 	public Object parent;//父级窗口对象
 	protected Map<String,Object> parameters = new HashMap<String,Object>();//请求参数
-	
-	protected Map<String,Object> components = new HashMap<String,Object>();
+	/**
+	 * 所有的pannel实例
+	 */
+	protected Map<String,Object> components = new HashMap<>();
 	/**
 	 * @param parent panel的父级窗口对象
 	 * @param x panel位置的起点x坐标
@@ -121,14 +127,38 @@ public abstract class BasePanel extends BaseDialog{
 	 * @param component 控件对象
 	 */
 	public void setComponent(String name,Object component) {
-		this.components.put(name, component);
+		LogUtils.log("生成新的组件对象："+name+" \r\n\t\t\t所属 "+this.getClass().getName(),this.getClass());
+		components.put(name, component);
+	}
+	/**
+	 * 放入控件对象
+	 * @param name 控件命名
+	 * @param component 控件对象
+	 */
+	public void setComponent(String name,EnumsComponentsNameSuffix enumsComponentsNameSuffix,Object component) {
+		name = name+"_"+enumsComponentsNameSuffix.nameSuffix;
+		setComponent(name, component);
+	}
+	
+	/**
+	 * 获取控件对象
+	 * @param name 控件命名
+	 */
+	public  Object getComponent(String name,EnumsComponentsNameSuffix enumsComponentsNameSuffix) {
+		name = name+"_"+enumsComponentsNameSuffix.nameSuffix;
+		return getComponent(name);
 	}
 	/**
 	 * 获取控件对象
 	 * @param name 控件命名
 	 */
 	public  Object getComponent(String name) {
-		return this.components.get(name);
+		LogUtils.log("获取组件对象："+name+" \r\n\t\t\t从 ["+this.getClass().getName()+"]",this.getClass());
+		if (!components.containsKey(name)) {
+			LogUtils.log("未找到"+name+"的组件，【类型["+this.getClass().getName()+"]】",this.getClass());
+			return null;
+		}
+		return components.get(name);
 	}
 	/**
 	 * 重置请求参数
@@ -168,14 +198,54 @@ public abstract class BasePanel extends BaseDialog{
 	 */
 	public JPanel reloadData(Map<String,Object> parameters) {
 		
-		System.out.println(this.getClass().getName()+" reloadData parameters is :"+JSONObject.fromObject(parameters));
+		LogUtils.log(this.getClass().getName()+" reloadData parameters is :"+JSONObject.fromObject(parameters),this.getClass());
 		
 		this.parameters = parameters;
+		
+		BaseTablePanel tablePanel = (BaseTablePanel) getComponent("tablePanel");
+		if (tablePanel != null) {
+			tablePanel.reloadData(parameters);
+		}
 		
 		reloadData();
 		
 		return jPanel;
 	};
+	
+	/**
+	 * 获取main
+	 * @return
+	 */
+	public Main getMainPanel() {
+		Object thisObject = this;
+		while (!thisObject.getClass().getName().startsWith(Main.class.getName())) {
+			thisObject = ((BasePanel)thisObject).parent;
+		}
+		return (Main)thisObject;
+	}
+
+	/**
+	 * 获取当前pannel的子顶级
+	 * @return
+	 */
+	public BaseFormPanel getFormPanel() {
+		Object thisObject = this;
+		while (!(thisObject instanceof BaseFormPanel)) {
+			thisObject = ((BasePanel)thisObject).parent;
+		}
+		return (BaseFormPanel)thisObject;
+	}
+	/**
+	 * 获取当前pannel的子顶级
+	 * @return
+	 */
+	public BaseListPanel getListPanel() {
+		Object thisObject = this;
+		while (!(thisObject instanceof BaseListPanel)) {
+			thisObject = ((BasePanel)thisObject).parent;
+		}
+		return (BaseListPanel)thisObject;
+	}
 	
 	/**
 	 * panel初始化

@@ -1,27 +1,27 @@
 package com.tb.pro.main;
 
-import java.awt.BorderLayout;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.JPanel;
 import javax.swing.JTable;
 
-import com.tb.pro.common.BaseFormPanel;
-import com.tb.pro.common.BasePanel;
-import com.tb.pro.common.BaseQueryPanel;
-import com.tb.pro.common.BaseTablePanel;
 import com.tb.pro.common.tbToolsCommonResult.TbToolsCommonResult;
 import com.tb.pro.dao.TestFileDao;
+import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.common.BaseListPanel;
+import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.common.BaseQueryPanel;
+import com.tb.pro.main.common.BaseTablePanel;
 import com.tb.pro.utils.JTableUtils;
+import com.tb.pro.utils.LogUtils;
 
 /**
  * 机构列表
  * @author tb
  *
  */
-public class TestFileDBListPanel extends BasePanel{
+public class TestFileDBListPanel extends BaseListPanel{
 	
 	private TestFileDao testFileDao = new TestFileDao();
 	
@@ -30,17 +30,8 @@ public class TestFileDBListPanel extends BasePanel{
 	}
 
 	@Override
-	protected void init() {
-		
-		jPanel.setLayout(new BorderLayout());
-		
-	}
-
-	@Override
-	protected void addCompont() {
-		
-		//query panel
-		BaseQueryPanel queryPanel = new BaseQueryPanel(this) {
+	protected BaseQueryPanel createQueryPanel(Object parent) {
+		return new BaseQueryPanel(this) {
 			
 			@Override
 			protected void addCompont() {
@@ -59,7 +50,11 @@ public class TestFileDBListPanel extends BasePanel{
 				return addFormPanel;
 			}
 		};
-		BaseTablePanel tablePanel = new BaseTablePanel(this) {
+	}
+
+	@Override
+	protected BaseTablePanel createTablePanel(Object parent) {
+		return new BaseTablePanel(this) {
 
 			@Override
 			protected JTable getDataTable() {
@@ -68,7 +63,7 @@ public class TestFileDBListPanel extends BasePanel{
 				
 				TbToolsCommonResult<List<Map<String, Object>>> datasResult = testFileDao.findList(name);
 				if (!datasResult.isSuccess()) {
-					showMessage(datasResult.getMessage());
+					LogUtils.error("获取文件数据库测试数据列表失败："+datasResult.getMessage(), this.getClass(),datasResult.getE());
 					return null;
 				}
 				JTable table = JTableUtils.getTable(new Object[] {"id","名称"}, new String[] {"id","name"},0, datasResult.getData(), width, height);
@@ -104,21 +99,6 @@ public class TestFileDBListPanel extends BasePanel{
 				return updateFormPanel;
 			}
 		};
-		
-		jPanel.add(queryPanel.getPanel(),BorderLayout.NORTH);
-		jPanel.add(tablePanel.getPanel(),BorderLayout.CENTER);
-		
-		setComponent("queryPanel", queryPanel);
-		setComponent("tablePanel", tablePanel);
-	}
-
-	@Override
-	public JPanel reloadData() {
-		
-		BaseTablePanel tablePanel = (BaseTablePanel) getComponent("tablePanel");
-		tablePanel.reloadData(parameters);
-		
-		return jPanel;
 	}
 	
 }

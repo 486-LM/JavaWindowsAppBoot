@@ -1,4 +1,4 @@
-package com.tb.pro.common;
+package com.tb.pro.main.common;
 
 import java.awt.Color;
 import java.awt.FlowLayout;

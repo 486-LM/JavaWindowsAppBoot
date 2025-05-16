@@ -17,12 +17,12 @@ import javax.swing.JTextField;
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.Logger;
 
-import com.tb.pro.common.BaseFormPanel;
-import com.tb.pro.common.BasePanel;
 import com.tb.pro.common.CommonTextField;
 import com.tb.pro.common.Constant;
 import com.tb.pro.common.UserUtils;
 import com.tb.pro.dao.UserDao;
+import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.utils.JButtonUtils;
 
 /**
@@ -173,24 +173,6 @@ public class LoginFormPanel extends BaseFormPanel{
 		
 		//showMessage("点击了关闭");
 		System.exit(0);
-	}
-
-	@Override
-	protected int insertData(Map<String, Object> parameters) throws SQLException {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	protected int updateData(Map<String, Object> parameters) throws SQLException {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	protected Map<String, Object> getData(String id) throws SQLException {
-
-		return null;
 	}
 
 	/**

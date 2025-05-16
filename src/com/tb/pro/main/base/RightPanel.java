@@ -8,7 +8,8 @@ import javax.swing.JPanel;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.tb.pro.common.BasePanel;
+import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.utils.LogUtils;
 
 /**
  * 右侧数据窗口
@@ -50,6 +51,8 @@ public class RightPanel extends BasePanel{
 
 	public void changePanel(String panelName) {
 		
+		LogUtils.log("切换数据面板："+panelName, this.getClass());
+		
 		if (StringUtils.isBlank(panelName)) {
 			showMessage("panelName 为空");
 			return;
@@ -79,18 +82,6 @@ public class RightPanel extends BasePanel{
 			}else panel.getPanel().setVisible(false);
 			
 		}
-
-		jPanel.repaint();
-	}
-
-	public void changePanel(String panelName,BasePanel panel) {
-		
-		if (StringUtils.isBlank(panelName)) {
-			showMessage("panelName 为空");
-			return;
-		}
-		setComponent(panelName, panel);
-		jPanel.add(panel.getPanel());
 
 		jPanel.repaint();
 	}
