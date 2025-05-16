@@ -9,6 +9,7 @@ import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 
+import com.tb.pro.Main;
 import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.utils.JButtonUtils;
 
@@ -38,7 +39,7 @@ public class TopPanel extends BasePanel{
 		setComponent("fileButton", fileButton);
 		
 		JButton logButton = JButtonUtils.getButton("日志", Color.LIGHT_GRAY);
-		this.jPanel.add(fileButton);
+		this.jPanel.add(logButton);
 		setComponent("logButton", logButton);
 	}
 
@@ -57,6 +58,16 @@ public class TopPanel extends BasePanel{
                     File selectedFile = fileChooser.getSelectedFile();
                     showMessage("Selected file: " + selectedFile.getAbsolutePath());
                 }
+			}
+		});
+		
+		JButton logButton = (JButton) getComponent("logButton");
+		
+		logButton.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				Main.logInfoPanel.jDialog.setVisible(true);
 			}
 		});
 	}

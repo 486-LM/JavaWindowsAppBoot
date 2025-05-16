@@ -14,6 +14,7 @@ import com.tb.pro.main.base.LeftPanel;
 import com.tb.pro.main.base.RightPanel;
 import com.tb.pro.main.base.TopPanel;
 import com.tb.pro.main.sys.FileDBInfoFormPanel;
+import com.tb.pro.main.sys.LogInfoPanel;
 import com.tb.pro.main.sys.LoginFormPanel;
 
 /**
@@ -36,6 +37,7 @@ public class Main extends JFrame{
 	public RightPanel rightPanel;
 	public BottomPanel bottomPanel;
 	public LoginFormPanel loginFormPanel;
+	public static LogInfoPanel logInfoPanel;
 	
 	public Main(String title) {
 		
@@ -78,6 +80,8 @@ public class Main extends JFrame{
 	}
 	
 	public void addComponents() {
+		
+		logInfoPanel = new LogInfoPanel(this);logInfoPanel.dialog();
 
 		loginFormPanel = new LoginFormPanel(this);
 		

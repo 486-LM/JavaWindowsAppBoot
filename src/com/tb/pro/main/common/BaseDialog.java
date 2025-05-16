@@ -42,11 +42,21 @@ public class BaseDialog {
 	 */
 	public BaseDialog dialogOpen(String name,int width,int height,BasePanel bp,boolean resizable) {
 		
+		dialogOpen(name, width, height, bp, resizable,true);
+		return this;
+	}
+	
+	/**
+	 * 弹窗信息
+	 * @param message
+	 */
+	public BaseDialog dialogOpen(String name,int width,int height,BasePanel bp,boolean resizable,boolean modal) {
+		
 		this.bp = bp;
 		
 		if (jDialog == null) {
 			
-			jDialog = new JDialog(new JFrame(),name, true);
+			jDialog = new JDialog(new JFrame(),name, modal);
 			
 		}
 		

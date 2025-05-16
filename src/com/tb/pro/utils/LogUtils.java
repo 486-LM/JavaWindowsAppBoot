@@ -1,23 +1,28 @@
 package com.tb.pro.utils;
 
+import java.awt.Color;
+
+import com.tb.pro.Main;
+
 public class LogUtils {
 
 	public static void error(String msg,Class<?> class1,Throwable e) {
 		
-		String hmsg ="\r\n>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>";
-		hmsg += "\r\n"+msg;
-		hmsg += "\r\n<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\r\n";
-		log(hmsg, class1,e);
+		Main.logInfoPanel.addLog(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",Color.red);
+		Main.logInfoPanel.addLog(msg,Color.red);
+		Main.logInfoPanel.addLog("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",Color.red);
+		
+		System.out.println(msg);
+		if (e != null) {
+			e.printStackTrace();
+		}
 		
 		
 	}
 	
 	public static void error(String msg,Class<?> class1) {
 		
-		String hmsg ="\r\n>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>";
-		hmsg += "\r\n"+msg;
-		hmsg += "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\r\n";
-		log(hmsg, class1);
+		error(msg, class1,null);
 		
 		
 	}
@@ -30,6 +35,7 @@ public class LogUtils {
 	
 	public static void log(String msg,Class<?> class1,Throwable e) {
 		
+		Main.logInfoPanel.addLog(msg,Color.black);
 		System.out.println(msg);
 		if (e != null) {
 			e.printStackTrace();
