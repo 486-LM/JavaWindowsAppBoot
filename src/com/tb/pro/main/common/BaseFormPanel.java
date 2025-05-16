@@ -29,6 +29,7 @@ import org.apache.log4j.Logger;
 
 import com.tb.pro.common.CommonTextField;
 import com.tb.pro.main.common.enums.EnumsComponentsNameSuffix;
+import com.tb.pro.utils.IdGenUtils;
 import com.tb.pro.utils.JButtonUtils;
 import com.tb.pro.utils.LogUtils;
 
@@ -279,7 +280,7 @@ public class BaseFormPanel extends BasePanel{
 				logger.info(objName+" query parameters is : "+parameters);
 				if (!parameters.containsKey("id")) {//新增
 					
-					parameters.put("id", UUID.randomUUID().toString().replaceAll("-", "").toLowerCase());
+					parameters.put("id", IdGenUtils.uuid());
 
 					if (insertData(parameters)>0) {
 						showMessage("添加数据成功");

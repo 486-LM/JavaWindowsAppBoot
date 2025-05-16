@@ -90,8 +90,8 @@ public abstract class BaseQueryPanel extends BasePanel{
 		
 		JLabel bl1=new JLabel(labelName);
 		
-		bl1.setFont(new Font("宋体",Font.BOLD,20));
-		bl1.setForeground(Color.blue);
+		bl1.setFont(new Font("宋体",Font.BOLD,15));
+		bl1.setForeground(Color.black);
 		setComponent(name+"Label", bl1);
 		
 		jPanel.add(bl1);

@@ -35,17 +35,16 @@ public class TestFileDBListPanel extends BaseListPanel{
 			
 			@Override
 			protected void addCompont() {
-				// TODO Auto-generated method stub
-				addTextFieldComponent("name", "测试文件数据库");
+				addTextFieldComponent("name", "名称");
 			}
 
 			@Override
 			protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
 				
 				if (addFormPanel == null) {
-					addFormPanel = new OfficeFormPanel(TestFileDBListPanel.this);
+					addFormPanel = new TestFileDBFormPanel(TestFileDBListPanel.this);
 				}
-				dialogOpen("新增机构", 510, 500, addFormPanel);
+				dialogOpen("新增数据", 510, 500, addFormPanel);
 				
 				return addFormPanel;
 			}
@@ -66,7 +65,7 @@ public class TestFileDBListPanel extends BaseListPanel{
 					LogUtils.error("获取文件数据库测试数据列表失败："+datasResult.getMessage(), this.getClass(),datasResult.getE());
 					return null;
 				}
-				JTable table = JTableUtils.getTable(new Object[] {"id","名称"}, new String[] {"id","name"},0, datasResult.getData(), width, height);
+				JTable table = JTableUtils.getTable(new Object[] {"id","名称","排序"}, new String[] {"id","name","sort"},0, datasResult.getData(), width, height);
 				
 				return table;
 				
@@ -77,7 +76,8 @@ public class TestFileDBListPanel extends BaseListPanel{
 			@Override
 			protected boolean deleteData(String id) {
 		        showMessage("删除id："+id);
-				return false;
+		        testFileDao.delete(id);
+				return true;
 			}
 			
 			@Override

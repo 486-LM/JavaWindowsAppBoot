@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.lang3.StringUtils;
+
 import com.coolsn.modules.tb.fileDB.DBHandle;
 import com.coolsn.modules.tb.fileDB.DBTableHandle;
 import com.tb.pro.common.tbToolsCommonResult.TbToolsCommonResult;
@@ -35,6 +37,35 @@ public class FileDbBuild{
 
 			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
 			dbTableHandle.addRow(columns, values);
+			dbHandle.commit();
+			return tbToolsCommonResult.success(null);
+		} catch (Exception e) {
+			return tbToolsCommonResult.error(e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * 删除
+	 * @param tableName 表名
+	 * @param id 索引
+	 * @return
+	 */
+	public TbToolsCommonResult<Integer> delete(String tableName,String id) {
+
+		TbToolsCommonResult<Integer> tbToolsCommonResult = new TbToolsCommonResult<Integer>();
+		
+		try {
+
+			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
+			List<JSONObject> rows = dbTableHandle.getRows();
+			for (int i = 0; i < rows.size(); i++) {
+				String dbid = rows.get(i).getString("id");
+				if (StringUtils.equals(dbid, id)) {
+					dbTableHandle.deleteRow(i);
+					break;
+				}
+			}
+			dbHandle.commit();
 			
 			return tbToolsCommonResult.success(null);
 		} catch (Exception e) {
@@ -56,6 +87,7 @@ public class FileDbBuild{
 
 			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
 			dbTableHandle.setRows(rows);
+			dbHandle.commit();
 			
 			return tbToolsCommonResult.success(null);
 		} catch (Exception e) {
@@ -70,6 +102,7 @@ public class FileDbBuild{
 		try {
 			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
 			JSONObject jsonObject = dbTableHandle.find(columnName,queryValue);
+			dbHandle.commit();
 			return tbToolsCommonResult.success(jsonObject);
 		} catch (Exception e) {
 			return tbToolsCommonResult.error(e.getLocalizedMessage());
@@ -93,12 +126,19 @@ public class FileDbBuild{
 					resList.add(item);
 				}
 			}
+			dbHandle.commit();
 			return tbToolsCommonResult.success(resList);
 			
 		} catch (Exception e) {
 			return tbToolsCommonResult.error(e.getLocalizedMessage(),e);
 		}
 		
+	}
+
+	public void insert(String tableName, String id, String name, String sort) {
+		DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
+		dbTableHandle.addRow(new String[] {"id","name","sort"}, id,name,sort);
+		dbHandle.commit();
 	}
 	
 }

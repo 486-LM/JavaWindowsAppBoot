@@ -7,7 +7,7 @@ public class Constant {
 	public static class DB{
 
 		//设置数据库类型 mysql/fileDB
-		public static final EnumsDataBaseModel DB_TYPE = EnumsDataBaseModel.MYSQL;
+		public static final EnumsDataBaseModel DB_TYPE = EnumsDataBaseModel.FileDB;
 		
 		public static boolean beFileDB() {
 			return EnumsDataBaseModel.FileDB.compareTo(DB_TYPE) == 0;

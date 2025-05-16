@@ -3,6 +3,7 @@ package com.tb.pro.common.dbmodel;
 import com.tb.pro.common.Constant;
 import com.tb.pro.common.dbmodel.mysqlModel.JdbcBuild;
 import com.tb.pro.common.enums.EnumsDataBaseModel;
+import com.tb.pro.utils.LogUtils;
 
 public class DBFactory {
 
@@ -14,6 +15,8 @@ public class DBFactory {
 		if (Constant.DB.DB_TYPE.compareTo(EnumsDataBaseModel.MYSQL) == 0) {
 			return new JdbcBuild() {
 			};
+		}else {
+			LogUtils.error("未找到合适的数据库模式", DBFactory.class);
 		}
 		
 		return null;
