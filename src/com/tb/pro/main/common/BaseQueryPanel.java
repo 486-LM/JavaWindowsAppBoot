@@ -19,6 +19,7 @@ import javax.swing.border.Border;
 
 import org.apache.log4j.Logger;
 
+import com.tb.pro.main.common.enums.EnumsComponentsNameSuffix;
 import com.tb.pro.utils.JButtonUtils;
 
 public abstract class BaseQueryPanel extends BasePanel{
@@ -134,22 +135,24 @@ public abstract class BaseQueryPanel extends BasePanel{
 			@Override
 			public void actionPerformed(ActionEvent e) {
 
+				BaseListPanel baseListPanel = (BaseListPanel) parent;
+				
 				Map<String,Object> parameters = new HashMap<String,Object>();
 				
 				for(String name : queryComponentNames) {
 					
-					TextField tf = (TextField) getComponent(name+"TextField");
+					TextField tf = (TextField) getComponent(name+EnumsComponentsNameSuffix.TextField.nameSuffix);
 					String value = tf.getText();
 
 					parameters.put(name, value);
 				}
+				baseListPanel.parameters = parameters;
 
 				logger.info(objName+" query parameters is : "+parameters);
 				
 				if (queryButtonClick(parameters)) {//提交
 					
-					BasePanel parentPanel = (BasePanel) parent;
-					parentPanel.reloadData(parameters);
+					baseListPanel.reloadData();
 					
 				}
 				

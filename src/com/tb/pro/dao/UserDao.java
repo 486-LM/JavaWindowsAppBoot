@@ -6,10 +6,10 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 
+import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 import com.tb.pro.common.Constant;
 import com.tb.pro.common.dbmodel.DBBuildImpl;
 import com.tb.pro.common.dbmodel.DBFactory;
-import com.tb.pro.common.tbToolsCommonResult.TbToolsCommonResult;
 
 public class UserDao{
 	

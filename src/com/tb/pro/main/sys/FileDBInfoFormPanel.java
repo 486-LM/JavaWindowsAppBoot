@@ -101,7 +101,8 @@ public class FileDBInfoFormPanel extends BaseFormPanel{
 				
 				
 				if (StringUtils.isBlank(fileDBPath)) {
-					showMessage("文件数据库路径不能为空！"); return; 
+					//showMessage("文件数据库路径不能为空！"); return; 
+					fileDBPath = "C:\\Users\\Think\\Desktop\\testdb.txt";
 				}
 				 
 				

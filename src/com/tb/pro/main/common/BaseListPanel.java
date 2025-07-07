@@ -2,6 +2,8 @@ package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
 
+import javax.swing.JPanel;
+
 import com.tb.pro.utils.LogUtils;
 
 /**
@@ -49,6 +51,11 @@ public class BaseListPanel extends BasePanel{
 		
 	}
 	
+	@Override
+	protected JPanel reloadData() {
+		return getTablePanel().reloadData();
+	}
+
 	protected BaseQueryPanel createQueryPanel(Object parent) {return null;};
 	
 	protected BaseTablePanel createTablePanel(Object parent) {return null;};

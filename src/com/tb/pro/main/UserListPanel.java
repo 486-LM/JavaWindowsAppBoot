@@ -31,7 +31,7 @@ public class UserListPanel extends BaseListPanel{
 	
 	@Override
 	protected BaseQueryPanel createQueryPanel(Object parent) {
-		return new BaseQueryPanel(this) {
+		BaseQueryPanel baseQueryPanel = new BaseQueryPanel(this) {
 			
 			@Override
 			protected void addCompont() {
@@ -53,18 +53,19 @@ public class UserListPanel extends BaseListPanel{
 				return addFormPanel;
 			}
 		};
+		return baseQueryPanel;
 	}
 
 
 	@Override
 	protected BaseTablePanel createTablePanel(Object parent) {
 		
-		return new BaseTablePanel(this) {
+		BaseTablePanel baseTablePanel = new BaseTablePanel(this) {
 
 			@Override
 			protected JTable getDataTable() {
 				
-				String name = (String) getParamenters("name");
+				String name = (String) getListPanel().getParamenters("name");
 				
 				List<Map<String, Object>> datas = userDao.findUsers(name);
 				
@@ -77,17 +78,23 @@ public class UserListPanel extends BaseListPanel{
 
 
 			@Override
-			protected boolean deleteData(String id) throws SQLException {
+			protected boolean deleteData(String id) {
 		        
-				int res = userDao.deleteUser(id);
-				if (res > 0) {
-					return true;
+				int res;
+				try {
+					res = userDao.deleteUser(id);
+					if (res > 0) {
+						return true;
+					}
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
 				}
 				return false;
 			}
 			
 			@Override
-			protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) throws SQLException {
+			protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) {
 				
 				if (updateFormPanel == null) {
 					
@@ -106,6 +113,7 @@ public class UserListPanel extends BaseListPanel{
 			}
 		};
 
+		return baseTablePanel;
 	}
 
 }

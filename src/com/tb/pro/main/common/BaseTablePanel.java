@@ -2,6 +2,8 @@ package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.TextField;
 import java.awt.event.ActionEvent;
@@ -13,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
@@ -27,6 +30,9 @@ import com.tb.pro.utils.LogUtils;
 public abstract class BaseTablePanel extends BasePanel{
 	
 	private List<String> queryComponentNames = new ArrayList<String>(); //查询文本控件名
+	
+	//右键点击显示的按钮，1-详情，2-修改，3-删除
+	private List<String> showButtons = new ArrayList<>();
 	
 	/**
 	 * @param parent panel的父级窗口对象
@@ -53,16 +59,26 @@ public abstract class BaseTablePanel extends BasePanel{
 
 	public JPanel getPanel() {
 		
+		
 		if (this.jPanel != null) {
 			return jPanel;
 		}
+		showButtons.add("1");
+		showButtons.add("2");
+		showButtons.add("3");
 		
+		BasePanel parentPanel = (BasePanel)parent;
+
+		this.width = parentPanel.jPanel.getWidth();
 		//默认的初始化
 		JPanel panel = new JPanel();
-		panel.setLayout(new BorderLayout());
 		panel.setVisible(true);
+		panel.setSize(width, 400);
+		//panel.setLayout(new FlowLayout(FlowLayout.CENTER));
+		panel.setLayout(new BorderLayout());
 		Border border = BorderFactory.createEtchedBorder();
 		panel.setBorder(border);
+		//panel.setBackground(Color.red);
 
 		jPanel = panel;
 		
@@ -87,6 +103,9 @@ public abstract class BaseTablePanel extends BasePanel{
 		if (jTable == null) {
 			LogUtils.error("未获取到数据表格pannel实例", this.getClass());
 		}
+
+		//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // 关闭自动调整
+		//jTable.setPreferredScrollableViewportSize(new Dimension(jPanel.getWidth(), jPanel.getHeight())); 
 		setComponent("jTable", jTable);
 		
 		JScrollPane jScrollPane = (JScrollPane)getComponent("jScrollPane");
@@ -129,12 +148,18 @@ public abstract class BaseTablePanel extends BasePanel{
 	 * @return
 	 * @throws SQLException 
 	 */
-	protected abstract boolean deleteData(String id) throws SQLException;
+	protected boolean deleteData(String id) {return false;};
 	/**
 	 * 监听修改按钮点击事件
 	 * @throws SQLException 
 	 */
-	protected abstract BasePanel updateButtonClick(String id,BasePanel updateFormPanel) throws SQLException;
+	protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) {return null;};
+	
+	/**
+	 * 监听详情按钮点击事件
+	 * @throws SQLException 
+	 */
+	protected BasePanel detailButtonClick(String id,BasePanel detailPanel) {return null;};
 	
 	
 	private void tAddComponent() {
@@ -149,14 +174,22 @@ public abstract class BaseTablePanel extends BasePanel{
 		if (jTable == null) {
 			LogUtils.error("表格组件创建失败", this.getClass());
 		}
+
+		//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // 关闭自动调整
+		jTable.setPreferredScrollableViewportSize(new Dimension(width-30,jTable.getHeight())); 
 		setComponent("jTable", jTable);
-		
 		JScrollPane jScrollPane = new JScrollPane(jTable); 
+		jScrollPane.setViewportView(jTable);
 		setComponent("jScrollPane", jScrollPane);
-		
+
 		jPanel.add(jScrollPane,BorderLayout.CENTER);
 		
 	}
+	
+	public JScrollPane getJScrollPane() {
+		return (JScrollPane) getComponent("jScrollPane");
+	}
+	
 	private void tTableListener() {
 		
 		JTable jTable = (JTable) getComponent("jTable");
@@ -178,6 +211,23 @@ public abstract class BaseTablePanel extends BasePanel{
 		            jTable.setRowSelectionInterval(focusedRowIndex, focusedRowIndex);
 		            //弹出菜单
 		            JPopupMenu jpopupMenu = new JPopupMenu();
+
+		            JMenuItem detailMenItem = new JMenuItem();
+		            detailMenItem.setText("  详情  ");
+		            detailMenItem.addActionListener(new ActionListener() {
+		                public void actionPerformed(ActionEvent evt) {
+		                    Object id = jTable.getValueAt(focusedRowIndex, 0);
+		                    BasePanel detailPanel = (BasePanel)getListPanel().getComponent("detailPanel");
+		                    try {
+		                    	
+		                    	detailPanel = detailButtonClick(id==null?"":id.toString(),detailPanel);
+		                    	getListPanel().setComponent("detailPanel", detailPanel);
+		                    }catch (Exception e) {
+		                    	LogUtils.error("详情操作失败", this.getClass(),e);
+								showMessage("catch error "+e.getLocalizedMessage());
+							}
+		                }
+		            });
 		            
 		            JMenuItem delMenItem = new JMenuItem();
 		            delMenItem.setText("  删除  ");
@@ -188,14 +238,8 @@ public abstract class BaseTablePanel extends BasePanel{
 		                	if (c == JOptionPane.OK_OPTION) {
 
 			                    Object id = jTable.getValueAt(focusedRowIndex, 0);
-			                    try {
-									if (deleteData(id.toString())) {
-										reloadData();
-									}
-								} catch (SQLException e) {
-									// TODO Auto-generated catch block
-									e.printStackTrace();
-									showMessage("catch error "+e.getLocalizedMessage());
+			                    if (deleteData(id.toString())) {
+									reloadData();
 								}
 			                    
 							}
@@ -212,14 +256,24 @@ public abstract class BaseTablePanel extends BasePanel{
 		                    	updateFormPanel = updateButtonClick(id==null?"":id.toString(),updateFormPanel);
 		                    	setComponent("updateFormPanel", updateFormPanel);
 		                    }catch (Exception e) {
-		                    	e.printStackTrace();
+		                    	LogUtils.error("修改操作失败", this.getClass(),e);
 								showMessage("catch error "+e.getLocalizedMessage());
 							}
 		                }
 		            });
-		            jpopupMenu.add(updateMenItem);
-		            jpopupMenu.add(delMenItem);
-		            jpopupMenu.show(jTable, event.getX(), event.getY());
+		            
+		            if (showButtons.contains("1")) {
+			            jpopupMenu.add(detailMenItem);
+					}
+		            if (showButtons.contains("2")) {
+			            jpopupMenu.add(updateMenItem);
+					}
+		            if (showButtons.contains("3")) {
+			            jpopupMenu.add(delMenItem);
+					}
+		            if (!showButtons.isEmpty()) {
+			            jpopupMenu.show(jTable, event.getX(), event.getY());
+					}
 		            
 				} else {
 					
@@ -239,4 +293,15 @@ public abstract class BaseTablePanel extends BasePanel{
 		});
 		
 	}
+	public List<String> getShowButtons() {
+		return showButtons;
+	}
+	public void setShowButtons(List<String> showButtons) {
+		if (showButtons == null) {
+			showButtons = new ArrayList<>();
+		}
+		this.showButtons = showButtons;
+	}
+	
+	
 }

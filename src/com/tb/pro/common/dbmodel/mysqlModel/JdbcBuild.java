@@ -15,9 +15,9 @@ import org.apache.commons.dbutils.handlers.MapHandler;
 import org.apache.commons.dbutils.handlers.MapListHandler;
 import org.apache.log4j.Logger;
 
+import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 import com.tb.pro.common.dbmodel.DBBuildImpl;
 import com.tb.pro.common.log.Log;
-import com.tb.pro.common.tbToolsCommonResult.TbToolsCommonResult;
 
 import net.sf.json.JSONArray;
 /**

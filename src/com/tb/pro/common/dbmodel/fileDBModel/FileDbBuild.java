@@ -1,25 +1,36 @@
 package com.tb.pro.common.dbmodel.fileDBModel;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.collections.map.HashedMap;
 
 import com.coolsn.modules.tb.fileDB.DBHandle;
 import com.coolsn.modules.tb.fileDB.DBTableHandle;
-import com.tb.pro.common.tbToolsCommonResult.TbToolsCommonResult;
+import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 
+import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
 public class FileDbBuild{
 	
 	public static DBHandle dbHandle = null;
 	
-	public static void init(String dbfilePath) {
+	public static TbToolsCommonResult<DBHandle> init(String dbfilePath) {
 		
-		dbHandle = DBHandle.load(dbfilePath);
+		TbToolsCommonResult<DBHandle> dbCommonResult = DBHandle.load(dbfilePath);
+		if (!dbCommonResult.isSuccess()) {
+			return dbCommonResult;
+		}
 		
+		dbHandle = dbCommonResult.getData();
+		
+		return dbCommonResult;
 	}
 
 	/**
@@ -35,7 +46,12 @@ public class FileDbBuild{
 		
 		try {
 
-			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
+			TbToolsCommonResult<DBTableHandle> dbTableHandleCommonResult = dbHandle.getTable(tableName);
+			if (!dbTableHandleCommonResult.isSuccess()) {
+				return tbToolsCommonResult.transErrorData(dbTableHandleCommonResult);
+			}
+			DBTableHandle dbTableHandle = dbTableHandleCommonResult.getData();
+			
 			dbTableHandle.addRow(columns, values);
 			dbHandle.commit();
 			return tbToolsCommonResult.success(null);
@@ -54,23 +70,22 @@ public class FileDbBuild{
 
 		TbToolsCommonResult<Integer> tbToolsCommonResult = new TbToolsCommonResult<Integer>();
 		
-		try {
-
-			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
-			List<JSONObject> rows = dbTableHandle.getRows();
-			for (int i = 0; i < rows.size(); i++) {
-				String dbid = rows.get(i).getString("id");
-				if (StringUtils.equals(dbid, id)) {
-					dbTableHandle.deleteRow(i);
-					break;
-				}
-			}
-			dbHandle.commit();
-			
-			return tbToolsCommonResult.success(null);
-		} catch (Exception e) {
-			return tbToolsCommonResult.error(e.getLocalizedMessage());
+		TbToolsCommonResult<DBTableHandle> dbTableHandleCommonResult = dbHandle.getTable(tableName);
+		if (!dbTableHandleCommonResult.isSuccess()) {
+			return tbToolsCommonResult.transErrorData(dbTableHandleCommonResult);
 		}
+		DBTableHandle dbTableHandle = dbTableHandleCommonResult.getData();
+		
+		//查找索引
+		Integer index = dbTableHandle.indexOf("id", id);
+		if (index == null) {
+			return tbToolsCommonResult.error("未找到id为【"+id+"】的数据！");
+		}
+		dbTableHandle.deleteRow(index);
+		
+		dbHandle.commit();
+		
+		return tbToolsCommonResult.success(1);
 	}
 	
 	/**
@@ -79,34 +94,43 @@ public class FileDbBuild{
 	 * @param rows 行数据列表
 	 * @return
 	 */
-	public TbToolsCommonResult<Integer> update(String tableName,List<JSONObject> rows) {
+	public TbToolsCommonResult<Integer> update(String tableName,JSONObject row) {
 
 		TbToolsCommonResult<Integer> tbToolsCommonResult = new TbToolsCommonResult<Integer>();
 		
-		try {
-
-			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
-			dbTableHandle.setRows(rows);
-			dbHandle.commit();
-			
-			return tbToolsCommonResult.success(null);
-		} catch (Exception e) {
-			return tbToolsCommonResult.error(e.getLocalizedMessage());
+		TbToolsCommonResult<DBTableHandle> dbTableHandleCommonResult = dbHandle.getTable(tableName);
+		if (!dbTableHandleCommonResult.isSuccess()) {
+			return tbToolsCommonResult.transErrorData(dbTableHandleCommonResult);
 		}
+		DBTableHandle dbTableHandle = dbTableHandleCommonResult.getData();
+		
+		//查找索引
+		String id = row.getString("id");
+		Integer index = dbTableHandle.indexOf("id", id);
+		if (index == null) {
+			return tbToolsCommonResult.error("未找到id为【"+id+"】的数据！");
+		}
+		
+		dbTableHandle.updateValue(index, row);
+		
+		dbHandle.commit();
+		
+		return tbToolsCommonResult.success(1);
 	}
 
 	public TbToolsCommonResult<Map<String, Object>> get(String tableName, String columnName,String queryValue) {
 		
 		TbToolsCommonResult<Map<String, Object>> tbToolsCommonResult = new TbToolsCommonResult<Map<String, Object>>();
 		
-		try {
-			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
-			JSONObject jsonObject = dbTableHandle.find(columnName,queryValue);
-			dbHandle.commit();
-			return tbToolsCommonResult.success(jsonObject);
-		} catch (Exception e) {
-			return tbToolsCommonResult.error(e.getLocalizedMessage());
+		TbToolsCommonResult<DBTableHandle> dbTableHandleCommonResult = dbHandle.getTable(tableName);
+		if (!dbTableHandleCommonResult.isSuccess()) {
+			return tbToolsCommonResult.transErrorData(dbTableHandleCommonResult);
 		}
+		DBTableHandle dbTableHandle = dbTableHandleCommonResult.getData();
+		
+		JSONObject jsonObject = dbTableHandle.find(columnName,queryValue);
+
+		return tbToolsCommonResult.success(jsonObject);
 		
 		
 		
@@ -116,29 +140,38 @@ public class FileDbBuild{
 		
 		TbToolsCommonResult<List<Map<String, Object>>> tbToolsCommonResult = new TbToolsCommonResult<List<Map<String, Object>>>();
 		
-		try {
-
-			DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
-			List<JSONObject> list = dbTableHandle.getRows();
-			List<Map<String, Object>> resList = new ArrayList<Map<String,Object>>();
-			if (list != null && !list.isEmpty()) {
-				for (JSONObject item : list) {
-					resList.add(item);
-				}
-			}
-			dbHandle.commit();
-			return tbToolsCommonResult.success(resList);
-			
-		} catch (Exception e) {
-			return tbToolsCommonResult.error(e.getLocalizedMessage(),e);
+		TbToolsCommonResult<DBTableHandle> dbTableHandleCommonResult = dbHandle.getTable(tableName);
+		if (!dbTableHandleCommonResult.isSuccess()) {
+			return tbToolsCommonResult.transErrorData(dbTableHandleCommonResult);
 		}
+		DBTableHandle dbTableHandle = dbTableHandleCommonResult.getData();
+		List<JSONObject> resJsonList = dbTableHandle.find(JSONObject.fromObject(querys));
+		
+		List<Map<String, Object>> resList = new ArrayList<>();
+		if (resJsonList != null && !resJsonList.isEmpty()) {
+			resList = resJsonList.stream().map(x->{
+				return (Map<String, Object>)JSONObject.toBean(x, Map.class);
+			}).collect(Collectors.toList());
+		}
+
+		return tbToolsCommonResult.success(resList);
 		
 	}
 
-	public void insert(String tableName, String id, String name, String sort) {
-		DBTableHandle dbTableHandle = dbHandle.getTable(tableName);
-		dbTableHandle.addRow(new String[] {"id","name","sort"}, id,name,sort);
+	public TbToolsCommonResult<Integer> insert(String tableName, JSONObject row) {
+
+		TbToolsCommonResult<Integer> tbToolsCommonResult = new TbToolsCommonResult<Integer>();
+		
+		TbToolsCommonResult<DBTableHandle> dbTableHandleCommonResult = dbHandle.getTable(tableName);
+		if (!dbTableHandleCommonResult.isSuccess()) {
+			return tbToolsCommonResult.transErrorData(dbTableHandleCommonResult);
+		}
+		DBTableHandle dbTableHandle = dbTableHandleCommonResult.getData();
+		
+		dbTableHandle.addRow(row);
 		dbHandle.commit();
+		
+		return tbToolsCommonResult.success(1);
 	}
 	
 }

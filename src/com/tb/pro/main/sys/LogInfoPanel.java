@@ -58,13 +58,16 @@ public class LogInfoPanel extends BaseFormPanel{
 		
 		if (bp != null) {
 
-			containerPannel.getPanel().setVisible(false);
+			//containerPannel.getPanel().setVisible(false);
 			JLabel bl1=new JLabel(msg);
 			bl1.setFont(new Font("宋体",Font.BOLD,15));
 			bl1.setForeground(color);
 			//bl1.setPreferredSize(new Dimension(100, 25));
 			containerPannel.getPanel().add(bl1,BorderLayout.WEST);
-			containerPannel.getPanel().setVisible(true);
+			//containerPannel.getPanel().setVisible(true);
+
+			jScrollPane.setViewportView(containerPannel.getPanel());
+			jScrollPane.repaint();
 			
 			bp.getPanel().add(jScrollPane);
 			bp.getPanel().repaint();

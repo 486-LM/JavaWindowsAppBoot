@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Vector;
 
-import com.tb.pro.common.tbToolsCommonResult.TbToolsCommonResult;
+import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 
 public interface DBBuildImpl {
 	/**

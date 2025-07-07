@@ -54,11 +54,7 @@ public class BaseDialog {
 		
 		this.bp = bp;
 		
-		if (jDialog == null) {
-			
-			jDialog = new JDialog(new JFrame(),name, modal);
-			
-		}
+		jDialog = new JDialog(new JFrame(),name, modal);
 		
 		jDialog.setName(name);
 		jDialog.setSize(width, height);
@@ -77,6 +73,7 @@ public class BaseDialog {
 		((BasePanel)bp.parent).setComponent("dialog", jDialog);
 		jDialog.setResizable(resizable);
 		jDialog.setVisible(true);
+		jDialog.repaint();
 		return this;
 	}
 	

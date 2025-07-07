@@ -58,7 +58,7 @@ public class OfficeListPanel extends BaseListPanel{
 			@Override
 			protected JTable getDataTable() {
 				
-				String name = (String) getParamenters("name");
+				String name = (String) getListPanel().getParamenters("name");
 				
 				List<Map<String, Object>> datas = officeDao.findList(name);
 				
@@ -77,7 +77,7 @@ public class OfficeListPanel extends BaseListPanel{
 			}
 			
 			@Override
-			protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) throws SQLException {
+			protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) {
 				
 				if (updateFormPanel == null) {
 					

@@ -1,11 +1,13 @@
 package com.tb.pro.dao;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.lang3.StringUtils;
+
+import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 import com.tb.pro.common.dbmodel.fileDBModel.FileDbBuild;
-import com.tb.pro.common.tbToolsCommonResult.TbToolsCommonResult;
 
 import net.sf.json.JSONObject;
 
@@ -14,7 +16,13 @@ public class TestFileDao{
 	FileDbBuild dbBuildImpl = new FileDbBuild();
 
 	public TbToolsCommonResult<List<Map<String, Object>>> findList(String name){
-		TbToolsCommonResult<List<Map<String, Object>>> datas = dbBuildImpl.findAllList("test",null);
+		
+		
+		Map<String, String> querys = new HashMap<String, String>();
+		if (StringUtils.isNoneBlank(name)) {
+			querys.put("name", name);
+		}
+		TbToolsCommonResult<List<Map<String, Object>>> datas = dbBuildImpl.findAllList("test",querys);
 		return datas;
 	}
 	
@@ -24,19 +32,21 @@ public class TestFileDao{
 	}
 
 	public void inset(String id, String name, String sort) {
-		dbBuildImpl.insert("test",id,name,sort);
+		JSONObject query = new JSONObject()
+				.element("id", id)
+				.element("name", name)
+				.element("sort", sort);
+		dbBuildImpl.insert("test",query);
 	}
 
 	public int update(String id, String name, String sort) {
 		
 		JSONObject jsonObject = new JSONObject()
 				.element("id", id)
-				.element("nane", name)
+				.element("name", name)
 				.element("sort", sort);
-		List<JSONObject> rows = new ArrayList<JSONObject>();
-		rows.add(jsonObject);
-		dbBuildImpl.update("test",rows);
-		return 0;
+		dbBuildImpl.update("test",jsonObject);
+		return 1;
 	}
 
 	public TbToolsCommonResult<Map<String, Object>> get(String id) {

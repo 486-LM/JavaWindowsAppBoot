@@ -9,14 +9,14 @@ public class LogUtils {
 	public static void error(String msg,Class<?> class1,Throwable e) {
 		
 		Main.logInfoPanel.addLog(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",Color.red);
-		Main.logInfoPanel.addLog(msg,Color.red);
-		Main.logInfoPanel.addLog("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",Color.red);
+		Main.logInfoPanel.addLog(msg+" 所属："+class1.getName(),Color.red);
 		
 		System.out.println(msg);
 		if (e != null) {
+			Main.logInfoPanel.addLog("exception："+e.getLocalizedMessage(),Color.red);
 			e.printStackTrace();
 		}
-		
+		Main.logInfoPanel.addLog("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",Color.red);
 		
 	}
 	

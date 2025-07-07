@@ -155,7 +155,7 @@ public abstract class BasePanel extends BaseDialog{
 	public  Object getComponent(String name) {
 		LogUtils.log("获取组件对象："+name+" \r\n\t\t\t从 ["+this.getClass().getName()+"]",this.getClass());
 		if (!components.containsKey(name)) {
-			LogUtils.log("未找到"+name+"的组件，【类型["+this.getClass().getName()+"]】",this.getClass());
+			LogUtils.error("未找到"+name+"的组件",this.getClass());
 			return null;
 		}
 		return components.get(name);
@@ -196,21 +196,18 @@ public abstract class BasePanel extends BaseDialog{
 	 * 刷新panel中的数据
 	 * @return
 	 */
-	public JPanel reloadData(Map<String,Object> parameters) {
+	/*public JPanel reloadData(Map<String,Object> parameters) {
 		
 		LogUtils.log(this.getClass().getName()+" reloadData parameters is :"+JSONObject.fromObject(parameters),this.getClass());
 		
 		this.parameters = parameters;
 		
 		BaseTablePanel tablePanel = (BaseTablePanel) getComponent("tablePanel");
-		if (tablePanel != null) {
-			tablePanel.reloadData(parameters);
-		}
-		
-		reloadData();
+		tablePanel.reloadData();
 		
 		return jPanel;
 	};
+	*/
 	
 	/**
 	 * 获取main
@@ -234,6 +231,18 @@ public abstract class BasePanel extends BaseDialog{
 			thisObject = ((BasePanel)thisObject).parent;
 		}
 		return (BaseFormPanel)thisObject;
+	}
+
+	/**
+	 * 获取当前pannel的子顶级
+	 * @return
+	 */
+	public BaseDetailPanel getDetailPanel() {
+		Object thisObject = this;
+		while (!(thisObject instanceof BaseDetailPanel)) {
+			thisObject = ((BasePanel)thisObject).parent;
+		}
+		return (BaseDetailPanel)thisObject;
 	}
 	/**
 	 * 获取当前pannel的子顶级
