@@ -173,6 +173,7 @@ public abstract class BaseTablePanel extends BasePanel{
 		}
 		if (jTable == null) {
 			LogUtils.error("表格组件创建失败", this.getClass());
+			return;
 		}
 
 		//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // 关闭自动调整

@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -32,6 +33,8 @@ import com.tb.pro.utils.JButtonUtils;
 import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
 
+import net.sf.json.JSONObject;
+
 public class BaseDetailPanel extends BasePanel{
 
 	private Logger logger = Logger.getLogger(BaseDetailPanel.class);
@@ -41,6 +44,8 @@ public class BaseDetailPanel extends BasePanel{
 	public List<String> formComponentNames = new ArrayList<String>(); 
 	//按钮控件
 	public List<String> buttonComponentNames = new ArrayList<String>(); 
+	//当前数据
+	private Map<String, Object> detailData = new HashMap<String, Object>();
 	/**
 	 * @param parent panel的父级窗口对象
 	 * @param width  panel的宽
@@ -235,12 +240,12 @@ public class BaseDetailPanel extends BasePanel{
 			return true;
 		}
 		
-		Map<String, Object> bean = getData(id);
+		detailData = getData(id);
 
 		for(String name : formComponentNames) {
 			
-			if (bean.containsKey(name)) {
-				Object value = bean.get(name);
+			if (detailData.containsKey(name)) {
+				Object value = detailData.get(name);
 
 				CommonTextField commonTextField = (CommonTextField) getComponent(name,EnumsComponentsNameSuffix.TextField);
 				JTextField tf = commonTextField.gettField();
@@ -263,6 +268,19 @@ public class BaseDetailPanel extends BasePanel{
 	
 	public String getId() {
 		return (String) getParamenters("id");
+	}
+	
+	/**
+	 * 获取数值
+	 * @return
+	 */
+	public Object getValue(String name) {
+		if (detailData.containsKey(name)) {
+			return detailData.get(name);
+		}else {
+			LogUtils.error("未找到【"+name+"】对应的数据，当前数据为："+JSONObject.fromObject(detailData), this.getClass());
+			return "";
+		}
 	}
 
 	@Override

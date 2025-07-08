@@ -25,12 +25,14 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		super(parent);
 	}
 	
-	@Override
+	@Override 
 	protected void addCompont() {
 		
 		addTextFieldComponent("name", "名称");
 		addTextFieldComponent("sort", "排序");
 		addTextFieldComponent("id", "id");
+		
+		LogUtils.log("name="+getValue("name"), this.getClass());
 		
 		TbToolsCommonResult<List<Map<String, Object>>> bean = testFileDao.findList(null);
 		if (!bean.isSuccess()) {
