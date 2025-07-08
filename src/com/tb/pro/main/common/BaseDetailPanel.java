@@ -174,7 +174,20 @@ public class BaseDetailPanel extends BasePanel{
 		
 		//panel.add(jScrollPane);
 		*/
-		detailPanel.getPanel().add(itemPanel.getPanel());
+		addTableComponent(itemPanel);
+		
+	}
+	
+	/**
+	 * 添加表格
+	 * @param name 组件名
+	 * @param tableData 表格数据
+	 */
+	protected void addTableComponent(BaseTablePanel tbBaseTablePanel) {
+		
+		BasePanel detailPanel = this;
+		
+		detailPanel.getPanel().add(tbBaseTablePanel.getPanel());
 		detailPanel.jPanel.repaint();
 		
 	}
