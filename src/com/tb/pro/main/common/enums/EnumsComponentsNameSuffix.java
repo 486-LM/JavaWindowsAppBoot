@@ -9,6 +9,7 @@ public enum EnumsComponentsNameSuffix {
 	TextField("TextField","文本属性名尾缀"),
 	TextLabel("TextLabel","文本标签名尾缀"),
 	ButtonField("ButtonField","按钮名尾缀"),
+	FileButtonField("FileButtonField","文件按钮名尾缀"),
 	
 	
 	;

@@ -51,10 +51,35 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		
 		addTableComponent("detailTable", jTable);
 		
+		addFileButtonFieldComponent("fileButton", "文件");
+		
+		addNormalButtonFieldComponent("normalButton", "按钮");
 		/**
 		 * 模式二
 		 */
-		addTableComponent(new BaseTablePanel(this) {
+		addTableComponent(getTablePannel());
+	}
+
+	@Override
+	protected Map<String, Object> getData(String id){
+		
+		TbToolsCommonResult<Map<String, Object>> bean = testFileDao.get(id);
+		if (!bean.isSuccess()) {
+			LogUtils.error("获取数据失败："+bean.getMessage(), this.getClass());
+		}
+		return bean.getData();
+	}
+	
+	
+	
+	@Override
+	protected void buttonClick(String name, Object value) {
+		LogUtils.log("buttonClick-->name："+name+"，value："+value, this.getClass());
+	}
+
+	private BaseTablePanel getTablePannel() {
+		
+		return new BaseTablePanel(this) {
 
 			@Override
 			protected JTable getDataTable() {
@@ -118,17 +143,7 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 				
 				return detailPanel;
 			}
-		});
-	}
-
-	@Override
-	protected Map<String, Object> getData(String id){
+		};
 		
-		TbToolsCommonResult<Map<String, Object>> bean = testFileDao.get(id);
-		if (!bean.isSuccess()) {
-			LogUtils.error("获取数据失败："+bean.getMessage(), this.getClass());
-		}
-		return bean.getData();
 	}
-	
 }

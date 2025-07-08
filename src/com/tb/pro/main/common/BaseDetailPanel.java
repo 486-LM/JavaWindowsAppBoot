@@ -199,7 +199,7 @@ public class BaseDetailPanel extends BasePanel{
 	 * @param labelName label显示字符串
 	 * @param replaceValue 替换内容
 	 */
-	protected void addButtonFieldComponent(String name,String labelName) {
+	protected void addFileButtonFieldComponent(String name,String labelName) {
 		
 		BasePanel detailPanel = this;
 		
@@ -218,6 +218,35 @@ public class BaseDetailPanel extends BasePanel{
 				jPanel.add(bl1,BorderLayout.WEST);
 				
 				JButton fileButton = JButtonUtils.getButton("文件", Color.LIGHT_GRAY);
+				jPanel.add(fileButton,BorderLayout.EAST);
+				getDetailPanel().setComponent(name,EnumsComponentsNameSuffix.FileButtonField, fileButton);
+				buttonComponentNames.add(name);
+				jPanel.repaint();
+			}
+		};
+		
+		itemPanel.setBorder();
+		detailPanel.jPanel.add(itemPanel.getPanel());
+		detailPanel.jPanel.repaint();
+		
+	}
+	
+	/**
+	 * 添加按钮
+	 * @param name 查询字段名
+	 * @param labelName label显示字符串
+	 * @param replaceValue 替换内容
+	 */
+	protected void addNormalButtonFieldComponent(String name,String labelName) {
+		
+		BasePanel detailPanel = this;
+		
+		BasePanel itemPanel = new BasePanel(detailPanel) {
+			
+			@Override
+			protected void addCompont() {
+				
+				JButton fileButton = JButtonUtils.getButton(labelName, Color.LIGHT_GRAY);
 				jPanel.add(fileButton,BorderLayout.EAST);
 				getDetailPanel().setComponent(name,EnumsComponentsNameSuffix.ButtonField, fileButton);
 				buttonComponentNames.add(name);
@@ -304,24 +333,47 @@ public class BaseDetailPanel extends BasePanel{
 		 */
 		for(String name : buttonComponentNames) {
 			
+			boolean beFileButton = false;
+			
 			JButton jButton = (JButton) getComponent(name,EnumsComponentsNameSuffix.ButtonField);
+			if (jButton == null) {
+				jButton = (JButton) getComponent(name,EnumsComponentsNameSuffix.FileButtonField);
+				beFileButton = true;
+			}
+			
 			LogUtils.log("初始化按钮"+name+"监听事件， 从 ["+this.getClass().getName()+"]", this.getClass());
+			final boolean beFileButtonFinal = beFileButton;
 			jButton.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					LogUtils.log("点击了按钮"+name, this.getClass());
-					JFileChooser fileChooser = new JFileChooser();
-	                int returnValue = fileChooser.showOpenDialog(null); // 显示文件选择对话框
-	                if (returnValue == JFileChooser.APPROVE_OPTION) {
-	                    File selectedFile = fileChooser.getSelectedFile();
-						parameters.put(name, selectedFile.getAbsolutePath());
-	                }
+					Object value = "";
+					
+					if (beFileButtonFinal) {
+						JFileChooser fileChooser = new JFileChooser();
+		                int returnValue = fileChooser.showOpenDialog(null); // 显示文件选择对话框
+		                if (returnValue == JFileChooser.APPROVE_OPTION) {
+		                    File selectedFile = fileChooser.getSelectedFile();
+		                    value = selectedFile.getAbsolutePath();
+							parameters.put(name, value);
+		                }
+					}
+					
+					buttonClick(name, value);
 				}
 			});
 		}
 		super.addListener();
 	}
 
-	
+	/**
+	 * 
+	 * 按钮点击事件
+	 * @param name 按钮名称
+	 * @param value 附带值
+	 */
+	protected void buttonClick(String name,Object value) {
+		
+	}
 	
 }
