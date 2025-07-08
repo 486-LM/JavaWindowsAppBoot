@@ -147,14 +147,14 @@ public class BaseDetailPanel extends BasePanel{
 			
 			@Override
 			protected JTable getDataTable() {
-				jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+				//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 				return jTable;
 			}
 
 			@Override
 			protected void init() {
 				//不显示右键菜单
-				this.setShowButtons(null);
+				//this.setShowButtons(null);
 			}
 			
 		};
