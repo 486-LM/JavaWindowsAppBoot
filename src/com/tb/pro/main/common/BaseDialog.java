@@ -1,12 +1,16 @@
 package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
+import javax.swing.BoxLayout;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 
 import org.apache.log4j.Logger;
 
@@ -52,6 +56,19 @@ public class BaseDialog {
 	 */
 	public BaseDialog dialogOpen(String name,int width,int height,BasePanel bp,boolean resizable,boolean modal) {
 		
+		BasePanel containerPannel = new BasePanel(this) {
+			
+			@Override
+			protected void addCompont() {
+				
+			}
+		};
+		JPanel coJPanel = containerPannel.getPanel();
+		coJPanel.setLayout ( new  BoxLayout (coJPanel, BoxLayout.Y_AXIS));
+		coJPanel.add(bp.getPanel());
+		coJPanel.setPreferredSize(new Dimension(bp.getPanel().getWidth()-30,bp.getPanel().getHeight()));
+		JScrollPane jScrollPane = new JScrollPane(coJPanel);
+		
 		this.bp = bp;
 		
 		jDialog = new JDialog(new JFrame(),name, modal);
@@ -60,7 +77,7 @@ public class BaseDialog {
 		jDialog.setSize(width, height);
 		jDialog.setLocationRelativeTo(null);
 		jDialog.setLayout(new BorderLayout());
-		jDialog.add(bp.getPanel(),BorderLayout.CENTER);
+		jDialog.add(jScrollPane,BorderLayout.CENTER);
 		jDialog.addWindowListener(new WindowAdapter() {
 			
 			@Override

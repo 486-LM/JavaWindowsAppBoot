@@ -19,7 +19,6 @@ import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.border.Border;
@@ -30,7 +29,6 @@ import org.apache.log4j.Logger;
 import com.tb.pro.common.CommonTextField;
 import com.tb.pro.main.common.enums.EnumsComponentsNameSuffix;
 import com.tb.pro.utils.JButtonUtils;
-import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
 
 import net.sf.json.JSONObject;
@@ -39,6 +37,8 @@ public class BaseDetailPanel extends BasePanel{
 
 	private Logger logger = Logger.getLogger(BaseDetailPanel.class);
 	private String objName = this.getClass().getName();
+	
+	public JPanel boxJPanel;
 	
 	//文本控件名
 	public List<String> formComponentNames = new ArrayList<String>(); 

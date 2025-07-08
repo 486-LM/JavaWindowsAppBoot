@@ -112,7 +112,7 @@ public class TestFileDBListPanel extends BaseListPanel{
 					showMessage("详情查看失败");
 					return null;
 				}
-				dialogOpen("修改机构", 510, 500, detailPanel);
+				dialogOpen("修改机构", 510, 500, detailPanel,false,false);
 				
 				return detailPanel;
 			}
