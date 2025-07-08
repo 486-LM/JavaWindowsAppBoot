@@ -176,8 +176,12 @@ public abstract class BaseTablePanel extends BasePanel{
 			return;
 		}
 
+		int tableHeight = jTable.getHeight();
+		if (tableHeight <= 10) {
+			tableHeight = 200;
+		}
 		//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // 关闭自动调整
-		jTable.setPreferredScrollableViewportSize(new Dimension(width-30,jTable.getHeight())); 
+		jTable.setPreferredScrollableViewportSize(new Dimension(width-30,tableHeight)); 
 		setComponent("jTable", jTable);
 		JScrollPane jScrollPane = new JScrollPane(jTable); 
 		jScrollPane.setViewportView(jTable);
