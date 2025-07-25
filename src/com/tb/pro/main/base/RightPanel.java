@@ -1,14 +1,18 @@
 package com.tb.pro.main.base;
 
 import java.awt.CardLayout;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.List;
 
 import javax.swing.JPanel;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
+import com.tb.pro.Main;
+import com.tb.pro.main.TestFileDBListPanel;
 import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.common.enums.EnumsComponentsType;
+import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.main.sys.MainViewPanel;
 import com.tb.pro.utils.LogUtils;
 
 /**
@@ -17,9 +21,9 @@ import com.tb.pro.utils.LogUtils;
  *
  */
 public class RightPanel extends BasePanel{
-	
-	public RightPanel(Object parent) {
-		super(parent);
+
+	public RightPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
 		// TODO Auto-generated constructor stub
 	}
 
@@ -32,64 +36,46 @@ public class RightPanel extends BasePanel{
 
 	@Override
 	protected void addCompont() {
-		
-		/*
-		UserListPanel UserListPanel = new UserListPanel(this);
-		setComponent("userListPanel", UserListPanel);
-		JPanel ulPanel = UserListPanel.getPanel();
-		
-		OfficeListPanel officeListPanel = new OfficeListPanel(this);
-		setComponent("officeListPanel", officeListPanel);
-		JPanel olPanel = officeListPanel.getPanel();
 
-		jPanel.add(ulPanel);
-		jPanel.add(olPanel);
-		*/
+		//将面板加入到右侧内容面板中
+		addSubComponents(new MainViewPanel("MainViewPanel",thisComponentsInfo,thisComponentsInfo,false).thisComponentsInfo,true);
+		//rightPanel.addSubComponents(new UserListPanel("UserListPanel",rightPanel.thisComponentsInfo,rightPanel.thisComponentsInfo).thisComponentsInfo,true);
+		//rightPanel.addSubComponents(new OfficeListPanel("OfficeListPanel",rightPanel.thisComponentsInfo,rightPanel.thisComponentsInfo).thisComponentsInfo,true);
+		addSubComponents(new TestFileDBListPanel("TestFileDBListPanel",thisComponentsInfo,thisComponentsInfo,false).thisComponentsInfo,true);
 
 		jPanel.repaint();
 	}
 
-	public void changePanel(String panelName) {
+	public void changePanel(String instanceName) {
 		
-		LogUtils.log("切换数据面板："+panelName, this.getClass());
+		EnumsComponentsType enumsComponentsType = EnumsComponentsType.BaseListPanel;
 		
-		if (StringUtils.isBlank(panelName)) {
-			showMessage("panelName 为空");
+		if (StringUtils.equals(instanceName, "MainViewPanel")) {
+			enumsComponentsType = EnumsComponentsType.BasePanel;
+		}
+		ComponentsInfo tcomponentsInfo = getComponent(instanceName,enumsComponentsType,subBoxBasePanel);
+		LogUtils.log(tcomponentsInfo,"切换数据面板", this.getClass());
+		
+		if (StringUtils.isBlank(instanceName)) {
+			LogUtils.error("panelName 为空",this.getClass());
 			return;
 		}
-		if (components == null) {
-			showMessage("rightPanel中的没有数据视图面板");
-			return;
-		}
-		if (!components.containsKey(panelName)) {
-			showMessage("未找到名称为："+panelName+"的数据面板");
-			return;
-		}
 		
-		Set<String> keys = components.keySet();
-		Iterator<String> tIterator = keys.iterator();
+		List<ComponentsInfo> subComponentsInfos = thisComponentsInfo.getSubCompoentsInfoList();
 		
-		BasePanel panel = null;
-		while (tIterator.hasNext()) {
+		for (int i = 0; i < subComponentsInfos.size(); i++) {
+			ComponentsInfo componentsInfo = subComponentsInfos.get(i);
+			String name = componentsInfo.getName();
 			
-			String key = tIterator.next();
-			panel = (BasePanel) components.get(key);
-			
-			if (panelName.equals(key)) {
-				panel.getPanel().repaint();
-				panel.getPanel().setVisible(true);
+			if (StringUtils.equals(name, instanceName)) {
+				//要切换的面板
+				componentsInfo.getBasePanel().getPanel().repaint();
+				componentsInfo.getBasePanel().getPanel().setVisible(true);
 				
-			}else panel.getPanel().setVisible(false);
-			
+			}else componentsInfo.getBasePanel().getPanel().setVisible(false);
 		}
 
 		jPanel.repaint();
-	}
-
-	@Override
-	public JPanel reloadData() {
-		
-		return jPanel;
 	}
 	
 }

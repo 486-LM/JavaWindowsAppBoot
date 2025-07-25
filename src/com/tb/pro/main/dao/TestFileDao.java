@@ -1,4 +1,4 @@
-package com.tb.pro.dao;
+package com.tb.pro.main.dao;
 
 import java.util.HashMap;
 import java.util.List;
@@ -52,4 +52,5 @@ public class TestFileDao{
 	public TbToolsCommonResult<Map<String, Object>> get(String id) {
 		return dbBuildImpl.get("test", "id", id);
 	}
+	
 }

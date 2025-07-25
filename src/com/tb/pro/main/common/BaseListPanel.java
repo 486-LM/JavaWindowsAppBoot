@@ -1,9 +1,12 @@
 package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
+import java.util.Map;
 
 import javax.swing.JPanel;
 
+import com.tb.pro.main.common.enums.EnumsComponentsType;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.LogUtils;
 
 /**
@@ -12,9 +15,10 @@ import com.tb.pro.utils.LogUtils;
  *
  */
 public class BaseListPanel extends BasePanel{
-	
-	public BaseListPanel(Object parent) {
-		super(parent);
+
+	public BaseListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
+		// TODO Auto-generated constructor stub
 	}
 
 	@Override
@@ -28,18 +32,18 @@ public class BaseListPanel extends BasePanel{
 	protected void addCompont() {
 		
 		//query panel
-		BaseQueryPanel queryPanel = createQueryPanel(this);
-		BaseTablePanel tablePanel = createTablePanel(this);
+		BaseQueryPanel queryPanel = createQueryPanel("queryPanel",thisComponentsInfo,subBoxBasePanel);
+		BaseTablePanel tablePanel = createTablePanel("tablePanel",thisComponentsInfo,subBoxBasePanel);
 		
 		if (queryPanel != null) {
+			addSubComponents(queryPanel.thisComponentsInfo, false);
 			jPanel.add(queryPanel.getPanel(),BorderLayout.NORTH);
-			setComponent("queryPanel", queryPanel);
 		}else {
 			LogUtils.error("查询pannel创建失败", this.getClass());
 		}
 		if (tablePanel != null) {
+			addSubComponents(tablePanel.thisComponentsInfo, false);
 			jPanel.add(tablePanel.getPanel(),BorderLayout.CENTER);
-			setComponent("tablePanel", tablePanel);
 		}else {
 			LogUtils.error("表格pannel创建失败", this.getClass());
 		}
@@ -47,16 +51,22 @@ public class BaseListPanel extends BasePanel{
 	
 	public BaseTablePanel getTablePanel() {
 		
-		return (BaseTablePanel) getComponent("tablePanel");
+		return (BaseTablePanel) getComponent("tablePanel",EnumsComponentsType.BaseTablePanel,subBoxBasePanel).getBasePanel();
+		
+	}
+
+	public BaseTablePanel getQueryPanel() {
+		
+		return (BaseTablePanel) getComponent("queryPanel",EnumsComponentsType.BaseQueryPanel,subBoxBasePanel).getBasePanel();
 		
 	}
 	
 	@Override
-	protected JPanel reloadData() {
-		return getTablePanel().reloadData();
+	public JPanel reloadData(Map<String, Object> parameters) {
+		return getTablePanel().reloadData(parameters);
 	}
 
-	protected BaseQueryPanel createQueryPanel(Object parent) {return null;};
+	protected BaseQueryPanel createQueryPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box) {return null;};
 	
-	protected BaseTablePanel createTablePanel(Object parent) {return null;};
+	protected BaseTablePanel createTablePanel(String instanceName, ComponentsInfo parent, ComponentsInfo box) {return null;};
 }

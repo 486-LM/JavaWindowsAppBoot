@@ -1,20 +1,14 @@
 package com.tb.pro.common.dbmodel.fileDBModel;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
-import org.apache.commons.collections.map.HashedMap;
 
 import com.coolsn.modules.tb.fileDB.DBHandle;
 import com.coolsn.modules.tb.fileDB.DBTableHandle;
 import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 
-import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
 public class FileDbBuild{

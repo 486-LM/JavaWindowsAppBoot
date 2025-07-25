@@ -12,6 +12,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
 import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.entity.ComponentsInfo;
 
 /**
  * 首页视图
@@ -19,9 +20,9 @@ import com.tb.pro.main.common.BasePanel;
  *
  */
 public class MainViewPanel extends BasePanel{
-	
-	public MainViewPanel(Object parent) {
-		super(parent);
+
+	public MainViewPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
 	}
 
 	@Override
@@ -47,10 +48,4 @@ public class MainViewPanel extends BasePanel{
 		
 	}
 
-	@Override
-	public JPanel reloadData() {
-		
-		
-		return jPanel;
-	}
 }

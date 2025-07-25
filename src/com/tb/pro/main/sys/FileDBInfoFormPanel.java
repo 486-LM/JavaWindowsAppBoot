@@ -1,21 +1,11 @@
 package com.tb.pro.main.sys;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.HashMap;
-
-import javax.swing.JButton;
-import javax.swing.JDialog;
-
-import org.apache.commons.lang3.StringUtils;
-
+import com.coolsn.modules.tb.fileDB.DBHandle;
+import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 import com.tb.pro.common.dbmodel.fileDBModel.FileDbBuild;
 import com.tb.pro.main.common.BaseFormPanel;
 import com.tb.pro.main.common.BasePanel;
-import com.tb.pro.utils.JButtonUtils;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.LogUtils;
 
 /**
@@ -24,65 +14,14 @@ import com.tb.pro.utils.LogUtils;
  *
  */
 public class FileDBInfoFormPanel extends BaseFormPanel{
+	
+	public FileDBInfoFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
+	}
 
-	private String objName = this.getClass().getName();
-	
-	/**
-	 * 是否登录成功，默认失败
-	 */
-	public boolean loginSuccess = false;
 
-	public FileDBInfoFormPanel(Object parent) {
-		super(parent);
-	}
-	
-	@Override
-	protected void init() {
-		
-	}
-	
-	@Override
-	protected void addCompont() {
-		
-		//添加表单需要显示的字段
-		addButtonFieldComponent("file_db_path", "文件库路径");
-		
-	}
-	
-	@Override
-	public void tAddComponent() {
-		
-		BasePanel formPanel = new BasePanel(this) {};
-		
-		BasePanel buttonPanel = new BasePanel(this) {
-			
-			@Override
-			protected void init() {
-				jPanel.setLayout(new FlowLayout(1));
-			}
-			
-			@Override
-			protected void addCompont() {
-				// TODO Auto-generated method stub
-				
-				JButton saveButton = JButtonUtils.getButton("确定", Color.LIGHT_GRAY);
-				((BaseFormPanel)parent).setComponent("fileDBPathButton", saveButton);
-				jPanel.add(saveButton);
-			}
-			
-		};
-		
-		setComponent("formPanel", formPanel);
-		setComponent("buttonPanel", buttonPanel);
-		
-		formPanel.setBorder();
-		buttonPanel.setBorder();
-		
-		jPanel.add(formPanel.getPanel(),BorderLayout.CENTER);
-		jPanel.add(buttonPanel.getPanel(),BorderLayout.SOUTH);
-		
-	}
-	
+
+	/*
 	@Override
 	public void tAddListener() {
 		
@@ -102,7 +41,7 @@ public class FileDBInfoFormPanel extends BaseFormPanel{
 				
 				if (StringUtils.isBlank(fileDBPath)) {
 					//showMessage("文件数据库路径不能为空！"); return; 
-					fileDBPath = "C:\\Users\\Think\\Desktop\\testdb.txt";
+					fileDBPath = "C:\\Users\\Think\\Desktop\\fileDB_test.txt";
 				}
 				 
 				
@@ -115,17 +54,49 @@ public class FileDBInfoFormPanel extends BaseFormPanel{
 		});
 		
 	}
+	*/
 
 	
-	public void dialog() {
-		FileDBInfoFormPanel fileDBInfoFormPanel = new FileDBInfoFormPanel(this);
-		dialogOpen("文件数据库信息", 280, 190, fileDBInfoFormPanel,false);
+	@Override
+	protected BasePanel getForm(String name, ComponentsInfo parent, ComponentsInfo box) {
+		BasePanel basePanel = new BasePanel(name,parent,box,true) {
+
+			@Override
+			protected void addCompont() {
+				this.addFileButtonFieldComponent("file_db_path", "文件路径");
+			}
+			
+		};
+		return basePanel;
 	}
-	
+
+
+	public void dialog() {
+		dialogOpen("文件数据库信息", 280, 190, thisComponentsInfo,false);
+	}
+
 	@Override
 	protected void dialogClosing() {
 		
 		//showMessage("点击了关闭");
 		System.exit(0);
+	}
+
+	@Override
+	protected void submitButtonClick(String name,Object value) {
+		
+		Object fileDBPath = getParamenters("file_db_path");
+		
+		if (value == null) {
+			//showMessage("文件数据库路径不能为空！"); return; 
+			fileDBPath = "C:\\Users\\Think\\Desktop\\fileDB_test.txt";
+		}
+		
+		TbToolsCommonResult<DBHandle>  tbR = FileDbBuild.init(fileDBPath.toString());
+		if (!tbR.isSuccess()) {
+			LogUtils.error("文件数据库初始化失败！文件路径：【"+fileDBPath+"】", this.getClass());
+		}
+		
+		dialogDispose();
 	}
 }

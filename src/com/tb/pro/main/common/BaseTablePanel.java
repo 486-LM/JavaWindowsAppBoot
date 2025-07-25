@@ -1,11 +1,7 @@
 package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.TextField;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -13,136 +9,69 @@ import java.awt.event.MouseEvent;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
-import javax.swing.JLabel;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.border.Border;
 
+import com.tb.pro.main.common.enums.EnumsComponentsType;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.LogUtils;
 
 public abstract class BaseTablePanel extends BasePanel{
 	
-	private List<String> queryComponentNames = new ArrayList<String>(); //查询文本控件名
-	
+	public BaseTablePanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
+	}
 	//右键点击显示的按钮，1-详情，2-修改，3-删除
-	private List<String> showButtons = new ArrayList<>();
-	
-	/**
-	 * @param parent panel的父级窗口对象
-	 * @param x panel位置的起点x坐标
-	 * @param y panel位置的起点y坐标
-	 * @param width  panel的宽
-	 * @param height panel的高
-	 */
-	public BaseTablePanel(Object parent,int x,int y, int width, int height) {
-		
-		super(parent, x, y, width, height);
-		
-	}
-	/**
-	 * @param parent panel的父级窗口对象
-	 * @param width  panel的宽
-	 * @param height panel的高
-	 */
-	public BaseTablePanel(Object parent) {
-		
-		super(parent);
-		
-	}
+	private List<String> showButtons;
 
-	public JPanel getPanel() {
+	@Override
+	protected void init() {
+		super.init();
+
+		BasePanel parentPanel = parent.getBasePanel();
+
+		this.width = parentPanel.jPanel.getWidth();
 		
-		
-		if (this.jPanel != null) {
-			return jPanel;
-		}
+		jPanel.setVisible(true);
+		jPanel.setSize(width, 400);
+		jPanel.setLayout(new BorderLayout());
+
+		showButtons = new ArrayList<>();
 		showButtons.add("1");
 		showButtons.add("2");
 		showButtons.add("3");
-		
-		BasePanel parentPanel = (BasePanel)parent;
-
-		this.width = parentPanel.jPanel.getWidth();
-		//默认的初始化
-		JPanel panel = new JPanel();
-		panel.setVisible(true);
-		panel.setSize(width, 400);
-		//panel.setLayout(new FlowLayout(FlowLayout.CENTER));
-		panel.setLayout(new BorderLayout());
-		Border border = BorderFactory.createEtchedBorder();
-		panel.setBorder(border);
-		//panel.setBackground(Color.red);
-
-		jPanel = panel;
-		
-		init();
-		addCompont();
-		addListener();
-		
-		tAddComponent();
-		tTableListener();
-		/*if (UserUtils.isAdmin()) {
-		}*/
-
-		return jPanel;
-	};
+	}
+	
 	/**
 	 * 重新加载table数据
 	 */
 	@Override
-	public JPanel reloadData() {
+	public JPanel reloadData(Map<String, Object> parameters) {
 
-		JTable jTable = getDataTable();
-		if (jTable == null) {
-			LogUtils.error("未获取到数据表格pannel实例", this.getClass());
+		JTable jTable = null;
+		try {
+			jTable = getDataTable(parameters);
+		} catch (Exception e) {
+			LogUtils.error("表格组件创建失败", this.getClass(),e);
+			return null;
 		}
 
-		//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // 关闭自动调整
-		//jTable.setPreferredScrollableViewportSize(new Dimension(jPanel.getWidth(), jPanel.getHeight())); 
-		setComponent("jTable", jTable);
-		
-		JScrollPane jScrollPane = (JScrollPane)getComponent("jScrollPane");
-		jScrollPane.setViewportView(jTable);
-		jScrollPane.repaint();
-		
-		tTableListener();//由于table已经是新的对象了，所以这里重新声明监听事件
+		rebuildTable(jTable);
 		
 		return jPanel;
-	}
-	
-	/**
-	 * 添加右键点击菜单
-	 * @param name 查询字段名
-	 * @param labelName label显示字符串
-	 */
-	protected void addClickMenuComponent(String name,String labelName) {
-		
-		JLabel bl1=new JLabel(labelName);
-		
-		bl1.setFont(new Font("宋体",Font.BOLD,20));
-		bl1.setForeground(Color.blue);
-		setComponent(name+"Label", bl1);
-		
-		jPanel.add(bl1);
-		
-		final TextField tField = new TextField("",5);
-		jPanel.add(tField);
-		setComponent(name+"TextField", tField);
-		queryComponentNames.add(name);
 	}
 	
 	/**
 	 * 获取数据表格
 	 * @return
 	 */
-	protected abstract JTable getDataTable();
+	protected abstract JTable getDataTable(Map<String, Object> parameters);
 	/**
 	 * 删除数据
 	 * @return
@@ -153,51 +82,66 @@ public abstract class BaseTablePanel extends BasePanel{
 	 * 监听修改按钮点击事件
 	 * @throws SQLException 
 	 */
-	protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) {return null;};
+	protected ComponentsInfo updateButtonClick(String id) {return null;};
 	
 	/**
 	 * 监听详情按钮点击事件
 	 * @throws SQLException 
 	 */
-	protected BasePanel detailButtonClick(String id,BasePanel detailPanel) {return null;};
+	protected ComponentsInfo detailButtonClick(String id) {return null;};
 	
-	
-	private void tAddComponent() {
+	@Override
+	protected void addCompont() {
 		
 		JTable jTable = null;
 		try {
-			jTable = getDataTable();
+			jTable = getDataTable(null);
 		} catch (Exception e) {
 			LogUtils.error("表格组件创建失败", this.getClass(),e);
 			return;
 		}
+		rebuildTable(jTable);
+	}
+	
+	private void rebuildTable(JTable jTable) {
+		
 		if (jTable == null) {
 			LogUtils.error("表格组件创建失败", this.getClass());
 			return;
 		}
-
+		
 		int tableHeight = jTable.getHeight();
 		if (tableHeight <= 10) {
 			tableHeight = 200;
 		}
+		
 		//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // 关闭自动调整
 		jTable.setPreferredScrollableViewportSize(new Dimension(width-30,tableHeight)); 
-		setComponent("jTable", jTable);
-		JScrollPane jScrollPane = new JScrollPane(jTable); 
+		ComponentsInfo componentsInfo = getComponent("jTable", EnumsComponentsType.Table);
+		if (componentsInfo != null) {
+			//重置为新的pannel
+			componentsInfo.setThisObject(jTable);
+		}else {
+			addSubComponents(new ComponentsInfo("jTable", "jTable", EnumsComponentsType.Table, jTable),false);
+		}
+		
+		ComponentsInfo jScrollPaneComponentsInfo = getComponent("jScrollPane", EnumsComponentsType.scrollpanel);
+		JScrollPane jScrollPane = new JScrollPane();
+		if (jScrollPaneComponentsInfo != null) {
+			jScrollPane = (JScrollPane) jScrollPaneComponentsInfo.getComponent();
+		}else {
+			addSubComponents(new ComponentsInfo("jScrollPane", "jScrollPane", EnumsComponentsType.scrollpanel, jScrollPane),false);
+			jPanel.add(jScrollPane,BorderLayout.CENTER);
+		}
+		
 		jScrollPane.setViewportView(jTable);
-		setComponent("jScrollPane", jScrollPane);
-
-		jPanel.add(jScrollPane,BorderLayout.CENTER);
 		
 	}
 	
-	public JScrollPane getJScrollPane() {
-		return (JScrollPane) getComponent("jScrollPane");
-	}
-	
-	private void tTableListener() {
+	@Override
+	protected void addListener() {
 		
-		JTable jTable = (JTable) getComponent("jTable");
+		JTable jTable = (JTable) getComponent("jTable",EnumsComponentsType.Table).getComponent();
 		if (jTable == null) {
 			return;
 		}
@@ -222,14 +166,12 @@ public abstract class BaseTablePanel extends BasePanel{
 		            detailMenItem.addActionListener(new ActionListener() {
 		                public void actionPerformed(ActionEvent evt) {
 		                    Object id = jTable.getValueAt(focusedRowIndex, 0);
-		                    BasePanel detailPanel = (BasePanel)getListPanel().getComponent("detailPanel");
 		                    try {
 		                    	
-		                    	detailPanel = detailButtonClick(id==null?"":id.toString(),detailPanel);
-		                    	getListPanel().setComponent("detailPanel", detailPanel);
+		                    	detailButtonClick(id==null?"":id.toString());
+		                    	
 		                    }catch (Exception e) {
 		                    	LogUtils.error("详情操作失败", this.getClass(),e);
-								showMessage("catch error "+e.getLocalizedMessage());
 							}
 		                }
 		            });
@@ -244,7 +186,7 @@ public abstract class BaseTablePanel extends BasePanel{
 
 			                    Object id = jTable.getValueAt(focusedRowIndex, 0);
 			                    if (deleteData(id.toString())) {
-									reloadData();
+									reloadData(null);
 								}
 			                    
 							}
@@ -255,11 +197,10 @@ public abstract class BaseTablePanel extends BasePanel{
 		            updateMenItem.addActionListener(new ActionListener() {
 		                public void actionPerformed(ActionEvent evt) {
 		                    Object id = jTable.getValueAt(focusedRowIndex, 0);
-		                    BasePanel updateFormPanel = (BasePanel) getComponent("updateFormPanel");
 		                    try {
 		                    	
-		                    	updateFormPanel = updateButtonClick(id==null?"":id.toString(),updateFormPanel);
-		                    	setComponent("updateFormPanel", updateFormPanel);
+		                    	updateButtonClick(id==null?"":id.toString());
+		                    	
 		                    }catch (Exception e) {
 		                    	LogUtils.error("修改操作失败", this.getClass(),e);
 								showMessage("catch error "+e.getLocalizedMessage());

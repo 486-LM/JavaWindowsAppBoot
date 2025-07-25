@@ -1,16 +1,14 @@
 package com.tb.pro.main.base;
 
 import java.awt.Color;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.io.File;
 
 import javax.swing.JButton;
-import javax.swing.JFileChooser;
-import javax.swing.JFrame;
 
-import com.tb.pro.Main;
+import org.apache.commons.lang3.StringUtils;
+
 import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.common.enums.EnumsComponentsType;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.JButtonUtils;
 
 /**
@@ -20,55 +18,31 @@ import com.tb.pro.utils.JButtonUtils;
  */
 public class TopPanel extends BasePanel{
 	
-	
-	public TopPanel(JFrame parent) {
-		super(parent);
+	public TopPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
 		// TODO Auto-generated constructor stub
 	}
 
-	protected void init() {
-		
-		setBorder();
-		
-	}
-	
+
 	protected void addCompont() {
 		
 		JButton fileButton = JButtonUtils.getButton("文件", Color.LIGHT_GRAY);
-		this.jPanel.add(fileButton);
-		setComponent("fileButton", fileButton);
+		addSubComponents(new ComponentsInfo("optionFileButton", "optionFileButton", EnumsComponentsType.ButtonFile,thisComponentsInfo,thisComponentsInfo, fileButton),true);
 		
 		JButton logButton = JButtonUtils.getButton("日志", Color.LIGHT_GRAY);
-		this.jPanel.add(logButton);
-		setComponent("logButton", logButton);
+		addSubComponents(new ComponentsInfo("optionLogButton", "optionLogButton", EnumsComponentsType.ButtonNormal,thisComponentsInfo,thisComponentsInfo, logButton),true);
 	}
 
+	
 	@Override
-	protected void addListener() {
+	protected void buttonClick(String name, Object value) {
 		
-		JButton jButton = (JButton) getComponent("fileButton");
-		
-		jButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				JFileChooser fileChooser = new JFileChooser();
-                int returnValue = fileChooser.showOpenDialog(null); // 显示文件选择对话框
-                if (returnValue == JFileChooser.APPROVE_OPTION) {
-                    File selectedFile = fileChooser.getSelectedFile();
-                    showMessage("Selected file: " + selectedFile.getAbsolutePath());
-                }
-			}
-		});
-		
-		JButton logButton = (JButton) getComponent("logButton");
-		
-		logButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				Main.logInfoPanel.jDialog.setVisible(true);
-			}
-		});
+		if (StringUtils.equals(name, "optionFileButton")) {
+			showMessage("Selected file: " + value.toString());
+		}else if (StringUtils.equals(name, "optionLogButton")) {
+			getMainPanel().logInfoPanel.dialogShow();
+		}
+		super.buttonClick(name, value);
 	}
+
 }

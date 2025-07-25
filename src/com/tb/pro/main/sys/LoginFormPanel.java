@@ -1,29 +1,15 @@
 package com.tb.pro.main.sys;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.sql.SQLException;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JTextField;
-
-import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.Logger;
 
-import com.tb.pro.common.CommonTextField;
 import com.tb.pro.common.Constant;
-import com.tb.pro.common.UserUtils;
-import com.tb.pro.dao.UserDao;
 import com.tb.pro.main.common.BaseFormPanel;
-import com.tb.pro.main.common.BasePanel;
-import com.tb.pro.utils.JButtonUtils;
+import com.tb.pro.main.dao.UserDao;
+import com.tb.pro.main.entity.ComponentsInfo;
 
 /**
  * 登录表单
@@ -32,24 +18,21 @@ import com.tb.pro.utils.JButtonUtils;
  */
 public class LoginFormPanel extends BaseFormPanel{
 
-	private Logger logger = Logger.getLogger(LoginFormPanel.class);
-	private String objName = this.getClass().getName();
+	public LoginFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
+	}
 	
 	/**
 	 * 是否登录成功，默认失败
 	 */
 	public boolean loginSuccess = false;
 	
-	private UserDao userDao = new UserDao();
-
-	public LoginFormPanel(Object parent) {
-		super(parent);
-		// TODO Auto-generated constructor stub
-	}
+	private UserDao userDao;
 	
 	@Override
 	protected void init() {
-		
+		userDao = new UserDao();
+		super.init();
 	}
 	
 	@Override
@@ -61,6 +44,7 @@ public class LoginFormPanel extends BaseFormPanel{
 		
 	}
 	
+	/*
 	@Override
 	public void tAddComponent() {
 		
@@ -160,12 +144,11 @@ public class LoginFormPanel extends BaseFormPanel{
 		});
 		
 	}
+	*/
 
 	
 	public void dialog() {
-		// TODO Auto-generated method stub
-		LoginFormPanel loginFormPanel = new LoginFormPanel(this);
-		dialogOpen("登录", 280, 190, loginFormPanel,false);
+		dialogOpen("登录", 280, 190, thisComponentsInfo,false);
 	}
 	
 	@Override

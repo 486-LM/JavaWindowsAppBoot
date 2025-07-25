@@ -2,9 +2,8 @@ package com.tb.pro.main.base;
 
 import java.awt.BorderLayout;
 
-import javax.swing.JFrame;
-
 import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.entity.ComponentsInfo;
 
 /**
  * 左侧菜单窗口
@@ -13,9 +12,8 @@ import com.tb.pro.main.common.BasePanel;
  */
 public class LeftPanel extends BasePanel{
 	
-	
-	public LeftPanel(JFrame parent) {
-		super(parent);
+	public LeftPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
 		// TODO Auto-generated constructor stub
 	}
 
@@ -29,7 +27,8 @@ public class LeftPanel extends BasePanel{
 	@Override
 	protected void addCompont() {
 		
-		jPanel.add(new menuPanel(this).getPanel(),BorderLayout.CENTER);
+		menuPanel menuPanel = new menuPanel("menu",thisComponentsInfo,thisComponentsInfo,true);
+		addSubComponents(menuPanel.thisComponentsInfo,true);
 	}
 	
 }

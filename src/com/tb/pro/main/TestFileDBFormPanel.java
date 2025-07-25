@@ -3,8 +3,10 @@ package com.tb.pro.main;
 import java.util.Map;
 
 import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
-import com.tb.pro.dao.TestFileDao;
 import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.dao.TestFileDao;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.LogUtils;
 
 /**
@@ -14,23 +16,34 @@ import com.tb.pro.utils.LogUtils;
  */
 public class TestFileDBFormPanel extends BaseFormPanel{
 	
-	private TestFileDao testFileDao = new TestFileDao();
+	private TestFileDao testFileDao;
 
-	public TestFileDBFormPanel(Object parent) {
-		super(parent);
-		// TODO Auto-generated constructor stub
+	public TestFileDBFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
 	}
 	
 	@Override
-	protected void addCompont() {
-		
-		addTextFieldComponent("name", "名称");
-		addTextFieldComponent("sort", "排序");
-		
+	protected void init() {
+		testFileDao = new TestFileDao();
+		super.init();
+	}
+	
+	@Override
+	protected BasePanel getForm(String name, ComponentsInfo parent, ComponentsInfo box) {
+		BasePanel basePanel = new BasePanel(name,parent,box,true) {
+
+			@Override
+			protected void addCompont() {
+				this.addTextFieldComponent("name", "名称");
+				this.addTextFieldComponent("sort", "排序");
+			}
+			
+		};
+		return basePanel;
 	}
 
 	@Override
-	protected int insertData(Map<String, Object> parameters){
+	protected Integer insertData(Map<String, Object> parameters){
 		
 		String name = (String) parameters.get("name");
 		String sort = (String) parameters.get("sort");
@@ -42,7 +55,7 @@ public class TestFileDBFormPanel extends BaseFormPanel{
 	}
 
 	@Override
-	protected int updateData(Map<String, Object> parameters){
+	protected Integer updateData(Map<String, Object> parameters){
 		// TODO Auto-generated method stub
 		String name = (String) parameters.get("name");
 		String sort = (String) parameters.get("sort");

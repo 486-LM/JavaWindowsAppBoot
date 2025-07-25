@@ -6,12 +6,13 @@ import java.util.Map;
 
 import javax.swing.JTable;
 
-import com.tb.pro.dao.UserDao;
-import com.tb.pro.main.common.BaseFormPanel;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 import com.tb.pro.main.common.BaseListPanel;
-import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
 import com.tb.pro.main.common.BaseTablePanel;
+import com.tb.pro.main.dao.UserDao;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.JTableUtils;
 
 /**
@@ -21,54 +22,55 @@ import com.tb.pro.utils.JTableUtils;
  */
 public class UserListPanel extends BaseListPanel{
 	
-	private UserDao userDao = new UserDao();
-	
-	public UserListPanel(Object parent) {
-		super(parent);
-		// TODO Auto-generated constructor stub
+	private UserDao userDao;
+
+	public UserListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
 	}
 
+	@Override
+	protected void init() {
+		userDao = new UserDao();
+		super.init();
+	}
 	
 	@Override
-	protected BaseQueryPanel createQueryPanel(Object parent) {
-		BaseQueryPanel baseQueryPanel = new BaseQueryPanel(this) {
+	protected BaseQueryPanel createQueryPanel(String name,ComponentsInfo parent,ComponentsInfo box) {
+		
+		BaseQueryPanel baseQueryPanel = new BaseQueryPanel(name,parent,box,true) {
 			
 			@Override
 			protected void addCompont() {
-				// TODO Auto-generated method stub
 				//添加需要查询的字段
 				addTextFieldComponent("name", "姓名");
 				addTextFieldComponent("login_name", "登录名");
-			}
-
-			@Override
-			protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
 				
-				//弹出表单
-				if (addFormPanel == null) {
-					addFormPanel = new UserFormPanel(UserListPanel.this);
-				}
-				dialogOpen("新增用户", 510, 500, addFormPanel);
-				
-				return addFormPanel;
+				super.addCompont();
 			}
+			
 		};
 		return baseQueryPanel;
 	}
 
-
+	
 	@Override
-	protected BaseTablePanel createTablePanel(Object parent) {
+	protected BaseTablePanel createTablePanel(String name,ComponentsInfo parent,ComponentsInfo box) {
 		
-		BaseTablePanel baseTablePanel = new BaseTablePanel(this) {
+		BaseTablePanel baseTablePanel = new BaseTablePanel(name,parent,box,true) {
 
 			@Override
-			protected JTable getDataTable() {
+			protected JTable getDataTable(Map<String, Object> parameters) {
 				
-				String name = (String) getListPanel().getParamenters("name");
+				String name = getParamenters("name", parameters);
 				
 				List<Map<String, Object>> datas = userDao.findUsers(name);
 				
+				datas = Lists.newArrayList();
+				Map<String, Object> row = Maps.newHashMap();
+				row.put("id", "1");
+				row.put("login_name", "2");
+				row.put("name", "3");
+				datas.add(row);
 				JTable table = JTableUtils.getTable(new Object[] {"id","登录名","姓名"}, new String[] {"id","login_name","name"},0, datas, width, height);
 				
 				return table;
@@ -94,22 +96,9 @@ public class UserListPanel extends BaseListPanel{
 			}
 			
 			@Override
-			protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) {
+			protected ComponentsInfo updateButtonClick(String id) {
 				
-				if (updateFormPanel == null) {
-					
-					updateFormPanel = new UserFormPanel(UserListPanel.this);
-					
-				}
-				updateFormPanel.setParamenters("id", id);
-				boolean refreshData = ((UserFormPanel)updateFormPanel).refreshData();
-				if (!refreshData) {//刷新失败
-					showMessage("数据刷新失败");
-					return null;
-				}
-				dialogOpen("修改用户", 510, 500, updateFormPanel);
-				
-				return updateFormPanel;
+				return null;
 			}
 		};
 

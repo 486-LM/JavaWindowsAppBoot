@@ -1,18 +1,40 @@
 package com.tb.pro.main.common;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFileChooser;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.border.Border;
 
-import com.tb.pro.Main;
-import com.tb.pro.main.common.enums.EnumsComponentsNameSuffix;
-import com.tb.pro.utils.LogUtils;
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.ObjectUtils;
 
-import net.sf.json.JSONObject;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
+import com.tb.pro.Main;
+import com.tb.pro.common.CommonTextField;
+import com.tb.pro.main.common.enums.EnumsComponentsNameSuffix;
+import com.tb.pro.main.common.enums.EnumsComponentsType;
+import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.utils.JButtonUtils;
+import com.tb.pro.utils.LogUtils;
 
 /**
  * panel 公共父类
@@ -26,41 +48,61 @@ public abstract class BasePanel extends BaseDialog{
 	protected int x = 0;
 	protected int y = 0;
 	
+	/**
+	 * 上下文全basePanel实例
+	 */
+	private Map<String, ComponentsInfo> allComponentInstance = Main.allComponentInstance;
+	
 	protected JPanel jPanel;
-	public Object parent;//父级窗口对象
+	//父级窗口对象
+	public ComponentsInfo parent;
+	//当前组件所属的域
+	protected ComponentsInfo boxBasePanel;
+	//子组件所属的域，如果不指定那么就集成当前组件的容器
+	public ComponentsInfo subBoxBasePanel;
+	//当前组件的实例名称
+	protected String instanceName;
+	
 	protected Map<String,Object> parameters = new HashMap<String,Object>();//请求参数
 	/**
-	 * 所有的pannel实例
+	 * boxBasePanel的组件实例
 	 */
-	protected Map<String,Object> components = new HashMap<>();
+	protected Map<String,ComponentsInfo> componentsInfosMap = Maps.newHashMap();
 	/**
-	 * @param parent panel的父级窗口对象
-	 * @param x panel位置的起点x坐标
-	 * @param y panel位置的起点y坐标
-	 * @param width  panel的宽
-	 * @param height panel的高
+	 * 同样是boxBasePanel的组件的实例，增加一个这个主要是有顺序用于页面布局以及后续其他方便使用
 	 */
-	public BasePanel(Object parent,int x,int y, int width, int height) {
-		
-		this.x = x;
-		this.y = y;
-		this.width = width;
-		this.height = height;
-		this.parent = parent;
-		
-		//getPanel();
-	}
+	//protected List<ComponentsInfo> componentsInfos = Lists.newArrayList();
 	/**
-	 * @param parent panel的父级窗口对象
+	 * 本实例封装
 	 */
-	public BasePanel(Object parent) {
-		this.parent = parent;
-	}
-
-	public JPanel getPanel() {
+	public ComponentsInfo thisComponentsInfo;
+	/**
+	 * 当前视图数据
+	 */
+	protected Map<String, Object> currentData = Maps.newHashMap();
+	
+	/**
+	 * 
+	 * @param instanceName 实例名称
+	 * @param parent 父级
+	 * @param box 所属容器组件
+	 * @param followBox 子组件是否跟当前组件同容器
+	 */
+	public BasePanel(String instanceName,ComponentsInfo parent,ComponentsInfo box,boolean followBox) {
 		
-		if (this.jPanel != null) {
-			return jPanel;
+		BasePanel boxBasePanel = box.getBasePanel();
+		
+		this.componentsInfosMap = boxBasePanel != null ? boxBasePanel.componentsInfosMap : componentsInfosMap;
+		//this.componentsInfos = boxBasePanel != null ? boxBasePanel.componentsInfos : componentsInfos;
+		this.parameters = boxBasePanel != null ? boxBasePanel.parameters : parameters;
+		this.thisComponentsInfo = new ComponentsInfo(instanceName, instanceName, getEnumsComponentsType(this),parent,box,this);
+		this.instanceName = instanceName;
+		this.boxBasePanel = box;
+		this.parent = parent;
+		if (followBox) {
+			this.subBoxBasePanel = box;
+		}else {
+			this.subBoxBasePanel = thisComponentsInfo;
 		}
 		
 		//默认的初始化
@@ -69,6 +111,8 @@ public abstract class BasePanel extends BaseDialog{
 		panel.setSize(width, height);
 		panel.setLayout(new FlowLayout(0));
 		panel.setVisible(true);
+		Border border = BorderFactory.createEtchedBorder();
+		panel.setBorder(border);
 
 		jPanel = panel;
 		
@@ -76,6 +120,10 @@ public abstract class BasePanel extends BaseDialog{
 		addCompont();
 		addListener();
 		
+		//refreshData();
+	}
+
+	public JPanel getPanel() {
 		return jPanel;
 	};
 	/**
@@ -100,66 +148,444 @@ public abstract class BasePanel extends BaseDialog{
 		
 		return jPanel;
 	};
-	/**
-	 * 设置边框
-	 */
-	public void setBorder() {
-		getPanel();
-		Border border = BorderFactory.createEtchedBorder();
-		jPanel.setBorder(border);
+
+	public ComponentsInfo addSubComponents(ComponentsInfo subComponentsInfo,boolean addToParent) {
 		
-	}
-	/**
-	 * 
-	 */
-	public BasePanel addToParent() {
-		if (this instanceof BasePanel && parent instanceof BasePanel) {
-			BasePanel basePanel = (BasePanel)parent;
-			basePanel.setComponent(this.getClass().getName(), this);
-			basePanel.getPanel().add(getPanel());
-			basePanel.getPanel().repaint();
+		if (subComponentsInfo.getParent() == null) {
+			subComponentsInfo.setParent(thisComponentsInfo);
 		}
-		return this;
+		if (subComponentsInfo.getBoxComponentsInfo() == null) {
+			subComponentsInfo.setBoxComponentsInfo(subBoxBasePanel);
+		}
+		//
+		BasePanel parentPanel = subComponentsInfo.getParent().getBasePanel();
+		
+		if (parentPanel != null) {
+			if (addToParent) {
+				
+				subComponentsInfo.getParent().addSubCompoentsInfoList(subComponentsInfo);
+				
+				if (subComponentsInfo.getBasePanel() != null) {
+					//
+					JPanel subPanel = subComponentsInfo.getBasePanel().getPanel();
+					//将子组件加入到容器中
+					parentPanel.getPanel().add(subPanel);
+				}else {
+					//普通组件
+					parentPanel.getPanel().add(subComponentsInfo.getComponent());
+				}
+				parentPanel.getPanel().repaint();
+			}
+		}
+		
+		setComponent(subComponentsInfo);
+		
+		return subComponentsInfo;
 	}
+	
+	
 	/**
 	 * 放入控件对象
 	 * @param name 控件命名
 	 * @param component 控件对象
 	 */
-	public void setComponent(String name,Object component) {
-		LogUtils.log("生成新的组件对象："+name+" \r\n\t\t\t所属 "+this.getClass().getName(),this.getClass());
-		components.put(name, component);
-	}
-	/**
-	 * 放入控件对象
-	 * @param name 控件命名
-	 * @param component 控件对象
-	 */
-	public void setComponent(String name,EnumsComponentsNameSuffix enumsComponentsNameSuffix,Object component) {
-		name = name+"_"+enumsComponentsNameSuffix.nameSuffix;
-		setComponent(name, component);
+	public void setComponent(ComponentsInfo component) {
+
+		if (component.getParent() == null) {
+			component.setParent(thisComponentsInfo);
+		}
+		if (component.getBoxComponentsInfo() == null) {
+			component.setBoxComponentsInfo(subBoxBasePanel);
+		}
+		
+		String name = getInstaceName(component);
+		if (componentsInfosMap.containsKey(name)) {
+			LogUtils.error("生成新的组件对象已经存在了："+name,this.getClass());
+			return;
+		}else {
+			LogUtils.log(component,"生成新的组件对象",this.getClass());
+		}
+		
+		
+		componentsInfosMap.put(name, component);
+		allComponentInstance.put(name, component);
 	}
 	
 	/**
-	 * 获取控件对象
-	 * @param name 控件命名
+	 * 获取实例
+	 * @param instanceName 实例名称
+	 * @return
 	 */
-	public  Object getComponent(String name,EnumsComponentsNameSuffix enumsComponentsNameSuffix) {
-		name = name+"_"+enumsComponentsNameSuffix.nameSuffix;
-		return getComponent(name);
-	}
-	/**
-	 * 获取控件对象
-	 * @param name 控件命名
-	 */
-	public  Object getComponent(String name) {
-		LogUtils.log("获取组件对象："+name+" \r\n\t\t\t从 ["+this.getClass().getName()+"]",this.getClass());
-		if (!components.containsKey(name)) {
-			LogUtils.error("未找到"+name+"的组件",this.getClass());
+	public ComponentsInfo getComponent(String instanceName) {
+		
+		if (allComponentInstance.containsKey(instanceName)) {
+			ComponentsInfo componentsInfo = allComponentInstance.get(instanceName);
+			LogUtils.log(componentsInfo, "获取到实例", this.getClass());
+			return componentsInfo;
+		}else {
+			LogUtils.log("未找到【"+instanceName+"】对应的实例", this.getClass());
 			return null;
 		}
-		return components.get(name);
+		
 	}
+	
+	/**
+	 * 获取实例
+	 * @param instanceName 实例名称
+	 * @return
+	 */
+	public ComponentsInfo getComponent(String name,EnumsComponentsType enumsComponentsType,ComponentsInfo box) {
+		
+		ComponentsInfo thisComponentsInfo = new ComponentsInfo(name, name, enumsComponentsType,null,box, null);
+		String instanceName = getInstaceName(thisComponentsInfo);
+		
+		return getComponent(instanceName);
+		
+	}
+
+	/**
+	 * 获取实例
+	 * @param instanceName 实例名称
+	 * @return
+	 */
+	public ComponentsInfo getComponent(String name,EnumsComponentsType enumsComponentsType) {
+		
+		ComponentsInfo thisComponentsInfo = new ComponentsInfo(name, name, enumsComponentsType,null,subBoxBasePanel, null);
+		String instanceName = getInstaceName(thisComponentsInfo);
+		
+		return getComponent(instanceName);
+		
+	}
+	
+	/**
+	 * 添加输入框
+	 * @param name 查询字段名
+	 * @param labelName label显示字符串
+	 */
+	protected void addTextFieldComponent(String name,String labelName) {
+		
+		BasePanel basePanel = getTextFieldComponentItem(name, labelName,thisComponentsInfo,subBoxBasePanel);
+		addSubComponents(basePanel.thisComponentsInfo,true);
+	}
+	
+	/**
+	 * 添加输入框
+	 * @param name 查询字段名
+	 * @param labelName label显示字符串
+	 */
+	protected void addTableComponent(String name,JTable jTable) {
+		
+		BaseTablePanel baseTablePanel = getTableComponentItem(name, jTable,thisComponentsInfo,subBoxBasePanel);
+		addSubComponents(baseTablePanel.thisComponentsInfo,true);
+	}
+
+	/**
+	 * 添加按钮
+	 * @param name 查询字段名
+	 * @param labelName label显示字符串
+	 */
+	protected void addFileButtonFieldComponent(String name,String labelName) {
+
+		BasePanel basePanel = getFileButtonFieldComponent(name, labelName,thisComponentsInfo,subBoxBasePanel);
+		addSubComponents(basePanel.thisComponentsInfo,true);
+	}
+
+	/**
+	 * 添加按钮
+	 * @param name 查询字段名
+	 * @param labelName label显示字符串
+	 */
+	protected void addNormalButtonFieldComponent(String name,String labelName) {
+		
+		BasePanel basePanel = getNormalButtonFieldComponent(name, labelName,thisComponentsInfo,subBoxBasePanel);
+		addSubComponents(basePanel.thisComponentsInfo,true);
+	}
+	
+	/**
+	 * 添加输入框
+	 * @param name 查询字段名
+	 * @param labelName label显示字符串
+	 * @param replaceValue 替换内容
+	 */
+	private BasePanel getTextFieldComponentItem(String name,String labelName,ComponentsInfo parent,ComponentsInfo box) {
+		
+		BasePanel itemPanel = new BasePanel(name,parent,box,true) {
+			
+			@Override
+			protected void addCompont() {
+				
+				jPanel.setLayout(new GridLayout(1,2));
+				
+				JLabel bl1=new JLabel(labelName);
+				bl1.setFont(new Font("宋体",Font.BOLD,15));
+				bl1.setForeground(Color.blue);
+				bl1.setPreferredSize(new Dimension(100, 25));
+				setComponent(new ComponentsInfo(name, labelName, EnumsComponentsType.Label,bl1));
+				jPanel.add(bl1);
+				
+				CommonTextField commonTextField = new CommonTextField();
+				//commonTextField.setReplaceValue(replaceValue);
+				JTextField tField = commonTextField.gettField();
+				tField.setEditable(true);
+				
+				jPanel.add(tField);
+				setComponent(new ComponentsInfo(name, labelName, EnumsComponentsType.Text,tField));
+				jPanel.repaint();
+			}
+		};
+		
+		return itemPanel;
+		
+	}
+	
+	/**
+	 * 添加表格
+	 * @param name 组件名
+	 * @param tableData 表格数据
+	 */
+	private BaseTablePanel getTableComponentItem(String name,JTable jTable,ComponentsInfo parent,ComponentsInfo box) {
+		
+		BaseTablePanel itemPanel = new BaseTablePanel(name,parent,box,true) {
+			
+			@Override
+			protected JTable getDataTable(Map<String, Object> parameters) {
+				//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+				return jTable;
+			}
+
+			@Override
+			protected void init() {
+				//不显示右键菜单
+				//this.setShowButtons(null);
+			}
+			
+		};
+		
+		//构建一下panel，不然会无限构建
+		itemPanel.getPanel();
+		
+		return itemPanel;
+		
+	}
+	
+	/**
+	 * 添加按钮
+	 * @param name 查询字段名
+	 * @param labelName label显示字符串
+	 */
+	private BasePanel getFileButtonFieldComponent(String name,String labelName,ComponentsInfo parent,ComponentsInfo box) {
+		
+		BasePanel itemPanel = new BasePanel(name,parent,box,true) {
+			
+			@Override
+			protected void addCompont() {
+				
+				JLabel bl1=new JLabel(labelName);
+				
+				bl1.setFont(new Font("宋体",Font.BOLD,15));
+				bl1.setForeground(Color.blue);
+				bl1.setPreferredSize(new Dimension(100, 25));
+				setComponent(new ComponentsInfo(name, labelName, EnumsComponentsType.Label,bl1));
+				
+				jPanel.add(bl1,BorderLayout.WEST);
+				
+				JButton fileButton = JButtonUtils.getButton("文件", Color.LIGHT_GRAY);
+				jPanel.add(fileButton,BorderLayout.EAST);
+				setComponent(new ComponentsInfo(name, labelName, EnumsComponentsType.ButtonFile,fileButton));
+				jPanel.repaint();
+			}
+			
+		};
+		
+		return itemPanel;
+		
+	}
+	
+	/**
+	 * 添加按钮
+	 * @param name 查询字段名
+	 * @param labelName label显示字符串
+	 */
+	private BasePanel getNormalButtonFieldComponent(String name,String labelName,ComponentsInfo parent,ComponentsInfo box) {
+		
+		BasePanel itemPanel = new BasePanel(name,parent,box,true) {
+			
+			@Override
+			protected void addCompont() {
+				
+				JButton normButton = JButtonUtils.getButton(labelName, Color.LIGHT_GRAY);
+				jPanel.add(normButton,BorderLayout.EAST);
+				setComponent(new ComponentsInfo(name, labelName, EnumsComponentsType.ButtonNormal,normButton));
+				jPanel.repaint();
+			}
+
+			@Override
+			protected void buttonClick(String name, Object value) {
+				super.buttonClick(name, value);
+				parent.getBasePanel().buttonClick(name, value);
+			}
+		};
+		
+		return itemPanel;
+		
+	}
+	
+	
+	
+	/**
+	 * 获取main
+	 * @return
+	 */
+	public Main getMainPanel() {
+		
+		return Main.getMain();
+	}
+	
+	/**
+	 * panel初始化
+	 */
+	protected void init() {};
+	/**
+	 * panel中添加其他控件的方法
+	 */
+	protected void addCompont() {};
+
+	/**
+	 * 需要自定义重置大小，例如刷新面板里面的元素什么大小的
+	 */
+	protected void resize() {};
+	/**
+	 * 所有监听事件
+	 */
+	protected void addListener() {
+		
+		/**
+		 * 按钮监听
+		 */
+		for(ComponentsInfo componentsInfo : componentsInfosMap.values()) {
+			
+			EnumsComponentsType enumsComponentsType = componentsInfo.getEnumsComponentsType();
+			String name = componentsInfo.getName();
+			
+			if (componentsInfo.isBeRegisterListener()) {
+				continue;
+			}
+			componentsInfo.setBeRegisterListener(true);
+			
+			if (enumsComponentsType.compareTo(EnumsComponentsType.ButtonFile) == 0 || enumsComponentsType.compareTo(EnumsComponentsType.ButtonNormal) == 0) {
+				
+				LogUtils.log(componentsInfo,"初始化按钮监听事件", this.getClass());
+				
+				JButton jButton = (JButton) componentsInfo.getComponent();
+				jButton.addActionListener(new ActionListener() {
+					@Override
+					public void actionPerformed(ActionEvent e) {
+						LogUtils.log(componentsInfo,"点击了按钮", this.getClass());
+						Object value = "";
+						
+						if (enumsComponentsType.compareTo(EnumsComponentsType.ButtonFile) == 0) {
+							
+							//文件按钮
+							JFileChooser fileChooser = new JFileChooser();
+			                int returnValue = fileChooser.showOpenDialog(null); // 显示文件选择对话框
+			                if (returnValue == JFileChooser.APPROVE_OPTION) {
+			                    File selectedFile = fileChooser.getSelectedFile();
+			                    value = selectedFile.getAbsolutePath();
+								parameters.put(name, value);
+			                }
+			                
+						}else if (enumsComponentsType.compareTo(EnumsComponentsType.ButtonNormal) == 0) {
+							
+							//普通按钮
+							getComponent(getInstaceName(componentsInfo.getParent())).getBasePanel().buttonClick(name, value);
+							
+						}
+						
+					}
+				});
+				
+			}
+			
+		}
+		
+	};
+	
+	public JPanel reloadData(Map<String, Object> parameters) {
+		
+		return jPanel;
+	};
+	
+	private EnumsComponentsType getEnumsComponentsType(BasePanel basePanel) {
+		
+		if (basePanel instanceof BaseDetailPanel) {
+			return EnumsComponentsType.BaseDetailPanel;
+		}else if (basePanel instanceof BaseDetailPanel) {
+			return EnumsComponentsType.BaseDialogPanel;
+		}else if (basePanel instanceof BaseFormPanel) {
+			return EnumsComponentsType.BaseFormPanel;
+		}else if (basePanel instanceof BaseListPanel) {
+			return EnumsComponentsType.BaseListPanel;
+		}else if (basePanel instanceof BaseQueryPanel) {
+			return EnumsComponentsType.BaseQueryPanel;
+		}else if (basePanel instanceof BaseTablePanel) {
+			return EnumsComponentsType.BaseTablePanel;
+		}else if (basePanel instanceof BasePanel) {
+			return EnumsComponentsType.BasePanel;
+		}else{
+			LogUtils.error("getBasePanel 未匹配到", this.getClass());
+			return null;
+		}
+		
+	}
+	
+	/**
+	 * 刷新表单数据
+	 * @return
+	 */
+	public boolean refreshData(String id) {
+		
+		if (StringUtils.isBlank(id)) {//为空，新增
+			return true;
+		}
+		
+		currentData = getData(id);
+		if (currentData == null) {
+			return false;
+		}
+
+		for(ComponentsInfo componentsInfo : componentsInfosMap.values()) {
+			
+			String name = componentsInfo.getName();
+			EnumsComponentsType enumsComponentsType = componentsInfo.getEnumsComponentsType();
+			if (enumsComponentsType.compareTo(EnumsComponentsType.Text) == 0) {
+				//文本组件
+				Object value = currentData.get(name);
+
+				JTextField tf = (JTextField) componentsInfo.getComponent();
+				tf.setText(value == null ?"":value.toString());
+			}
+		}
+		
+		return true;
+	}
+	
+
+	/**
+	 * 清空输入
+	 */
+	public void clearForm() {
+		
+		for(ComponentsInfo componentsInfo : componentsInfosMap.values()) {
+			
+			EnumsComponentsType enumsComponentsType = componentsInfo.getEnumsComponentsType();
+			if (enumsComponentsType.compareTo(EnumsComponentsType.Text) == 0) {
+
+				JTextField tf = (JTextField) componentsInfo.getComponent();
+				tf.setText("");
+			}
+		}
+	}
+	
 	/**
 	 * 重置请求参数
 	 */
@@ -183,99 +609,84 @@ public abstract class BasePanel extends BaseDialog{
 	 * 获取请求参数
 	 * @param name
 	 */
-	public Object getParamenters(String name) {
+	public String getParamenters(String name) {
 		
-		Object value = parameters.get(name);
-		if (value == null) {
-			value = "";
+		if (parameters.containsKey(name)) {
+			return parameters.get(name).toString();
+		}else {
+			return "";
 		}
-		
-		return value;
-	}
-	/**
-	 * 刷新panel中的数据
-	 * @return
-	 */
-	/*public JPanel reloadData(Map<String,Object> parameters) {
-		
-		LogUtils.log(this.getClass().getName()+" reloadData parameters is :"+JSONObject.fromObject(parameters),this.getClass());
-		
-		this.parameters = parameters;
-		
-		BaseTablePanel tablePanel = (BaseTablePanel) getComponent("tablePanel");
-		tablePanel.reloadData();
-		
-		return jPanel;
-	};
-	*/
-	
-	/**
-	 * 获取main
-	 * @return
-	 */
-	public Main getMainPanel() {
-		Object thisObject = this;
-		while (!thisObject.getClass().getName().startsWith(Main.class.getName())) {
-			thisObject = ((BasePanel)thisObject).parent;
-		}
-		return (Main)thisObject;
-	}
-
-	/**
-	 * 获取当前pannel的子顶级
-	 * @return
-	 */
-	public BaseFormPanel getFormPanel() {
-		Object thisObject = this;
-		while (!(thisObject instanceof BaseFormPanel)) {
-			thisObject = ((BasePanel)thisObject).parent;
-		}
-		return (BaseFormPanel)thisObject;
-	}
-
-	/**
-	 * 获取当前pannel的子顶级
-	 * @return
-	 */
-	public BaseDetailPanel getDetailPanel() {
-		Object thisObject = this;
-		while (!(thisObject instanceof BaseDetailPanel)) {
-			thisObject = ((BasePanel)thisObject).parent;
-		}
-		return (BaseDetailPanel)thisObject;
-	}
-	/**
-	 * 获取当前pannel的子顶级
-	 * @return
-	 */
-	public BaseListPanel getListPanel() {
-		Object thisObject = this;
-		while (!(thisObject instanceof BaseListPanel)) {
-			thisObject = ((BasePanel)thisObject).parent;
-		}
-		return (BaseListPanel)thisObject;
 	}
 	
 	/**
-	 * panel初始化
+	 * 获取请求参数
+	 * @param name
 	 */
-	protected void init() {};
+	public String getParamenters(String name,Map<String, Object> parameters) {
+		
+		if (parameters != null && parameters.containsKey(name)) {
+			return parameters.get(name).toString();
+		}else {
+			return "";
+		}
+	}
+	
+	public void refreshParameters() {
+		
+		for(ComponentsInfo componentsInfo : componentsInfosMap.values()) {
+			
+			EnumsComponentsType enumsComponentsType = componentsInfo.getEnumsComponentsType();
+			String name = componentsInfo.getName();
+			
+			if (enumsComponentsType.compareTo(EnumsComponentsType.Text) == 0) {
+
+				JTextField tf = (JTextField) componentsInfo.getComponent();
+				String valueString = tf.getText();
+				
+				parameters.put(name, valueString);
+			}
+		}
+
+	}
+	
+	/***
+	 * 
+	 * >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>需要重写
+	 * 
+	 * 
+	 */
 	/**
-	 * panel中添加其他控件的方法
+	 * 
+	 * @param id
+	 * @return
 	 */
-	protected void addCompont() {};
+	protected Map<String, Object> getData(String id) {
+		return null;
+	}
 
 	/**
-	 * 需要自定义重置大小，例如刷新面板里面的元素什么大小的
+	 * 
+	 * 按钮点击事件
+	 * @param name 按钮名称
+	 * @param value 附带值
 	 */
-	protected void resize() {};
-	/**
-	 * 所有监听事件
-	 */
-	protected void addListener() {};
-	
-	protected JPanel reloadData() {
+	protected void buttonClick(String name,Object value) {
 		
-		return jPanel;
+	}
+	
+	public static String getInstaceName(ComponentsInfo thisComponentsInfo) {
+		
+		ComponentsInfo box = thisComponentsInfo.getBoxComponentsInfo();
+		
+		String instanceName = "["+thisComponentsInfo.getName()+"<"+thisComponentsInfo.getEnumsComponentsType().type+">]";
+		//找到顶层的的盒子
+		ComponentsInfo root = Main.getMain().rootComponentsInfo;
+		while (!StringUtils.equals(box.getUuid(), root.getUuid())) {
+			instanceName = box.getName()+"."+instanceName;
+			box = box.getBoxComponentsInfo();
+		}
+		instanceName = root.getName()+"."+instanceName;
+		
+		return instanceName;
 	};
 }

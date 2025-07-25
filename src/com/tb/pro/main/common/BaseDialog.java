@@ -1,11 +1,9 @@
 package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
-import javax.swing.BoxLayout;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
@@ -14,18 +12,22 @@ import javax.swing.JScrollPane;
 
 import org.apache.log4j.Logger;
 
+import com.tb.pro.main.entity.ComponentsInfo;
+
 public class BaseDialog {
 	
 	private Logger logger = Logger.getLogger(BaseDialog.class);
 
-	public JDialog jDialog;
-	public BasePanel bp;
-
+	private BasePanel bPanel;
+	private JDialog jDialogComponent;
+	private JScrollPane jScrollPane;
+	private JPanel coJPanel;
+	
 	/**
 	 * 弹窗信息
 	 * @param message
 	 */
-	public void showMessage(String message) {
+	public static void showMessage(String message) {
 		JOptionPane.showMessageDialog(null, message);
 	}
 	
@@ -33,7 +35,7 @@ public class BaseDialog {
 	 * 弹窗信息
 	 * @param message
 	 */
-	public BaseDialog dialogOpen(String name,int width,int height,BasePanel bp) {
+	public BaseDialog dialogOpen(String name,int width,int height,ComponentsInfo bp) {
 		
 		dialogOpen(name, width, height, bp, true);
 		
@@ -44,41 +46,40 @@ public class BaseDialog {
 	 * 弹窗信息
 	 * @param message
 	 */
-	public BaseDialog dialogOpen(String name,int width,int height,BasePanel bp,boolean resizable) {
+	public BaseDialog dialogOpen(String name,int width,int height,ComponentsInfo bp,boolean resizable) {
 		
 		dialogOpen(name, width, height, bp, resizable,true);
 		return this;
 	}
 	
 	/**
-	 * 弹窗信息
-	 * @param message
+	 * 弹窗
+	 * @param name 名称
+	 * @param width 宽
+	 * @param height 高
+	 * @param bp 弹窗内容面板
+	 * @param resizable 是否可以修改大小
+	 * @param modal 是否前置
+	 * @return
 	 */
-	public BaseDialog dialogOpen(String name,int width,int height,BasePanel bp,boolean resizable,boolean modal) {
+	public BaseDialog dialogOpen(String name,int width,int height,ComponentsInfo bp,boolean resizable,boolean modal) {
 		
-		BasePanel containerPannel = new BasePanel(this) {
-			
-			@Override
-			protected void addCompont() {
-				
-			}
-		};
-		JPanel coJPanel = containerPannel.getPanel();
-		coJPanel.setLayout ( new  BoxLayout (coJPanel, BoxLayout.Y_AXIS));
-		coJPanel.add(bp.getPanel());
-		coJPanel.setPreferredSize(new Dimension(bp.getPanel().getWidth()-30,bp.getPanel().getHeight()));
-		JScrollPane jScrollPane = new JScrollPane(coJPanel);
+		bPanel = bp.getBasePanel();
 		
-		this.bp = bp;
+		//默认的初始化
+		coJPanel = new JPanel();
+		coJPanel.setVisible(true);
+		coJPanel.setLayout(new BorderLayout());
+		coJPanel.add(bPanel.getPanel(),BorderLayout.CENTER);
+		jScrollPane = new JScrollPane(coJPanel);
 		
-		jDialog = new JDialog(new JFrame(),name, modal);
-		
-		jDialog.setName(name);
-		jDialog.setSize(width, height);
-		jDialog.setLocationRelativeTo(null);
-		jDialog.setLayout(new BorderLayout());
-		jDialog.add(jScrollPane,BorderLayout.CENTER);
-		jDialog.addWindowListener(new WindowAdapter() {
+		jDialogComponent = new JDialog(new JFrame(),name, modal);
+		jDialogComponent.setName(name);
+		jDialogComponent.setSize(width, height);
+		jDialogComponent.setLocationRelativeTo(null);
+		//jDialogComponent.setLayout(new BorderLayout());
+		jDialogComponent.add(jScrollPane,BorderLayout.CENTER);
+		jDialogComponent.addWindowListener(new WindowAdapter() {
 			
 			@Override
 			public void windowClosing(WindowEvent e) {
@@ -87,11 +88,25 @@ public class BaseDialog {
 			}
 			
 		});;
-		((BasePanel)bp.parent).setComponent("dialog", jDialog);
-		jDialog.setResizable(resizable);
-		jDialog.setVisible(true);
-		jDialog.repaint();
+		jDialogComponent.setResizable(resizable);
+		jDialogComponent.setVisible(true);
+		jDialogComponent.validate();
+		jDialogComponent.repaint();
+		
 		return this;
+	}
+	
+	public void dialogShow() {
+		this.jDialogComponent.setVisible(true);
+	}
+	
+	public void dialogDispose() {
+		this.jDialogComponent.dispose();
+	}
+	
+	public void dialogRepaint() {
+		this.jDialogComponent.revalidate();
+		this.jDialogComponent.repaint();
 	}
 	
 	protected void dialogClosing() {

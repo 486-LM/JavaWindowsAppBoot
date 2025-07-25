@@ -1,17 +1,15 @@
 package com.tb.pro.main;
 
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 
 import javax.swing.JTable;
 
-import com.tb.pro.dao.OfficeDao;
-import com.tb.pro.main.common.BaseFormPanel;
 import com.tb.pro.main.common.BaseListPanel;
-import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
 import com.tb.pro.main.common.BaseTablePanel;
+import com.tb.pro.main.dao.OfficeDao;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.JTableUtils;
 
 /**
@@ -21,16 +19,23 @@ import com.tb.pro.utils.JTableUtils;
  */
 public class OfficeListPanel extends BaseListPanel{
 	
-	private OfficeDao officeDao = new OfficeDao();
-	
-	public OfficeListPanel(Object parent) {
-		super(parent);
+	private OfficeDao officeDao;
+
+	public OfficeListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
+		// TODO Auto-generated constructor stub
 	}
 
 	@Override
-	protected BaseQueryPanel createQueryPanel(Object parent) {
+	protected void init() {
+		officeDao = new OfficeDao();
+		super.init();
+	}
+
+	@Override
+	protected BaseQueryPanel createQueryPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box) {
 		//query panel
-		return new BaseQueryPanel(this) {
+		return new BaseQueryPanel(instanceName,parent,box,true) {
 					
 					@Override
 					protected void addCompont() {
@@ -38,6 +43,7 @@ public class OfficeListPanel extends BaseListPanel{
 						addTextFieldComponent("name", "机构名");
 					}
 
+					/*
 					@Override
 					protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
 						
@@ -48,17 +54,18 @@ public class OfficeListPanel extends BaseListPanel{
 						
 						return addFormPanel;
 					}
+					*/
 				};
 	}
 
 	@Override
-	protected BaseTablePanel createTablePanel(Object parent) {
-		return new BaseTablePanel(this) {
+	protected BaseTablePanel createTablePanel(String instanceName, ComponentsInfo parent, ComponentsInfo box) {
+		return new BaseTablePanel(instanceName,parent,box,true) {
 
 			@Override
-			protected JTable getDataTable() {
+			protected JTable getDataTable(Map<String, Object> parameters) {
 				
-				String name = (String) getListPanel().getParamenters("name");
+				String name = getParamenters("name", parameters);
 				
 				List<Map<String, Object>> datas = officeDao.findList(name);
 				
@@ -76,12 +83,13 @@ public class OfficeListPanel extends BaseListPanel{
 				return false;
 			}
 			
+			/*
 			@Override
-			protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) {
+			protected ComponentsInfo updateButtonClick(String id,ComponentsInfo updateFormPanel) {
 				
 				if (updateFormPanel == null) {
 					
-					updateFormPanel = new OfficeFormPanel(OfficeListPanel.this);
+					updateFormPanel = new OfficeFormPanel("officeUpdateFormPanel");
 					
 				}
 				updateFormPanel.setParamenters("id", id);
@@ -94,6 +102,7 @@ public class OfficeListPanel extends BaseListPanel{
 				
 				return updateFormPanel;
 			}
+			*/
 		};
 	}
 	

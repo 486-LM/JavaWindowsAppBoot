@@ -1,21 +1,29 @@
 package com.tb.pro;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.Map;
 
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 
+import com.google.common.collect.Maps;
 import com.tb.pro.common.Constant;
 import com.tb.pro.main.base.BottomPanel;
 import com.tb.pro.main.base.LeftPanel;
 import com.tb.pro.main.base.RightPanel;
 import com.tb.pro.main.base.TopPanel;
+import com.tb.pro.main.common.enums.EnumsComponentsType;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.main.sys.FileDBInfoFormPanel;
 import com.tb.pro.main.sys.LogInfoPanel;
 import com.tb.pro.main.sys.LoginFormPanel;
+import com.tb.pro.utils.LogUtils;
 
 /**
  * 运行入口
@@ -24,6 +32,8 @@ import com.tb.pro.main.sys.LoginFormPanel;
  */
 public class Main extends JFrame{
 
+	public static Map<String, ComponentsInfo> allComponentInstance = Maps.newHashMap();
+	
 	/**
 	 * 
 	 */
@@ -37,10 +47,13 @@ public class Main extends JFrame{
 	public RightPanel rightPanel;
 	public BottomPanel bottomPanel;
 	public LoginFormPanel loginFormPanel;
-	public static LogInfoPanel logInfoPanel;
+	public LogInfoPanel logInfoPanel;
+	public ComponentsInfo rootComponentsInfo = new ComponentsInfo("root", "root", EnumsComponentsType.Root,null, null, this);
+	public ComponentsInfo thisComponentsInfo = new ComponentsInfo("main", "main", EnumsComponentsType.Main,rootComponentsInfo, rootComponentsInfo, this);
 	
 	public Main(String title) {
-		
+
+		allComponentInstance.put("main.main", thisComponentsInfo);
 		this.init(title);
 		this.addComponents();
 		this.addListener();
@@ -81,16 +94,18 @@ public class Main extends JFrame{
 	
 	public void addComponents() {
 		
-		logInfoPanel = new LogInfoPanel(this);logInfoPanel.dialog();
+		logInfoPanel = new LogInfoPanel("logInfoPanel", thisComponentsInfo, thisComponentsInfo,false);
+		logInfoPanel.dialog();
 
-		loginFormPanel = new LoginFormPanel(this);
+		loginFormPanel = new LoginFormPanel("loginFormPanel", thisComponentsInfo, thisComponentsInfo,false);
 		
 		if (Constant.DB.beFileDB()) {
 			//文件数据库模式，需要输入文件数据库的路径
-			FileDBInfoFormPanel fileDBInfoFormPanel = new FileDBInfoFormPanel(this);
+			FileDBInfoFormPanel fileDBInfoFormPanel = new FileDBInfoFormPanel("fileDBInfoFormPanel", thisComponentsInfo, thisComponentsInfo,false);
 			fileDBInfoFormPanel.dialog();
 			
 			loginFormPanel.loginSuccess = true;
+			
 		}else {
 			if (false) {
 				//显示登录界面
@@ -101,11 +116,16 @@ public class Main extends JFrame{
 		}
 
 		if (loginFormPanel.loginSuccess) {
-
-			topPanel = new TopPanel(this);
-			leftPanel = new LeftPanel(this);
-			rightPanel= new RightPanel(this);
-			bottomPanel = new BottomPanel(this);
+			
+			topPanel = new TopPanel("topPanel", thisComponentsInfo, thisComponentsInfo,false);
+			leftPanel = new LeftPanel("leftPanel", thisComponentsInfo, thisComponentsInfo,false);
+			rightPanel= new RightPanel("rightPanel", thisComponentsInfo, thisComponentsInfo,false);
+			bottomPanel = new BottomPanel("bottomPanel", thisComponentsInfo, thisComponentsInfo,false);
+			
+			topPanel.setComponent(topPanel.thisComponentsInfo);
+			leftPanel.setComponent(leftPanel.thisComponentsInfo);
+			rightPanel.setComponent(rightPanel.thisComponentsInfo);
+			bottomPanel.setComponent(bottomPanel.thisComponentsInfo);
 			
 			this.add(topPanel.getPanel(),BorderLayout.NORTH);
 			this.add(leftPanel.getPanel(),BorderLayout.WEST);
@@ -113,6 +133,10 @@ public class Main extends JFrame{
 			this.add(bottomPanel.getPanel(), BorderLayout.SOUTH);
 			
 		}
+	}
+	
+	public static Main getMain() {
+		return (Main) allComponentInstance.get("main.main").getComponent();
 	}
 	
 	public static void main(String[] args) {

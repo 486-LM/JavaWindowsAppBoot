@@ -7,10 +7,9 @@ import java.util.Map;
 import javax.swing.JTable;
 
 import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
-import com.tb.pro.dao.TestFileDao;
 import com.tb.pro.main.common.BaseDetailPanel;
-import com.tb.pro.main.common.BasePanel;
-import com.tb.pro.main.common.BaseTablePanel;
+import com.tb.pro.main.dao.TestFileDao;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
 
@@ -21,10 +20,16 @@ import com.tb.pro.utils.LogUtils;
  */
 public class TestFileDBDetailPanel extends BaseDetailPanel{
 	
-	private TestFileDao testFileDao = new TestFileDao();
+	private TestFileDao testFileDao;
 
-	public TestFileDBDetailPanel(Object parent) {
-		super(parent);
+	public TestFileDBDetailPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
+	}
+
+	@Override
+	protected void init() {
+		testFileDao = new TestFileDao();
+		super.init();
 	}
 	
 	@Override 
@@ -34,7 +39,8 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		addTextFieldComponent("sort", "排序");
 		addTextFieldComponent("id", "id");
 		
-		LogUtils.log("name="+getValue("name"), this.getClass());
+		//LogUtils.log("name="+getValue("name"), this.getClass());
+		
 		
 		/**
 		 * 模式1
@@ -54,10 +60,12 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		addFileButtonFieldComponent("fileButton", "文件");
 		
 		addNormalButtonFieldComponent("normalButton", "按钮");
+		
 		/**
 		 * 模式二
 		 */
-		addTableComponent(getTablePannel());
+		//addTableComponent(getTablePannel());
+		
 	}
 
 	@Override
@@ -77,6 +85,7 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		LogUtils.log("buttonClick-->name："+name+"，value："+value, this.getClass());
 	}
 
+	/*
 	private BaseTablePanel getTablePannel() {
 		
 		return new BaseTablePanel(this) {
@@ -144,6 +153,7 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 				return detailPanel;
 			}
 		};
-		
 	}
+
+		*/
 }

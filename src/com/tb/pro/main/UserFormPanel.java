@@ -4,8 +4,9 @@ import java.sql.SQLException;
 import java.util.Map;
 
 import com.tb.pro.common.Constant;
-import com.tb.pro.dao.UserDao;
 import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.dao.UserDao;
+import com.tb.pro.main.entity.ComponentsInfo;
 
 /**
  * 用户表单
@@ -13,12 +14,17 @@ import com.tb.pro.main.common.BaseFormPanel;
  *
  */
 public class UserFormPanel extends BaseFormPanel{
-	
-	private UserDao userDao = new UserDao();
 
-	public UserFormPanel(Object parent) {
-		super(parent);
-		// TODO Auto-generated constructor stub
+	private UserDao userDao;
+
+	public UserFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
+	}
+
+	@Override
+	protected void init() {
+		userDao = new UserDao();
+		super.init();
 	}
 	
 	@Override
@@ -27,12 +33,12 @@ public class UserFormPanel extends BaseFormPanel{
 		//添加表单需要显示的字段
 		addTextFieldComponent("name", "姓名");
 		addTextFieldComponent("login_name", "登录名");
-		addTextFieldComponent(Constant.LOGIN_PWD_CLOUMNNAME, "登录密码","******");
+		//addTextFieldComponent(Constant.LOGIN_PWD_CLOUMNNAME, "登录密码","******");
 		
 	}
 
 	@Override
-	protected int insertData(Map<String, Object> parameters){
+	protected Integer insertData(Map<String, Object> parameters){
 		
 		String name = (String) parameters.get("name");
 		String loginName = (String) parameters.get("login_name");
@@ -49,7 +55,7 @@ public class UserFormPanel extends BaseFormPanel{
 	}
 
 	@Override
-	protected int updateData(Map<String, Object> parameters){
+	protected Integer updateData(Map<String, Object> parameters){
 		// TODO Auto-generated method stub
 		String name = (String) parameters.get("name");
 		String loginName = (String) parameters.get("login_name");

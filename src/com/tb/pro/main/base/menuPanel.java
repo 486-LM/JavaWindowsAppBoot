@@ -12,6 +12,8 @@ import com.tb.pro.main.OfficeListPanel;
 import com.tb.pro.main.TestFileDBListPanel;
 import com.tb.pro.main.UserListPanel;
 import com.tb.pro.main.common.BasePanel;
+import com.tb.pro.main.common.enums.EnumsComponentsType;
+import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.main.sys.MainViewPanel;
 import com.tb.pro.utils.JTreeBean;
 import com.tb.pro.utils.JTreeUtils;
@@ -22,28 +24,23 @@ import com.tb.pro.utils.JTreeUtils;
  *
  */
 public class menuPanel extends BasePanel{
-	
-	
-	public menuPanel(Object parent) {
-		super(parent);
-		// TODO Auto-generated constructor stub
+
+	public menuPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
 	}
 
 	@Override
 	protected void addCompont() {
-		
-		LeftPanel leftPanel = (LeftPanel) parent;
-		Main main = (Main) leftPanel.parent;
-		
+
 		JTreeUtils jTreeUtils = new JTreeUtils();
 		//============菜单配置 start==============================
 		//正常mysql数据库示例
 		jTreeUtils
-		.putItem("首页", MainViewPanel.class.getName(), null)
+		.putItem("首页", "MainViewPanel", null)
 		.putItem("系统管理", "sysmanager", ""
 				, new JTreeUtils()
-				.putItem("用户管理", UserListPanel.class.getName(), null)
-				.putItem("机构管理", OfficeListPanel.class.getName(), null)
+				.putItem("用户管理", "UserListPanel", null)
+				.putItem("机构管理", "OfficeListPanel", null)
 				.getJTreeBeans())
 		.putItem("商品管理", "goodsmanager", ""
 				, new JTreeUtils()
@@ -52,30 +49,28 @@ public class menuPanel extends BasePanel{
 				.getJTreeBeans())
 		.putItem("文件数据库测试", "", "",  
 				new JTreeUtils()
-				.putItem("列表测试",TestFileDBListPanel.class.getName(), null)
+				.putItem("列表测试","TestFileDBListPanel", null)
 				.getJTreeBeans());
 
-		//将面板加入到右侧内容面板中
-		new MainViewPanel(main.rightPanel).addToParent();
-		new UserListPanel(main.rightPanel).addToParent();
-		new OfficeListPanel(main.rightPanel).addToParent();
-		new TestFileDBListPanel(main.rightPanel).addToParent();
+		
 		//============菜单配置 end==============================
 		
 		JTree jTree = JTreeUtils.getJTree(jTreeUtils.getJTreeBeans());
+		addSubComponents(new ComponentsInfo("menuTree", "menuTree", EnumsComponentsType.Tree, jTree),false);
+		
 		JScrollPane jScrollPane = new JScrollPane(jTree);
+		addSubComponents(new ComponentsInfo("jScrollPane", "jScrollPane", EnumsComponentsType.scrollpanel, jScrollPane),true);
 		
 		jPanel.setLayout ( new  BoxLayout (jPanel, BoxLayout.X_AXIS));
-		jPanel.add(jScrollPane);
 		
-		setComponent("jTree", jTree);
-		setComponent("jScrollPane", jScrollPane);
+		
+		
 	}
 
 	@Override
 	protected void addListener() {
 		
-		  JTree jTree = (JTree) getComponent("jTree");
+		  JTree jTree = (JTree) getComponent("menuTree",EnumsComponentsType.Tree).getComponent();
 		  jTree.addMouseListener(new MouseAdapter() {
 
 			@Override

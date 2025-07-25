@@ -3,8 +3,9 @@ package com.tb.pro.main;
 import java.sql.SQLException;
 import java.util.Map;
 
-import com.tb.pro.dao.OfficeDao;
 import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.dao.OfficeDao;
+import com.tb.pro.main.entity.ComponentsInfo;
 
 /**
  * 机构表单
@@ -13,11 +14,16 @@ import com.tb.pro.main.common.BaseFormPanel;
  */
 public class OfficeFormPanel extends BaseFormPanel{
 	
-	private OfficeDao officeDao = new OfficeDao();
+	private OfficeDao officeDao;
 
-	public OfficeFormPanel(Object parent) {
-		super(parent);
-		// TODO Auto-generated constructor stub
+	public OfficeFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+		super(instanceName, parent, box, followBox);
+	}
+
+	@Override
+	protected void init() {
+		officeDao = new OfficeDao();
+		super.init();
 	}
 	
 	@Override
@@ -29,7 +35,7 @@ public class OfficeFormPanel extends BaseFormPanel{
 	}
 
 	@Override
-	protected int insertData(Map<String, Object> parameters){
+	protected Integer insertData(Map<String, Object> parameters){
 		
 		String name = (String) parameters.get("name");
 		String sort = (String) parameters.get("sort");
@@ -46,7 +52,7 @@ public class OfficeFormPanel extends BaseFormPanel{
 	}
 
 	@Override
-	protected int updateData(Map<String, Object> parameters){
+	protected Integer updateData(Map<String, Object> parameters){
 		// TODO Auto-generated method stub
 		String name = (String) parameters.get("name");
 		String sort = (String) parameters.get("sort");
