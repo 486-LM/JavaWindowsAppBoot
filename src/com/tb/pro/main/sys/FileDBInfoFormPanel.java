@@ -80,7 +80,7 @@ public class FileDBInfoFormPanel extends BaseFormPanel{
 		
 		TbToolsCommonResult<DBHandle>  tbR = FileDbBuild.init(fileDBPath.toString());
 		if (!tbR.isSuccess()) {
-			LogUtils.error("文件数据库初始化失败！文件路径：【"+fileDBPath+"】", this.getClass());
+			LogUtils.error(thisComponentsInfo,"文件数据库初始化失败！文件路径：【"+fileDBPath+"】", this.getClass(),null);
 		}
 		
 		dialogDispose();

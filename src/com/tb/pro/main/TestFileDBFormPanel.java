@@ -71,7 +71,7 @@ public class TestFileDBFormPanel extends BaseFormPanel{
 		
 		TbToolsCommonResult<Map<String, Object>> bean = testFileDao.get(id);
 		if (!bean.isSuccess()) {
-			LogUtils.error("获取数据失败："+bean.getMessage(), this.getClass());
+			LogUtils.error(this.thisComponentsInfo,"获取数据失败："+bean.getMessage(), this.getClass());
 		}
 		return bean.getData();
 	}

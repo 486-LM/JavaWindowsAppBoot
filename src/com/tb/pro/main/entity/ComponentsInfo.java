@@ -116,7 +116,7 @@ public class ComponentsInfo {
 		}
 		if (this.subCompoentsInfoList.stream().anyMatch(x->StringUtils.equals(x.getName(), componentsInfo.getName()))) {
 			//已经存在了
-			LogUtils.error("组件：【"+name+"】中已经存在【"+componentsInfo.getName()+"】的子组件了", this.getClass());
+			LogUtils.error(componentsInfo,"组件：【"+name+"】中已经存在【"+componentsInfo.getName()+"】的子组件了", this.getClass(),null);
 			return;
 		}
 		this.subCompoentsInfoList.add(componentsInfo);

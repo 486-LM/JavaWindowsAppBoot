@@ -40,7 +40,7 @@ public class UserListPanel extends BaseListPanel{
 	}
 	
 	@Override
-	protected BaseQueryPanel createQueryPanel(String name,ComponentsInfo parent,ComponentsInfo box) {
+	protected BaseQueryPanel createQueryPanel(String instanceName,ComponentsInfo parent,ComponentsInfo box) {
 		
 		BaseQueryPanel baseQueryPanel = new BaseQueryPanel(instanceName,parent,box,false) {
 			
@@ -76,7 +76,7 @@ public class UserListPanel extends BaseListPanel{
 
 	
 	@Override
-	protected BaseTablePanel createTablePanel(String name,ComponentsInfo parent,ComponentsInfo box) {
+	protected BaseTablePanel createTablePanel(String instanceName,ComponentsInfo parent,ComponentsInfo box) {
 		
 		return new BaseTablePanel(instanceName,parent,box,false) {
 			
@@ -93,7 +93,7 @@ public class UserListPanel extends BaseListPanel{
 				
 				List<Map<String, Object>> datas = userDao.findUsers(name);
 				if (datas == null) {
-					LogUtils.error("获取用户数据列表失败：", this.getClass());
+					LogUtils.error(this.thisComponentsInfo,"获取用户数据列表失败：", this.getClass());
 					return null;
 				}
 				JTable table = JTableUtils.getTable(new Object[] {"id","姓名","登录名"}, new String[] {"id","name","login_name"},0, datas);

@@ -54,7 +54,7 @@ public abstract class BaseTablePanel extends BasePanel{
 		try {
 			jTable = getDataTable(parameters);
 		} catch (Exception e) {
-			LogUtils.error("表格组件创建失败", this.getClass(),e);
+			LogUtils.error(thisComponentsInfo,"表格组件创建失败", this.getClass(),e);
 			return null;
 		}
 
@@ -93,7 +93,7 @@ public abstract class BaseTablePanel extends BasePanel{
 		try {
 			jTable = getDataTable(null);
 		} catch (Exception e) {
-			LogUtils.error("表格组件创建失败", this.getClass(),e);
+			LogUtils.error(thisComponentsInfo,"表格组件创建失败", this.getClass(),e);
 			return;
 		}
 		rebuildTable(jTable);
@@ -102,7 +102,7 @@ public abstract class BaseTablePanel extends BasePanel{
 	private void rebuildTable(JTable jTable) {
 		
 		if (jTable == null) {
-			LogUtils.error("表格组件创建失败", this.getClass());
+			LogUtils.error(thisComponentsInfo,"表格组件创建失败", this.getClass(),null);
 			return;
 		}
 		
@@ -111,8 +111,6 @@ public abstract class BaseTablePanel extends BasePanel{
 		if (tableHeight <= 10) {
 			tableHeight = 200;
 		}
-		
-		LogUtils.log(thisComponentsInfo,"tableWidth："+tableWidth+"，tableHeight："+tableHeight, this.getClass());
 		
 		//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // 关闭自动调整
 		jTable.setPreferredScrollableViewportSize(new Dimension(width,height)); 
@@ -142,10 +140,11 @@ public abstract class BaseTablePanel extends BasePanel{
 	@Override
 	protected void addListener() {
 		
-		JTable jTable = (JTable) getComponent("jTable",EnumsComponentsType.Table).getComponent();
-		if (jTable == null) {
+		ComponentsInfo componentsInfo = getComponent("jTable",EnumsComponentsType.Table);
+		if (componentsInfo == null) {
 			return;
 		}
+		JTable jTable = (JTable) componentsInfo.getComponent();
 		jTable.addMouseListener(new MouseAdapter() {
 
 			@Override
@@ -172,7 +171,7 @@ public abstract class BaseTablePanel extends BasePanel{
 		                    	detailButtonClick(id==null?"":id.toString());
 		                    	
 		                    }catch (Exception e) {
-		                    	LogUtils.error("详情操作失败", this.getClass(),e);
+		                    	LogUtils.error(thisComponentsInfo,"详情操作失败", this.getClass(),e);
 							}
 		                }
 		            });
@@ -203,7 +202,7 @@ public abstract class BaseTablePanel extends BasePanel{
 		                    	updateButtonClick(id==null?"":id.toString());
 		                    	
 		                    }catch (Exception e) {
-		                    	LogUtils.error("修改操作失败", this.getClass(),e);
+		                    	LogUtils.error(thisComponentsInfo,"修改操作失败", this.getClass(),e);
 								showMessage("catch error "+e.getLocalizedMessage());
 							}
 		                }

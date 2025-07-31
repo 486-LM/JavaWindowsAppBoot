@@ -13,9 +13,15 @@ import com.tb.pro.main.sys.LogInfoPanel;
 
 public class LogUtils {
 
-	public static void error(String msg,Class<?> class1,Throwable e) {
+	public static void error(ComponentsInfo componentsInfo,String msg,Class<?> class1,Throwable e) {
 		
 		BaseDialog.showMessage(msg);
+		
+		if (componentsInfo != null) {
+			String instanceName = BasePanel.getInstaceName(componentsInfo);
+			String belongTo = BasePanel.getInstaceName(componentsInfo.getParent());
+			msg = msg+" \r\n\t\t\t 名称："+instanceName+" \r\n\t\t\t 所属："+belongTo;
+		}
 		
 		Main.getMain().logInfoPanel.addLog(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",Color.red);
 		Main.getMain().logInfoPanel.addLog(msg+" 所属："+class1.getName(),Color.red);
@@ -27,6 +33,18 @@ public class LogUtils {
 			e.printStackTrace();
 		}
 		Main.getMain().logInfoPanel.addLog("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",Color.red);
+		
+	}
+	
+	public static void error(ComponentsInfo componentsInfo,String msg,Class<?> class1) {
+		
+		error(componentsInfo, msg, class1,null);
+		
+	}
+	
+	public static void error(String msg,Class<?> class1,Throwable e) {
+		
+		error(null ,msg, class1,e);
 		
 	}
 	

@@ -109,7 +109,6 @@ public abstract class BasePanel extends BaseDialog{
 		jPanel = panel;
 		
 		init();
-		LogUtils.log(thisComponentsInfo, "panelWidth："+width+"，panelHeight："+height, this.getClass());
 		addCompont();
 		addListener();
 		//refreshData();
@@ -210,7 +209,7 @@ public abstract class BasePanel extends BaseDialog{
 		
 		String name = getInstaceName(component);
 		if (componentsInfosMap.containsKey(name)) {
-			LogUtils.error("生成新的组件对象已经存在了："+name,this.getClass());
+			LogUtils.error(component,"生成新的组件对象已经存在了："+name,this.getClass(),null);
 			return;
 		}else {
 			LogUtils.log(component,"生成新的组件对象",this.getClass());
@@ -340,7 +339,8 @@ public abstract class BasePanel extends BaseDialog{
 								//普通按钮
 								basePanel = getNormalButtonFieldComponent(componentsSimpleInfo.getName(), componentsSimpleInfo.getLabel(),this.thisComponentsInfo,subBoxBasePanel);
 							}else {
-								LogUtils.error("不支持的自定义组件", this.getClass());
+								LogUtils.error(this.thisComponentsInfo,"不支持的自定义组件", this.getClass());
+								continue;
 							}
 							
 							this.addSubComponents(basePanel.thisComponentsInfo,true);
@@ -639,7 +639,7 @@ public abstract class BasePanel extends BaseDialog{
 		}else if (basePanel instanceof BasePanel) {
 			return EnumsComponentsType.BasePanel;
 		}else{
-			LogUtils.error("getBasePanel 未匹配到", this.getClass());
+			LogUtils.error(thisComponentsInfo,"getBasePanel 未匹配到", this.getClass());
 			return null;
 		}
 		

@@ -39,13 +39,13 @@ public class BaseListPanel extends BasePanel{
 			addSubComponents(queryPanel.thisComponentsInfo, false);
 			jPanel.add(queryPanel.getPanel(),BorderLayout.NORTH);
 		}else {
-			LogUtils.error("查询pannel创建失败", this.getClass());
+			LogUtils.error(thisComponentsInfo,"查询pannel创建失败", this.getClass(),null);
 		}
 		if (tablePanel != null) {
 			addSubComponents(tablePanel.thisComponentsInfo, false);
 			jPanel.add(tablePanel.getPanel(),BorderLayout.CENTER);
 		}else {
-			LogUtils.error("表格pannel创建失败", this.getClass());
+			LogUtils.error(thisComponentsInfo,"表格pannel创建失败", this.getClass(),null);
 		}
 	}
 	

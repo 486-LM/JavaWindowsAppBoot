@@ -89,7 +89,7 @@ public class TestFileDBListPanel extends BaseListPanel{
 				
 				TbToolsCommonResult<List<Map<String, Object>>> datasResult = testFileDao.findList(name);
 				if (!datasResult.isSuccess()) {
-					LogUtils.error("获取文件数据库测试数据列表失败："+datasResult.getMessage(), this.getClass(),datasResult.getE());
+					LogUtils.error(this.thisComponentsInfo,"获取文件数据库测试数据列表失败："+datasResult.getMessage(), this.getClass(),datasResult.getE());
 					return null;
 				}
 				JTable table = JTableUtils.getTable(new Object[] {"id","名称","排序"}, new String[] {"id","name","sort"},0, datasResult.getData());

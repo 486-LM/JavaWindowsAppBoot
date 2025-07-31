@@ -59,7 +59,7 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		 */
 		TbToolsCommonResult<List<Map<String, Object>>> bean = testFileDao.findList(null);
 		if (!bean.isSuccess()) {
-			LogUtils.error("获取数据失败："+bean.getMessage(), this.getClass());
+			LogUtils.error(this.thisComponentsInfo,"获取数据失败："+bean.getMessage(), this.getClass());
 		}
 		List<Map<String, Object>> dataList = bean.getData();
 		dataList.addAll(dataList);
@@ -85,7 +85,7 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		
 		TbToolsCommonResult<Map<String, Object>> bean = testFileDao.get(id);
 		if (!bean.isSuccess()) {
-			LogUtils.error("获取数据失败："+bean.getMessage(), this.getClass());
+			LogUtils.error(this.thisComponentsInfo,"获取数据失败："+bean.getMessage(), this.getClass());
 		}
 		return bean.getData();
 	}

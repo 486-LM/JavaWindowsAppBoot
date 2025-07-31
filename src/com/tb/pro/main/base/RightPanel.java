@@ -54,14 +54,13 @@ public class RightPanel extends BasePanel{
 		}
 		ComponentsInfo tcomponentsInfo = getComponent(instanceName,enumsComponentsType,subBoxBasePanel);
 		if (tcomponentsInfo == null) {
-			LogUtils.log(thisComponentsInfo, "未找到该数据面板："+instanceName, this.getClass());
-			showMessage("未找到该数据面板："+instanceName);
+			LogUtils.error(thisComponentsInfo, "未找到该数据面板："+instanceName, this.getClass(),null);
 			return;
 		}
 		LogUtils.log(tcomponentsInfo,"切换数据面板", this.getClass());
 		
 		if (StringUtils.isBlank(instanceName)) {
-			LogUtils.error("panelName 为空",this.getClass());
+			LogUtils.error(thisComponentsInfo, "pannelName 未空！", this.getClass(),null);
 			return;
 		}
 		

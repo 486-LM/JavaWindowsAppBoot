@@ -40,7 +40,7 @@ public class TestFileDBDetailPanel2 extends BaseDetailPanel{
 		
 		TbToolsCommonResult<List<Map<String, Object>>> bean = testFileDao.findList(null);
 		if (!bean.isSuccess()) {
-			LogUtils.error("获取数据失败："+bean.getMessage(), this.getClass());
+			LogUtils.error(this.thisComponentsInfo,"获取数据失败："+bean.getMessage(), this.getClass());
 		}
 		JTable jTable = JTableUtils.getTable(new Object[] {"id","名称","排序"}, new String[] {"id","name","sort"}, 0, bean.getData(), 800, 150);
 		addTableComponent("table", jTable);
@@ -52,7 +52,7 @@ public class TestFileDBDetailPanel2 extends BaseDetailPanel{
 		
 		TbToolsCommonResult<Map<String, Object>> bean = testFileDao.get(id);
 		if (!bean.isSuccess()) {
-			LogUtils.error("获取数据失败："+bean.getMessage(), this.getClass());
+			LogUtils.error(this.thisComponentsInfo,"获取数据失败："+bean.getMessage(), this.getClass());
 		}
 		return bean.getData();
 	}

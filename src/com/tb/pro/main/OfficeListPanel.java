@@ -87,7 +87,7 @@ public class OfficeListPanel extends BaseListPanel{
 				
 				List<Map<String, Object>> datas = officeDao.findList(name);
 				if (datas == null) {
-					LogUtils.error("获取机构数据列表失败：", this.getClass());
+					LogUtils.error(this.thisComponentsInfo,"获取机构数据列表失败：", this.getClass());
 					return null;
 				}
 				JTable table = JTableUtils.getTable(new Object[] {"id","名称","排序"}, new String[] {"id","name","sort"},0, datas);
