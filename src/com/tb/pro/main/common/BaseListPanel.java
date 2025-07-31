@@ -62,8 +62,8 @@ public class BaseListPanel extends BasePanel{
 	}
 	
 	@Override
-	public JPanel reloadData(Map<String, Object> parameters) {
-		return getTablePanel().reloadData(parameters);
+	public JPanel reloadTableData(Map<String, Object> parameters) {
+		return getTablePanel().reloadTableData(parameters);
 	}
 
 	protected BaseQueryPanel createQueryPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box) {return null;};

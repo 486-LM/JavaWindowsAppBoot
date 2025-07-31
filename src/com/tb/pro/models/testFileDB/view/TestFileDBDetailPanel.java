@@ -32,7 +32,6 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 	
 	public TestFileDBDetailPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox,Map<String, Object> parameters) {
 		super(instanceName, parent, box, followBox,parameters);
-		LogUtils.log(thisComponentsInfo, "页面参数："+JSONObject.fromObject(parameters), this.getClass());
 	}
 
 	@Override

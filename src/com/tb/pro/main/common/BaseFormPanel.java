@@ -100,7 +100,7 @@ public class BaseFormPanel extends BasePanel{
 						clearForm();
 						if (boxBasePanel.getEnumsComponentsType().compareTo(EnumsComponentsType.BaseListPanel) == 0) {
 							//关联了列表
-							boxBasePanel.getBasePanel().reloadData(null);
+							boxBasePanel.getBasePanel().reloadTableData(null);
 						}
 					}else{
 						showMessage("添加数据失败");
@@ -114,7 +114,7 @@ public class BaseFormPanel extends BasePanel{
 						showMessage("修改数据成功");
 						if (boxBasePanel.getEnumsComponentsType().compareTo(EnumsComponentsType.BaseListPanel) == 0) {
 							//关联了列表
-							boxBasePanel.getBasePanel().reloadData(null);
+							boxBasePanel.getBasePanel().reloadTableData(null);
 						}
 					}else{
 						showMessage("修改数据失败");

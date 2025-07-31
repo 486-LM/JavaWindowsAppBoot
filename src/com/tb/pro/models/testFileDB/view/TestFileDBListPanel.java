@@ -66,7 +66,7 @@ public class TestFileDBListPanel extends BaseListPanel{
 
 			@Override
 			protected void queryButtonClick(String name, Object value) {
-				_this.reloadData(this.parameters);
+				_this.reloadTableData(this.parameters);
 			}
 			
 		};
@@ -114,7 +114,6 @@ public class TestFileDBListPanel extends BaseListPanel{
 				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBFormPanel", TestFileDBFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel);
 				
 				if (componentsInfo != null) {
-					componentsInfo.getBasePanel().refreshData(id);
 					dialogOpen("修改", 510, 500, componentsInfo);
 					
 					return componentsInfo;

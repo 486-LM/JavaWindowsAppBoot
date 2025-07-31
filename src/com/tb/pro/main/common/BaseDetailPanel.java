@@ -18,12 +18,5 @@ public abstract class BaseDetailPanel extends BasePanel{
 	protected void init() {
 		super.init();
 	}
-
-	@Override
-	protected void addCompont() {
-		super.addCompont();
-		refreshData(getParamenters("id"));
-	}
-	
 	
 }

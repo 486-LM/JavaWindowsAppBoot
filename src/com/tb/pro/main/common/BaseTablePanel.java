@@ -48,7 +48,7 @@ public abstract class BaseTablePanel extends BasePanel{
 	 * 重新加载table数据
 	 */
 	@Override
-	public JPanel reloadData(Map<String, Object> parameters) {
+	public JPanel reloadTableData(Map<String, Object> parameters) {
 
 		JTable jTable = null;
 		try {
@@ -186,7 +186,7 @@ public abstract class BaseTablePanel extends BasePanel{
 
 			                    Object id = jTable.getValueAt(focusedRowIndex, 0);
 			                    if (deleteData(id.toString())) {
-									reloadData(null);
+			                    	reloadTableData(null);
 								}
 			                    
 							}

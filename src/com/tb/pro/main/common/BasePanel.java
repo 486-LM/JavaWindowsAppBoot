@@ -35,6 +35,8 @@ import com.tb.pro.utils.IdGenUtils;
 import com.tb.pro.utils.JButtonUtils;
 import com.tb.pro.utils.LogUtils;
 
+import net.sf.json.JSONObject;
+
 /**
  * panel 公共父类
  * @author tb
@@ -104,6 +106,16 @@ public abstract class BasePanel extends BaseDialog{
 	
 	private void build(String instanceName,ComponentsInfo parent,ComponentsInfo box,Boolean followBox,Map<String, Object> parameters) {
 		
+		if (!followBox) {
+			//新起了盒子
+			LogUtils.log("   ", this.getClass());
+			LogUtils.log(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>盒子 "+instanceName+"开始构建", this.getClass());
+		}
+		
+		//默认的初始化
+		JPanel panel = new JPanel();
+		jPanel = panel;
+		
 		this.thisComponentsInfo = new ComponentsInfo(instanceName, instanceName, getEnumsComponentsType(this),parent,box,this);
 		this.instanceName = instanceName;
 		this.boxBasePanel = box;
@@ -116,18 +128,32 @@ public abstract class BasePanel extends BaseDialog{
 		this.componentsInfosMap = subBoxBasePanel != null ? subBoxBasePanel.getBasePanel().componentsInfosMap : componentsInfosMap;
 		//this.componentsInfos = boxBasePanel != null ? boxBasePanel.componentsInfos : componentsInfos;
 		this.parameters = subBoxBasePanel != null ? subBoxBasePanel.getBasePanel().parameters : this.parameters;
+		
 		if (parameters != null) {
 			//带了参数，加入到盒子中
 			this.parameters.putAll(parameters);
 		}
 		
-		//默认的初始化
-		JPanel panel = new JPanel();
-		jPanel = panel;
-		
 		init();
+		
+		if (EnumsComponentsType.BaseDetailPanel.compareTo(this.thisComponentsInfo.getEnumsComponentsType()) == 0) {
+			//详情面板，根据id初始化数据
+			Map<String, Object> currentData = getData(getParamenters("id"));
+			if (currentData != null) {
+				this.parameters.putAll(currentData);
+			}
+		}
+		
 		addCompont();
+		//对组件进行赋值
+		refreshData(this.parameters);
+		
 		addListener();
+
+		if (!followBox) {
+			//新起了盒子
+			LogUtils.log(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>盒子 "+instanceName+"结束构建", this.getClass());
+		}
 	}
 
 	public JPanel getPanel() {
@@ -307,7 +333,14 @@ public abstract class BasePanel extends BaseDialog{
 			parent.getBasePanel().addSubComponents(componentsInfo, true);
 		}else {
 			t = (T)componentsInfo.getBasePanel();
+			//存在了，对数据进行刷新
+			if (componentsInfo.getEnumsComponentsType().compareTo(EnumsComponentsType.BaseDetailPanel) == 0) {
+				t.refreshData(parameters.get("id").toString());
+			}
 		}
+
+		LogUtils.log(componentsInfo, "页面参数："+JSONObject.fromObject(parameters), t.getClass());
+		LogUtils.log(componentsInfo.getBoxComponentsInfo(), "当前box所有可用数据："+JSONObject.fromObject(t.parameters), t.getClass());
 		
 		return componentsInfo;
 	}
@@ -645,11 +678,6 @@ public abstract class BasePanel extends BaseDialog{
 		
 	};
 	
-	public JPanel reloadData(Map<String, Object> parameters) {
-		
-		return jPanel;
-	};
-	
 	private EnumsComponentsType getEnumsComponentsType(BasePanel basePanel) {
 		
 		if (basePanel instanceof BaseDetailPanel) {
@@ -674,37 +702,80 @@ public abstract class BasePanel extends BaseDialog{
 	}
 	
 	/**
-	 * 刷新表单数据
+	 * 
+	 * 刷新
+	 * 
+	 * @param parameters
+	 * @return
+	 */
+	public JPanel reloadTableData(Map<String, Object> parameters) {
+		return jPanel;
+	}
+	
+	/**
+	 * 刷新表单数据，根据id获取数据，对组件进行赋值
 	 * @return
 	 */
 	public boolean refreshData(String id) {
 		
-		if (StringUtils.isBlank(id)) {//为空，新增
+		if (StringUtils.isBlank(id)) {//为空
 			return true;
 		}
 		
 		setParamenters("id", id);
 		
-		currentData = getData(id);
-		if (currentData == null) {
-			return false;
+		Map<String, Object> currentData = getData(id);
+		if (currentData != null) {
+			parameters.putAll(currentData);
 		}
 
+		refreshData(parameters);
+		
+		return true;
+	}
+
+	/**
+	 * 
+	 * 刷新表单数据，对组件进行赋值
+	 * 
+	 * @param parameters
+	 * @return
+	 */
+	public JPanel refreshData() {
+		
+		refreshData(parameters);
+		
+		return jPanel;
+	};
+	
+	/**
+	 * 
+	 * 刷新表单数据，对组件进行赋值
+	 * 
+	 * @param parameters
+	 * @return
+	 */
+	public JPanel refreshData(Map<String, Object> parameters) {
+		
+		if (parameters == null) {
+			return jPanel;
+		}
+		
 		for(ComponentsInfo componentsInfo : componentsInfosMap.values()) {
 			
 			String name = componentsInfo.getName();
 			EnumsComponentsType enumsComponentsType = componentsInfo.getEnumsComponentsType();
 			if (enumsComponentsType.compareTo(EnumsComponentsType.Text) == 0) {
 				//文本组件
-				Object value = currentData.get(name);
+				Object value = parameters.get(name);
 
 				JTextField tf = (JTextField) componentsInfo.getComponent();
 				tf.setText(value == null ?"":value.toString());
 			}
 		}
 		
-		return true;
-	}
+		return jPanel;
+	};
 	
 
 	/**
