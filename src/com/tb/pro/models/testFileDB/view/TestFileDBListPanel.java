@@ -7,6 +7,7 @@ import java.util.Map;
 import javax.swing.JTable;
 
 import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
+import com.google.common.collect.Maps;
 import com.tb.pro.main.common.BaseListPanel;
 import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
@@ -125,12 +126,12 @@ public class TestFileDBListPanel extends BaseListPanel{
 			@Override
 			protected ComponentsInfo detailButtonClick(String id) {
 				
-				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBDetailPanel", TestFileDBDetailPanel.class, EnumsComponentsType.BaseDetailPanel,_this.thisComponentsInfo, _this.subBoxBasePanel);
+				Map<String, Object> parameters = Maps.newHashMap();
+				parameters.put("id", id);
+				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBDetailPanel", TestFileDBDetailPanel.class, EnumsComponentsType.BaseDetailPanel,_this.thisComponentsInfo, _this.subBoxBasePanel,parameters);
 				
 				if (componentsInfo != null) {
-					componentsInfo.getBasePanel().refreshData(id);
 					dialogOpen("详情", 510, 500, componentsInfo);
-					
 					return componentsInfo;
 				}else {
 					return null;

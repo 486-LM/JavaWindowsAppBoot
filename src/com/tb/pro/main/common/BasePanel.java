@@ -88,8 +88,21 @@ public abstract class BasePanel extends BaseDialog{
 	 * @param followBox 子组件是否跟当前组件同容器
 	 */
 	public BasePanel(String instanceName,ComponentsInfo parent,ComponentsInfo box,Boolean followBox) {
-		
-		BasePanel boxBasePanel = box.getBasePanel();
+		build(instanceName, parent, box, followBox, null);
+	}
+	
+	/**
+	 * 
+	 * @param instanceName 实例名称
+	 * @param parent 父级
+	 * @param box 所属容器组件
+	 * @param followBox 子组件是否跟当前组件同容器
+	 */
+	public BasePanel(String instanceName,ComponentsInfo parent,ComponentsInfo box,Boolean followBox,Map<String, Object> parameters) {
+		build(instanceName, parent, box, followBox, parameters);
+	}
+	
+	private void build(String instanceName,ComponentsInfo parent,ComponentsInfo box,Boolean followBox,Map<String, Object> parameters) {
 		
 		this.thisComponentsInfo = new ComponentsInfo(instanceName, instanceName, getEnumsComponentsType(this),parent,box,this);
 		this.instanceName = instanceName;
@@ -102,7 +115,11 @@ public abstract class BasePanel extends BaseDialog{
 		}
 		this.componentsInfosMap = subBoxBasePanel != null ? subBoxBasePanel.getBasePanel().componentsInfosMap : componentsInfosMap;
 		//this.componentsInfos = boxBasePanel != null ? boxBasePanel.componentsInfos : componentsInfos;
-		this.parameters = subBoxBasePanel != null ? subBoxBasePanel.getBasePanel().parameters : parameters;
+		this.parameters = subBoxBasePanel != null ? subBoxBasePanel.getBasePanel().parameters : this.parameters;
+		if (parameters != null) {
+			//带了参数，加入到盒子中
+			this.parameters.putAll(parameters);
+		}
 		
 		//默认的初始化
 		JPanel panel = new JPanel();
@@ -111,7 +128,6 @@ public abstract class BasePanel extends BaseDialog{
 		init();
 		addCompont();
 		addListener();
-		//refreshData();
 	}
 
 	public JPanel getPanel() {
@@ -270,15 +286,20 @@ public abstract class BasePanel extends BaseDialog{
 	 * 获取，如果不存在则实例化
 	 */
 	@SuppressWarnings("unchecked")
-	public static <T extends BasePanel> ComponentsInfo getComponentCreateIfNotExsit(String instanceName,Class<T> panelClass,EnumsComponentsType enumsComponentsType,ComponentsInfo parent,ComponentsInfo box) {
+	public static <T extends BasePanel> ComponentsInfo getComponentCreateIfNotExsit(String instanceName,Class<T> panelClass,EnumsComponentsType enumsComponentsType,ComponentsInfo parent,ComponentsInfo box,Map<String, Object> parameters) {
 		
 		T t = null;
 		ComponentsInfo componentsInfo = getComponent(instanceName,enumsComponentsType, box);
 		if (componentsInfo == null) {
 			//还没有构建，进行构建
 			try {
-				t = panelClass.getDeclaredConstructor(String.class,ComponentsInfo.class,ComponentsInfo.class,Boolean.class)
-						.newInstance(instanceName,parent,box,false);
+				if (parameters != null) {
+					t = panelClass.getDeclaredConstructor(String.class,ComponentsInfo.class,ComponentsInfo.class,Boolean.class,Map.class)
+							.newInstance(instanceName,parent,box,false,parameters);
+				}else {
+					t = panelClass.getDeclaredConstructor(String.class,ComponentsInfo.class,ComponentsInfo.class,Boolean.class)
+							.newInstance(instanceName,parent,box,false);
+				}
 			} catch (Exception e) {
 				LogUtils.error("获取对象实例化失败", BasePanel.class, e);
 			}
@@ -289,6 +310,13 @@ public abstract class BasePanel extends BaseDialog{
 		}
 		
 		return componentsInfo;
+	}
+	
+	/*
+	 * 获取，如果不存在则实例化
+	 */
+	public static <T extends BasePanel> ComponentsInfo getComponentCreateIfNotExsit(String instanceName,Class<T> panelClass,EnumsComponentsType enumsComponentsType,ComponentsInfo parent,ComponentsInfo box) {
+		return getComponentCreateIfNotExsit(instanceName, panelClass, enumsComponentsType, parent, box,null);
 	}
 	
 	/**
