@@ -7,7 +7,7 @@ public class Constant {
 	public static class DB{
 
 		//设置数据库类型 mysql/pg
-		public static final EnumsDataBaseModel DB_TYPE = EnumsDataBaseModel.MYSQL;
+		public static final EnumsDataBaseModel DB_TYPE = EnumsDataBaseModel.NONE;
 		
 		/**
 		 * 是否启用文件数据库，文件数据库与db数据库可以同时使用
