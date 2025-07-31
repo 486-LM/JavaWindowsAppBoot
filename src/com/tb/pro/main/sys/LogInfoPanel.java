@@ -16,7 +16,7 @@ import com.tb.pro.main.entity.ComponentsInfo;
 public class LogInfoPanel extends BaseDetailPanel{
 
 	public LogInfoPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
-		super(instanceName, parent, box, followBox);
+		super(instanceName, parent, box, followBox,null);
 	}
 
 

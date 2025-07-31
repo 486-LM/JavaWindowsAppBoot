@@ -21,7 +21,7 @@ import com.tb.pro.utils.LogUtils;
 public class FileDBInfoFormPanel extends BaseFormPanel{
 	
 	public FileDBInfoFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
-		super(instanceName, parent, box, followBox);
+		super(instanceName, parent, box, followBox,null);
 	}
 	
 	@Override

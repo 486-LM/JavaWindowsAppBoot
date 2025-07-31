@@ -18,8 +18,8 @@ public class UserFormPanel extends BaseFormPanel{
 
 	private UserDao userDao;
 
-	public UserFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
-		super(instanceName, parent, box, followBox);
+	public UserFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox,Map<String, Object> parameters) {
+		super(instanceName, parent, box, followBox,parameters);
 	}
 
 	@Override

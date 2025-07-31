@@ -136,11 +136,15 @@ public abstract class BasePanel extends BaseDialog{
 		
 		init();
 		
-		if (EnumsComponentsType.BaseDetailPanel.compareTo(this.thisComponentsInfo.getEnumsComponentsType()) == 0) {
+		if (EnumsComponentsType.BaseDetailPanel.compareTo(this.thisComponentsInfo.getEnumsComponentsType()) == 0
+				||	EnumsComponentsType.BaseFormPanel.compareTo(this.thisComponentsInfo.getEnumsComponentsType()) == 0
+				) {
 			//详情面板，根据id初始化数据
-			Map<String, Object> currentData = getData(getParamenters("id"));
-			if (currentData != null) {
-				this.parameters.putAll(currentData);
+			if (parameters != null && parameters.containsKey("id")) {
+				Map<String, Object> currentData = getData(getParamenters("id"));
+				if (currentData != null) {
+					this.parameters.putAll(currentData);
+				}
 			}
 		}
 		
@@ -319,13 +323,8 @@ public abstract class BasePanel extends BaseDialog{
 		if (componentsInfo == null) {
 			//还没有构建，进行构建
 			try {
-				if (parameters != null) {
-					t = panelClass.getDeclaredConstructor(String.class,ComponentsInfo.class,ComponentsInfo.class,Boolean.class,Map.class)
-							.newInstance(instanceName,parent,box,false,parameters);
-				}else {
-					t = panelClass.getDeclaredConstructor(String.class,ComponentsInfo.class,ComponentsInfo.class,Boolean.class)
-							.newInstance(instanceName,parent,box,false);
-				}
+				t = panelClass.getDeclaredConstructor(String.class,ComponentsInfo.class,ComponentsInfo.class,Boolean.class,Map.class)
+						.newInstance(instanceName,parent,box,false,parameters);
 			} catch (Exception e) {
 				LogUtils.error("获取对象实例化失败", BasePanel.class, e);
 			}
@@ -334,8 +333,12 @@ public abstract class BasePanel extends BaseDialog{
 		}else {
 			t = (T)componentsInfo.getBasePanel();
 			//存在了，对数据进行刷新
-			if (componentsInfo.getEnumsComponentsType().compareTo(EnumsComponentsType.BaseDetailPanel) == 0) {
-				t.refreshData(parameters.get("id").toString());
+			if (componentsInfo.getEnumsComponentsType().compareTo(EnumsComponentsType.BaseDetailPanel) == 0
+					||	EnumsComponentsType.BaseFormPanel.compareTo(componentsInfo.getEnumsComponentsType()) == 0
+					) {
+				if (parameters != null && parameters.containsKey("id")) {
+					t.refreshData(parameters.get("id").toString());
+				}
 			}
 		}
 

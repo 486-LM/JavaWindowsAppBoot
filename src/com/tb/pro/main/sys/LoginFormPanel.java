@@ -18,7 +18,7 @@ import com.tb.pro.models.sys.dao.UserDao;
 public class LoginFormPanel extends BaseFormPanel{
 
 	public LoginFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
-		super(instanceName, parent, box, followBox);
+		super(instanceName, parent, box, followBox,null);
 	}
 	
 	/**

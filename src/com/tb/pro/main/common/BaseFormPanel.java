@@ -20,8 +20,10 @@ import com.tb.pro.utils.LogUtils;
 
 public class BaseFormPanel extends BasePanel{
 	
-	public BaseFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
-		super(instanceName, parent, box, followBox);
+	public BaseFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox,
+			Map<String, Object> parameters) {
+		super(instanceName, parent, box, followBox, parameters);
+		// TODO Auto-generated constructor stub
 	}
 
 	@Override

@@ -17,8 +17,8 @@ public class OfficeFormPanel extends BaseFormPanel{
 	
 	private OfficeDao officeDao;
 
-	public OfficeFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
-		super(instanceName, parent, box, followBox);
+	public OfficeFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox,Map<String, Object> parameters) {
+		super(instanceName, parent, box, followBox,parameters);
 	}
 
 	@Override

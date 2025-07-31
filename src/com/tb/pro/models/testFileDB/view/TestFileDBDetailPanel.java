@@ -15,8 +15,6 @@ import com.tb.pro.models.testFileDB.dao.TestFileDao;
 import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
 
-import net.sf.json.JSONObject;
-
 /**
  * 
  * @author tb
@@ -26,10 +24,6 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 	
 	private TestFileDao testFileDao;
 
-	public TestFileDBDetailPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
-		super(instanceName, parent, box, followBox);
-	}
-	
 	public TestFileDBDetailPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox,Map<String, Object> parameters) {
 		super(instanceName, parent, box, followBox,parameters);
 	}

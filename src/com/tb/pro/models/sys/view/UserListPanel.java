@@ -6,6 +6,7 @@ import java.util.Map;
 
 import javax.swing.JTable;
 
+import com.google.common.collect.Maps;
 import com.tb.pro.main.common.BaseListPanel;
 import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
@@ -111,7 +112,9 @@ public class UserListPanel extends BaseListPanel{
 			@Override
 			protected ComponentsInfo updateButtonClick(String id) {
 				
-				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("UserFormPanel", UserFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel);
+				Map<String, Object> parameters = Maps.newHashMap();
+				parameters.put("id", id);
+				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("UserFormPanel", UserFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel,parameters);
 				
 				if (componentsInfo != null) {
 					dialogOpen("修改", 510, 500, componentsInfo);
