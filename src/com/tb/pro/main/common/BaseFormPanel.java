@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
@@ -13,8 +12,6 @@ import javax.swing.JButton;
 
 import org.apache.commons.lang3.StringUtils;
 
-import com.tb.pro.main.TestFileDBDetailPanel;
-import com.tb.pro.main.TestFileDBFormPanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
 import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.IdGenUtils;

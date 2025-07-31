@@ -1,12 +1,12 @@
-package com.tb.pro.main;
+package com.tb.pro.models.sys.view;
 
 import java.sql.SQLException;
 import java.util.Map;
 
 import com.tb.pro.main.common.BaseFormPanel;
 import com.tb.pro.main.common.BasePanel;
-import com.tb.pro.main.dao.OfficeDao;
 import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.models.sys.dao.OfficeDao;
 
 /**
  * 机构表单

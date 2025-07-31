@@ -1,4 +1,4 @@
-package com.tb.pro.main;
+package com.tb.pro.models.testFileDB.view;
 
 import java.util.List;
 import java.util.Map;
@@ -9,9 +9,9 @@ import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult
 import com.google.common.collect.Lists;
 import com.tb.pro.main.common.BaseDetailPanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
-import com.tb.pro.main.dao.TestFileDao;
 import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.main.entity.ComponentsSimpleInfo;
+import com.tb.pro.models.testFileDB.dao.TestFileDao;
 import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
 

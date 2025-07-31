@@ -1,4 +1,4 @@
-package com.tb.pro.main.dao;
+package com.tb.pro.models.sys.dao;
 
 import java.sql.SQLException;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.tb.pro.main;
+package com.tb.pro.models.sys.view;
 
 import java.sql.SQLException;
 import java.util.Map;
@@ -6,8 +6,8 @@ import java.util.Map;
 import com.tb.pro.common.Constant;
 import com.tb.pro.main.common.BaseFormPanel;
 import com.tb.pro.main.common.BasePanel;
-import com.tb.pro.main.dao.UserDao;
 import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.models.sys.dao.UserDao;
 
 /**
  * 用户表单

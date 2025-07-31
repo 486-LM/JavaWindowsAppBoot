@@ -1,21 +1,18 @@
-package com.tb.pro.main;
+package com.tb.pro.models.sys.view;
 
 import java.awt.BorderLayout;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 
 import javax.swing.JTable;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import com.tb.pro.main.common.BaseListPanel;
 import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
 import com.tb.pro.main.common.BaseTablePanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
-import com.tb.pro.main.dao.UserDao;
 import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.models.sys.dao.UserDao;
 import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
 

@@ -1,12 +1,12 @@
-package com.tb.pro.main;
+package com.tb.pro.models.testFileDB.view;
 
 import java.util.Map;
 
 import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 import com.tb.pro.main.common.BaseFormPanel;
 import com.tb.pro.main.common.BasePanel;
-import com.tb.pro.main.dao.TestFileDao;
 import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.models.testFileDB.dao.TestFileDao;
 import com.tb.pro.utils.LogUtils;
 
 /**

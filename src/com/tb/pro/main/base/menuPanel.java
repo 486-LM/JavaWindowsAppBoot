@@ -7,14 +7,9 @@ import javax.swing.BoxLayout;
 import javax.swing.JScrollPane;
 import javax.swing.JTree;
 
-import com.tb.pro.Main;
-import com.tb.pro.main.OfficeListPanel;
-import com.tb.pro.main.TestFileDBListPanel;
-import com.tb.pro.main.UserListPanel;
 import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
 import com.tb.pro.main.entity.ComponentsInfo;
-import com.tb.pro.main.sys.MainViewPanel;
 import com.tb.pro.utils.JTreeBean;
 import com.tb.pro.utils.JTreeUtils;
 

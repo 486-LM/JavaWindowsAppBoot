@@ -1,4 +1,4 @@
-package com.tb.pro.main;
+package com.tb.pro.models.sys.view;
 
 import java.awt.BorderLayout;
 import java.util.List;
@@ -11,8 +11,8 @@ import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
 import com.tb.pro.main.common.BaseTablePanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
-import com.tb.pro.main.dao.OfficeDao;
 import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.models.sys.dao.OfficeDao;
 import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
 
