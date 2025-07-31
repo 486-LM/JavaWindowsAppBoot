@@ -1,6 +1,7 @@
 package com.tb.pro.main.common;
 
-import java.util.Map;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -10,13 +11,14 @@ public abstract class BaseQueryPanel extends BasePanel{
 
 	private boolean showAddButton;
 
-	public BaseQueryPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public BaseQueryPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 	
 	@Override
 	protected void init() {
 		super.init();
+		//jPanel.setPreferredSize(new Dimension(width, height));
 		showAddButton = true;
 	}
 
@@ -31,6 +33,8 @@ public abstract class BaseQueryPanel extends BasePanel{
 		if (showAddButton) {
 
 			addNormalButtonFieldComponent("add", "添加");
+			
+		}else {
 			
 		}
 	}

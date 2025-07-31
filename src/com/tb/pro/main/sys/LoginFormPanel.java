@@ -18,7 +18,7 @@ import com.tb.pro.main.entity.ComponentsInfo;
  */
 public class LoginFormPanel extends BaseFormPanel{
 
-	public LoginFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public LoginFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 	

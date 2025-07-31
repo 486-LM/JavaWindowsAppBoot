@@ -1,15 +1,17 @@
 package com.tb.pro.main;
 
-import java.awt.Dimension;
 import java.util.List;
 import java.util.Map;
 
 import javax.swing.JTable;
 
 import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
+import com.google.common.collect.Lists;
 import com.tb.pro.main.common.BaseDetailPanel;
+import com.tb.pro.main.common.enums.EnumsComponentsType;
 import com.tb.pro.main.dao.TestFileDao;
 import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.main.entity.ComponentsSimpleInfo;
 import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
 
@@ -22,12 +24,14 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 	
 	private TestFileDao testFileDao;
 
-	public TestFileDBDetailPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public TestFileDBDetailPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 
 	@Override
 	protected void init() {
+		width = 500;
+		height = 500;
 		testFileDao = new TestFileDao();
 		super.init();
 	}
@@ -35,9 +39,17 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 	@Override 
 	protected void addCompont() {
 		
-		addTextFieldComponent("name", "名称");
-		addTextFieldComponent("sort", "排序");
-		addTextFieldComponent("id", "id");
+		List<List<ComponentsSimpleInfo>> items = Lists.newArrayList();
+		items.add(Lists.newArrayList(
+				ComponentsSimpleInfo.init("name", "名称",EnumsComponentsType.TextLabel)
+				,ComponentsSimpleInfo.init("sort", "排序",EnumsComponentsType.TextLabel)
+				));
+		items.add(Lists.newArrayList(
+				null
+				,ComponentsSimpleInfo.init("id", "id",EnumsComponentsType.TextLabel)
+				));
+		
+		addOwnDefinedComponentLines(items);
 		
 		//LogUtils.log("name="+getValue("name"), this.getClass());
 		
@@ -53,11 +65,11 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		dataList.addAll(dataList);
 		JTable jTable = JTableUtils.getTable(new Object[] {"id","名称","排序","名称","排序","名称","排序","名称","排序","名称","排序"}, new String[] {"id","name","sort","name","sort","name","sort","name","sort","name","sort"}
 		, 0, dataList);
-		jTable.setSize(new Dimension(0, 200));
+		jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 		
 		addTableComponent("detailTable", jTable);
 		
-		addFileButtonFieldComponent("fileButton", "文件");
+		//addFileButtonFieldComponent("fileButton", "文件");
 		
 		addNormalButtonFieldComponent("normalButton", "按钮");
 		
@@ -85,75 +97,5 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		LogUtils.log("buttonClick-->name："+name+"，value："+value, this.getClass());
 	}
 
-	/*
-	private BaseTablePanel getTablePannel() {
-		
-		return new BaseTablePanel(this) {
-
-			@Override
-			protected JTable getDataTable() {
-				
-				String name = (String) getListPanel().getParamenters("name");
-				
-				TbToolsCommonResult<List<Map<String, Object>>> datasResult = testFileDao.findList(name);
-				if (!datasResult.isSuccess()) {
-					LogUtils.error("获取文件数据库测试数据列表失败："+datasResult.getMessage(), this.getClass(),datasResult.getE());
-					return null;
-				}
-				JTable table = JTableUtils.getTable(new Object[] {"id","名称","排序"}, new String[] {"id","name","sort"},0, datasResult.getData());
-				
-				return table;
-				
-			}
-
-
-
-			@Override
-			protected boolean deleteData(String id) {
-		        showMessage("删除id："+id);
-		        testFileDao.delete(id);
-				return true;
-			}
-			
-			@Override
-			protected BasePanel updateButtonClick(String id,BasePanel updateFormPanel) {
-				
-				if (updateFormPanel == null) {
-					
-					updateFormPanel = new TestFileDBFormPanel(TestFileDBDetailPanel.this);
-					
-				}
-				updateFormPanel.setParamenters("id", id);
-				boolean refreshData = ((TestFileDBFormPanel)updateFormPanel).refreshData();
-				if (!refreshData) {//刷新失败
-					showMessage("数据刷新失败");
-					return null;
-				}
-				dialogOpen("修改机构", 510, 500, updateFormPanel);
-				
-				return updateFormPanel;
-			}
-
-			@Override
-			protected BasePanel detailButtonClick(String id, BasePanel detailPanel) {
-				
-				if (detailPanel == null) {
-					
-					detailPanel = new TestFileDBDetailPanel(TestFileDBDetailPanel.this);
-					
-				}
-				detailPanel.setParamenters("id", id);
-				boolean refreshData = ((TestFileDBDetailPanel)detailPanel).refreshData();
-				if (!refreshData) {//刷新失败
-					showMessage("详情查看失败");
-					return null;
-				}
-				dialogOpen("修改机构", 510, 500, detailPanel);
-				
-				return detailPanel;
-			}
-		};
-	}
-
-		*/
+	
 }

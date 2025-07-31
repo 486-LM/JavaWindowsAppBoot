@@ -6,11 +6,15 @@ public class Constant {
 	
 	public static class DB{
 
-		//设置数据库类型 mysql/fileDB
-		public static final EnumsDataBaseModel DB_TYPE = EnumsDataBaseModel.FileDB;
+		//设置数据库类型 mysql/pg
+		public static final EnumsDataBaseModel DB_TYPE = EnumsDataBaseModel.NONE;
 		
-		public static boolean beFileDB() {
-			return EnumsDataBaseModel.FileDB.compareTo(DB_TYPE) == 0;
+		/**
+		 * 是否启用文件数据库，文件数据库与db数据库可以同时使用
+		 * @return
+		 */
+		public static boolean useFileDB() {
+			return true;
 		}
 		/**
 		 * 文件数据配置信息

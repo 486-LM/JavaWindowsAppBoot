@@ -1,13 +1,14 @@
 package com.tb.pro.main;
 
+import java.awt.BorderLayout;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.JPanel;
 import javax.swing.JTable;
 
 import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 import com.tb.pro.main.common.BaseListPanel;
+import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
 import com.tb.pro.main.common.BaseTablePanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
@@ -26,7 +27,7 @@ public class TestFileDBListPanel extends BaseListPanel{
 	private TestFileDao testFileDao;
 	BaseListPanel _this = this;
 
-	public TestFileDBListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public TestFileDBListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 	
@@ -45,14 +46,21 @@ public class TestFileDBListPanel extends BaseListPanel{
 			protected void addCompont() {
 				//添加需要查询的字段
 				this.addTextFieldComponent("name", "名称");
+				this.addTextFieldComponent("name2", "名称");
 				
 				super.addCompont();
 			}
 
 			@Override
 			protected void addButtonClick(String name, Object value) {
-				TestFileDBFormPanel testFileDBFormPanel = new TestFileDBFormPanel("TestFileDBFormPanel",_this.thisComponentsInfo,_this.subBoxBasePanel,false);
-				dialogOpen("添加", 500, 500, testFileDBFormPanel.thisComponentsInfo);
+				
+				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBFormPanel", TestFileDBFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel);
+				
+				if (componentsInfo != null) {
+					componentsInfo.getBasePanel().clearForm();
+					dialogOpen("添加", 510, 500, componentsInfo);
+					
+				}
 			}
 
 			@Override
@@ -67,6 +75,12 @@ public class TestFileDBListPanel extends BaseListPanel{
 	@Override
 	protected BaseTablePanel createTablePanel(String name,ComponentsInfo parent,ComponentsInfo box) {
 		return new BaseTablePanel(name,parent,box,false) {
+			
+			@Override
+			protected void init() {
+				super.init();
+				this.jPanel.setLayout(new BorderLayout());
+			}
 
 			@Override
 			protected JTable getDataTable(Map<String, Object> parameters) {
@@ -88,7 +102,7 @@ public class TestFileDBListPanel extends BaseListPanel{
 
 			@Override
 			protected boolean deleteData(String id) {
-		        showMessage("删除id："+id);
+		        LogUtils.log(this.thisComponentsInfo,"删除id："+id,this.getClass());
 		        testFileDao.delete(id);
 				return true;
 			}
@@ -96,50 +110,32 @@ public class TestFileDBListPanel extends BaseListPanel{
 			@Override
 			protected ComponentsInfo updateButtonClick(String id) {
 				
-				/*
-				updateFormPanel.getBasePanel().setParamenters("id", id);
+				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBFormPanel", TestFileDBFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel);
 				
-				boolean refreshData = ((TestFileDBFormPanel)updateFormPanel.getBasePanel()).refreshData();
-				if (!refreshData) {//刷新失败
-					showMessage("数据刷新失败");
+				if (componentsInfo != null) {
+					componentsInfo.getBasePanel().refreshData(id);
+					dialogOpen("修改", 510, 500, componentsInfo);
+					
+					return componentsInfo;
+				}else {
 					return null;
 				}
-				dialogOpen("修改机构", 510, 500, updateFormPanel);
-				
-				return updateFormPanel;
-				*/
-				return null;
 			}
 
 			@Override
 			protected ComponentsInfo detailButtonClick(String id) {
 				
-				TestFileDBDetailPanel testFileDBDetailPanel;
+				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBDetailPanel", TestFileDBDetailPanel.class, EnumsComponentsType.BaseDetailPanel,_this.thisComponentsInfo, _this.subBoxBasePanel);
 				
-				ComponentsInfo testFileDBDetailPanelComponentsInfo = getComponent("TestFileDBDetailPanel", EnumsComponentsType.BaseDetailPanel, _this.subBoxBasePanel);
-				if (testFileDBDetailPanelComponentsInfo == null) {
-					//还没有构建，进行构建
-					testFileDBDetailPanel = new TestFileDBDetailPanel("TestFileDBDetailPanel", _this.thisComponentsInfo, _this.subBoxBasePanel, false);
-					testFileDBDetailPanelComponentsInfo = new ComponentsInfo("TestFileDBDetailPanel", "TestFileDBDetailPanel", EnumsComponentsType.BaseDetailPanel, testFileDBDetailPanel);
-					_this.addSubComponents(testFileDBDetailPanelComponentsInfo, false);
+				if (componentsInfo != null) {
+					componentsInfo.getBasePanel().refreshData(id);
+					dialogOpen("详情", 510, 500, componentsInfo);
+					
+					return componentsInfo;
 				}else {
-					testFileDBDetailPanel = (TestFileDBDetailPanel) testFileDBDetailPanelComponentsInfo.getBasePanel();
-				}
-				boolean refreshData = testFileDBDetailPanel.refreshData(id);
-				if (!refreshData) {//刷新失败
-					showMessage("详情查看失败");
 					return null;
 				}
-				dialogOpen("详情", 510, 500, testFileDBDetailPanelComponentsInfo);
-				
-				return testFileDBDetailPanelComponentsInfo;
 			}
-
-			@Override
-			public JPanel reloadData(Map<String, Object> parameters) {
-				return _this.reloadData(parameters);
-			}
-			
 		};
 	}
 	

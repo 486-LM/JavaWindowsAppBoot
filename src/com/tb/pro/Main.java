@@ -1,8 +1,6 @@
 package com.tb.pro;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Font;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.WindowAdapter;
@@ -10,7 +8,6 @@ import java.awt.event.WindowEvent;
 import java.util.Map;
 
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 
 import com.google.common.collect.Maps;
 import com.tb.pro.common.Constant;
@@ -23,7 +20,6 @@ import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.main.sys.FileDBInfoFormPanel;
 import com.tb.pro.main.sys.LogInfoPanel;
 import com.tb.pro.main.sys.LoginFormPanel;
-import com.tb.pro.utils.LogUtils;
 
 /**
  * 运行入口
@@ -99,21 +95,20 @@ public class Main extends JFrame{
 
 		loginFormPanel = new LoginFormPanel("loginFormPanel", thisComponentsInfo, thisComponentsInfo,false);
 		
-		if (Constant.DB.beFileDB()) {
-			//文件数据库模式，需要输入文件数据库的路径
+		if (Constant.DB.useFileDB()) {
+			//启用文件数据库，需要输入文件数据库的路径
 			FileDBInfoFormPanel fileDBInfoFormPanel = new FileDBInfoFormPanel("fileDBInfoFormPanel", thisComponentsInfo, thisComponentsInfo,false);
 			fileDBInfoFormPanel.dialog();
 			
-			loginFormPanel.loginSuccess = true;
-			
-		}else {
-			if (false) {
-				//显示登录界面
-				loginFormPanel.dialog();
-			}else {
-				loginFormPanel.loginSuccess = true;
-			}
 		}
+		
+		if (false) {
+			//显示登录界面
+			loginFormPanel.dialog();
+		}else {
+			loginFormPanel.loginSuccess = true;
+		}
+		
 
 		if (loginFormPanel.loginSuccess) {
 			

@@ -87,7 +87,7 @@ public class UserDao{
 		
 		return res.getData();
 	}
-	public int deleteUser(String id) throws SQLException{
+	public int deleteUser(String id){
 		
 		
 		StringBuffer sBuffer = new StringBuffer();

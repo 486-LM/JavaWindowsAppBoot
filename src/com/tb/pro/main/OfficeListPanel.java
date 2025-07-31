@@ -1,16 +1,20 @@
 package com.tb.pro.main;
 
+import java.awt.BorderLayout;
 import java.util.List;
 import java.util.Map;
 
 import javax.swing.JTable;
 
 import com.tb.pro.main.common.BaseListPanel;
+import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
 import com.tb.pro.main.common.BaseTablePanel;
+import com.tb.pro.main.common.enums.EnumsComponentsType;
 import com.tb.pro.main.dao.OfficeDao;
 import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.JTableUtils;
+import com.tb.pro.utils.LogUtils;
 
 /**
  * 机构列表
@@ -20,10 +24,10 @@ import com.tb.pro.utils.JTableUtils;
 public class OfficeListPanel extends BaseListPanel{
 	
 	private OfficeDao officeDao;
+	BaseListPanel _this = this;
 
-	public OfficeListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public OfficeListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
@@ -34,33 +38,47 @@ public class OfficeListPanel extends BaseListPanel{
 
 	@Override
 	protected BaseQueryPanel createQueryPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box) {
-		//query panel
-		return new BaseQueryPanel(instanceName,parent,box,true) {
+		BaseQueryPanel baseQueryPanel = new BaseQueryPanel(instanceName,parent,box,false) {
+			
+			@Override
+			protected void addCompont() {
+				//添加需要查询的字段
+				this.addTextFieldComponent("name", "名称");
+				this.addTextFieldComponent("name2", "名称");
+				
+				super.addCompont();
+			}
+
+			@Override
+			protected void addButtonClick(String name, Object value) {
+				
+				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("officeFormPanel", OfficeFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel);
+				
+				if (componentsInfo != null) {
+					componentsInfo.getBasePanel().clearForm();
+					dialogOpen("添加", 510, 500, componentsInfo);
 					
-					@Override
-					protected void addCompont() {
-						// TODO Auto-generated method stub
-						addTextFieldComponent("name", "机构名");
-					}
+				}
+			}
 
-					/*
-					@Override
-					protected BaseFormPanel addButtonClick(BaseFormPanel addFormPanel) {
-						
-						if (addFormPanel == null) {
-							addFormPanel = new OfficeFormPanel(OfficeListPanel.this);
-						}
-						dialogOpen("新增机构", 510, 500, addFormPanel);
-						
-						return addFormPanel;
-					}
-					*/
-				};
+			@Override
+			protected void queryButtonClick(String name, Object value) {
+				_this.reloadData(this.parameters);
+			}
+			
+		};
+		return baseQueryPanel;
 	}
-
+	
 	@Override
 	protected BaseTablePanel createTablePanel(String instanceName, ComponentsInfo parent, ComponentsInfo box) {
-		return new BaseTablePanel(instanceName,parent,box,true) {
+		return new BaseTablePanel(instanceName,parent,box,false) {
+			
+			@Override
+			protected void init() {
+				super.init();
+				this.jPanel.setLayout(new BorderLayout());
+			}
 
 			@Override
 			protected JTable getDataTable(Map<String, Object> parameters) {
@@ -68,8 +86,11 @@ public class OfficeListPanel extends BaseListPanel{
 				String name = getParamenters("name", parameters);
 				
 				List<Map<String, Object>> datas = officeDao.findList(name);
-				
-				JTable table = JTableUtils.getTable(new Object[] {"id","机构名","排序"}, new String[] {"id","name","sort"},0, datas, width, height);
+				if (datas == null) {
+					LogUtils.error("获取机构数据列表失败：", this.getClass());
+					return null;
+				}
+				JTable table = JTableUtils.getTable(new Object[] {"id","名称","排序"}, new String[] {"id","name","sort"},0, datas);
 				
 				return table;
 				
@@ -79,32 +100,32 @@ public class OfficeListPanel extends BaseListPanel{
 
 			@Override
 			protected boolean deleteData(String id) {
-		        showMessage("删除id："+id);
-				return false;
+		        LogUtils.log(this.thisComponentsInfo,"删除id："+id,this.getClass());
+		        officeDao.delete(id);
+				return true;
 			}
 			
-			/*
 			@Override
-			protected ComponentsInfo updateButtonClick(String id,ComponentsInfo updateFormPanel) {
+			protected ComponentsInfo updateButtonClick(String id) {
 				
-				if (updateFormPanel == null) {
+				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("officeFormPanel", OfficeFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel);
+				
+				if (componentsInfo != null) {
+					componentsInfo.getBasePanel().refreshData(id);
+					dialogOpen("修改", 510, 500, componentsInfo);
 					
-					updateFormPanel = new OfficeFormPanel("officeUpdateFormPanel");
-					
-				}
-				updateFormPanel.setParamenters("id", id);
-				boolean refreshData = ((OfficeFormPanel)updateFormPanel).refreshData();
-				if (!refreshData) {//刷新失败
-					showMessage("数据刷新失败");
+					return componentsInfo;
+				}else {
 					return null;
 				}
-				dialogOpen("修改机构", 510, 500, updateFormPanel);
-				
-				return updateFormPanel;
 			}
-			*/
+
+			@Override
+			protected ComponentsInfo detailButtonClick(String id) {
+				showMessage("懒得做，自己看TestFileDBListPanel.java的处理逻辑");
+				return null;
+			}
 		};
 	}
-	
 	
 }

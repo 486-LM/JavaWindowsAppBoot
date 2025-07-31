@@ -12,7 +12,7 @@ import com.tb.pro.main.entity.ComponentsInfo;
  */
 public class LeftPanel extends BasePanel{
 	
-	public LeftPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public LeftPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 		// TODO Auto-generated constructor stub
 	}

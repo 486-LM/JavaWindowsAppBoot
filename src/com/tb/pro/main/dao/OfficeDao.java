@@ -77,4 +77,18 @@ public class OfficeDao{
 		}
 		return res.getData();
 	}
+
+	public Integer delete(String id) {
+		
+		StringBuffer sBuffer = new StringBuffer();
+		
+		sBuffer.append("delete from sys_office where id = ?");
+		
+		TbToolsCommonResult<Integer> res = dbBuildImpl.getupdate(sBuffer.toString(),id);
+		if (!res.isSuccess()) {
+			throw new RuntimeException(res.getMessage());
+		}
+		return res.getData();
+		
+	}
 }

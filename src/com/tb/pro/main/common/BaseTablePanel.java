@@ -1,7 +1,7 @@
 package com.tb.pro.main.common;
 
-import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -24,7 +24,7 @@ import com.tb.pro.utils.LogUtils;
 
 public abstract class BaseTablePanel extends BasePanel{
 	
-	public BaseTablePanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public BaseTablePanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 	//右键点击显示的按钮，1-详情，2-修改，3-删除
@@ -32,15 +32,11 @@ public abstract class BaseTablePanel extends BasePanel{
 
 	@Override
 	protected void init() {
+		width = parent.getBasePanel().width;
+		height = 400;
 		super.init();
-
-		BasePanel parentPanel = parent.getBasePanel();
-
-		this.width = parentPanel.jPanel.getWidth();
-		
-		jPanel.setVisible(true);
-		jPanel.setSize(width, 400);
-		jPanel.setLayout(new BorderLayout());
+		//jPanel.setPreferredSize(new Dimension(width, height));
+		jPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 
 		showButtons = new ArrayList<>();
 		showButtons.add("1");
@@ -111,16 +107,21 @@ public abstract class BaseTablePanel extends BasePanel{
 		}
 		
 		int tableHeight = jTable.getHeight();
+		int tableWidth = jTable.getWidth();
 		if (tableHeight <= 10) {
 			tableHeight = 200;
 		}
 		
+		LogUtils.log(thisComponentsInfo,"tableWidth："+tableWidth+"，tableHeight："+tableHeight, this.getClass());
+		
 		//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // 关闭自动调整
-		jTable.setPreferredScrollableViewportSize(new Dimension(width-30,tableHeight)); 
+		jTable.setPreferredScrollableViewportSize(new Dimension(width,height)); 
 		ComponentsInfo componentsInfo = getComponent("jTable", EnumsComponentsType.Table);
 		if (componentsInfo != null) {
 			//重置为新的pannel
 			componentsInfo.setThisObject(jTable);
+			//新的table，需要重新设置监听
+			addListener();
 		}else {
 			addSubComponents(new ComponentsInfo("jTable", "jTable", EnumsComponentsType.Table, jTable),false);
 		}
@@ -131,11 +132,11 @@ public abstract class BaseTablePanel extends BasePanel{
 			jScrollPane = (JScrollPane) jScrollPaneComponentsInfo.getComponent();
 		}else {
 			addSubComponents(new ComponentsInfo("jScrollPane", "jScrollPane", EnumsComponentsType.scrollpanel, jScrollPane),false);
-			jPanel.add(jScrollPane,BorderLayout.CENTER);
+			jPanel.add(jScrollPane);
 		}
 		
 		jScrollPane.setViewportView(jTable);
-		
+		jScrollPane.repaint();
 	}
 	
 	@Override

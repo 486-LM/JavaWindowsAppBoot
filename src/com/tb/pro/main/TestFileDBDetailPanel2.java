@@ -21,7 +21,7 @@ public class TestFileDBDetailPanel2 extends BaseDetailPanel{
 
 	private TestFileDao testFileDao;
 
-	public TestFileDBDetailPanel2(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public TestFileDBDetailPanel2(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 	

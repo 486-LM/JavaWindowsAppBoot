@@ -10,7 +10,7 @@ import com.tb.pro.main.entity.ComponentsInfo;
  */
 public class BottomPanel extends BasePanel{
 	
-	public BottomPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public BottomPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 

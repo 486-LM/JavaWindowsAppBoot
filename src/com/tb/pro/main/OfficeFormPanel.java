@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.util.Map;
 
 import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.dao.OfficeDao;
 import com.tb.pro.main.entity.ComponentsInfo;
 
@@ -16,7 +17,7 @@ public class OfficeFormPanel extends BaseFormPanel{
 	
 	private OfficeDao officeDao;
 
-	public OfficeFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public OfficeFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 
@@ -27,11 +28,17 @@ public class OfficeFormPanel extends BaseFormPanel{
 	}
 	
 	@Override
-	protected void addCompont() {
-		
-		addTextFieldComponent("name", "机构名");
-		addTextFieldComponent("sort", "排序");
-		
+	protected BasePanel getForm(String name, ComponentsInfo parent, ComponentsInfo box) {
+		BasePanel basePanel = new BasePanel(name,parent,box,true) {
+
+			@Override
+			protected void addCompont() {
+				this.addTextFieldComponent("name", "机构名");
+				this.addTextFieldComponent("sort", "排序");
+			}
+			
+		};
+		return basePanel;
 	}
 
 	@Override

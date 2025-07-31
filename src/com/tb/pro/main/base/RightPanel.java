@@ -3,12 +3,11 @@ package com.tb.pro.main.base;
 import java.awt.CardLayout;
 import java.util.List;
 
-import javax.swing.JPanel;
-
 import org.apache.commons.lang3.StringUtils;
 
-import com.tb.pro.Main;
+import com.tb.pro.main.OfficeListPanel;
 import com.tb.pro.main.TestFileDBListPanel;
+import com.tb.pro.main.UserListPanel;
 import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
 import com.tb.pro.main.entity.ComponentsInfo;
@@ -22,7 +21,7 @@ import com.tb.pro.utils.LogUtils;
  */
 public class RightPanel extends BasePanel{
 
-	public RightPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public RightPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 		// TODO Auto-generated constructor stub
 	}
@@ -39,8 +38,8 @@ public class RightPanel extends BasePanel{
 
 		//将面板加入到右侧内容面板中
 		addSubComponents(new MainViewPanel("MainViewPanel",thisComponentsInfo,thisComponentsInfo,false).thisComponentsInfo,true);
-		//rightPanel.addSubComponents(new UserListPanel("UserListPanel",rightPanel.thisComponentsInfo,rightPanel.thisComponentsInfo).thisComponentsInfo,true);
-		//rightPanel.addSubComponents(new OfficeListPanel("OfficeListPanel",rightPanel.thisComponentsInfo,rightPanel.thisComponentsInfo).thisComponentsInfo,true);
+		addSubComponents(new UserListPanel("UserListPanel",thisComponentsInfo,thisComponentsInfo,false).thisComponentsInfo,true);
+		addSubComponents(new OfficeListPanel("OfficeListPanel",thisComponentsInfo,thisComponentsInfo,false).thisComponentsInfo,true);
 		addSubComponents(new TestFileDBListPanel("TestFileDBListPanel",thisComponentsInfo,thisComponentsInfo,false).thisComponentsInfo,true);
 
 		jPanel.repaint();
@@ -54,6 +53,11 @@ public class RightPanel extends BasePanel{
 			enumsComponentsType = EnumsComponentsType.BasePanel;
 		}
 		ComponentsInfo tcomponentsInfo = getComponent(instanceName,enumsComponentsType,subBoxBasePanel);
+		if (tcomponentsInfo == null) {
+			LogUtils.log(thisComponentsInfo, "未找到该数据面板："+instanceName, this.getClass());
+			showMessage("未找到该数据面板："+instanceName);
+			return;
+		}
 		LogUtils.log(tcomponentsInfo,"切换数据面板", this.getClass());
 		
 		if (StringUtils.isBlank(instanceName)) {

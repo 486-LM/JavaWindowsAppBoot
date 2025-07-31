@@ -9,6 +9,7 @@ import com.tb.pro.Main;
 import com.tb.pro.main.common.BaseDialog;
 import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.main.sys.LogInfoPanel;
 
 public class LogUtils {
 
@@ -54,7 +55,10 @@ public class LogUtils {
 	public static void log(String msg,Class<?> class1,Throwable e) {
 
 		System.out.println(msg);
-		Main.getMain().logInfoPanel.addLog(msg, Color.black);//.addLog(msg,Color.black);
+		LogInfoPanel logInfoPanel = Main.getMain().logInfoPanel;
+		if (logInfoPanel != null) {
+			logInfoPanel.addLog(msg, Color.black);//.addLog(msg,Color.black);
+		}
 		if (e != null) {
 			e.printStackTrace();
 		}

@@ -25,7 +25,7 @@ import com.tb.pro.utils.JTreeUtils;
  */
 public class menuPanel extends BasePanel{
 
-	public menuPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public menuPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 
@@ -37,6 +37,10 @@ public class menuPanel extends BasePanel{
 		//正常mysql数据库示例
 		jTreeUtils
 		.putItem("首页", "MainViewPanel", null)
+		.putItem("文件数据库测试", "", "",  
+				new JTreeUtils()
+				.putItem("列表测试","TestFileDBListPanel", null)
+				.getJTreeBeans())
 		.putItem("系统管理", "sysmanager", ""
 				, new JTreeUtils()
 				.putItem("用户管理", "UserListPanel", null)
@@ -47,10 +51,8 @@ public class menuPanel extends BasePanel{
 				.putItem("商品列表", "goodsList", "", null)
 				.putItem("商品分类", "goodsCategory", "", null)
 				.getJTreeBeans())
-		.putItem("文件数据库测试", "", "",  
-				new JTreeUtils()
-				.putItem("列表测试","TestFileDBListPanel", null)
-				.getJTreeBeans());
+		
+		;
 
 		
 		//============菜单配置 end==============================

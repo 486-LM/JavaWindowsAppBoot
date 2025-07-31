@@ -21,7 +21,7 @@ import com.tb.pro.main.entity.ComponentsInfo;
  */
 public class MainViewPanel extends BasePanel{
 
-	public MainViewPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public MainViewPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 
@@ -39,7 +39,7 @@ public class MainViewPanel extends BasePanel{
 		
 		bl1.setFont(new Font("宋体",Font.BOLD,15));
 		bl1.setForeground(Color.gray);
-		bl1.setPreferredSize(new Dimension(100, 25));
+		//bl1.setPreferredSize(new Dimension(100, 25));
 		Border border = BorderFactory.createEtchedBorder();
 		bl1.setBorder(border);
 		bl1.setHorizontalAlignment(SwingConstants.CENTER);

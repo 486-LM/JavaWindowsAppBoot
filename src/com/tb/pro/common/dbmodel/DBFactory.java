@@ -8,7 +8,7 @@ import com.tb.pro.utils.LogUtils;
 public class DBFactory {
 
 	/**
-	 * 文件库和数据库查询上区别很大，要做无缝兼容很麻烦，所以只是做了demo来看看，实际用的时候选择用其中一套，把另一套的demo的panel去了
+	 * 数据库
 	 * @return
 	 */
 	public static DBBuildImpl init() {

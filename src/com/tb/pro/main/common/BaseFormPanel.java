@@ -2,7 +2,9 @@ package com.tb.pro.main.common;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
@@ -11,6 +13,8 @@ import javax.swing.JButton;
 
 import org.apache.commons.lang3.StringUtils;
 
+import com.tb.pro.main.TestFileDBDetailPanel;
+import com.tb.pro.main.TestFileDBFormPanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
 import com.tb.pro.main.entity.ComponentsInfo;
 import com.tb.pro.utils.IdGenUtils;
@@ -19,7 +23,7 @@ import com.tb.pro.utils.LogUtils;
 
 public class BaseFormPanel extends BasePanel{
 	
-	public BaseFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public BaseFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 
@@ -27,8 +31,8 @@ public class BaseFormPanel extends BasePanel{
 	protected void init() {
 		//默认的初始化
 		super.init();
-		getPanel().setLayout(new BorderLayout());
-		getPanel().setVisible(true);
+		this.jPanel.setLayout(new BorderLayout());
+		//this.jPanel.setPreferredSize(new Dimension(width, height));
 	}
 	
 	@Override
@@ -37,12 +41,17 @@ public class BaseFormPanel extends BasePanel{
 		BaseFormPanel _this = this;
 		
 		BasePanel formPanel = getForm("formPanel", thisComponentsInfo, subBoxBasePanel);
+		formPanel.jPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 		
 		BasePanel buttonPanel = new BasePanel("saveButtonPanel",thisComponentsInfo,subBoxBasePanel,true) {
 			
 			@Override
 			protected void init() {
-				jPanel.setLayout(new FlowLayout(1));
+				this.width = this.parent.getBasePanel().width;
+				this.height = 50;
+				super.init();
+				this.jPanel.setMaximumSize(new Dimension(this.width, this.height));
+				this.jPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 			}
 			
 			@Override
@@ -106,6 +115,10 @@ public class BaseFormPanel extends BasePanel{
 				if (res != null) {
 					if (res>0) {
 						showMessage("修改数据成功");
+						if (boxBasePanel.getEnumsComponentsType().compareTo(EnumsComponentsType.BaseListPanel) == 0) {
+							//关联了列表
+							boxBasePanel.getBasePanel().reloadData(null);
+						}
 					}else{
 						showMessage("修改数据失败");
 					};

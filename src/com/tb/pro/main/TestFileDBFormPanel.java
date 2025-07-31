@@ -18,7 +18,7 @@ public class TestFileDBFormPanel extends BaseFormPanel{
 	
 	private TestFileDao testFileDao;
 
-	public TestFileDBFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public TestFileDBFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 	
@@ -36,6 +36,7 @@ public class TestFileDBFormPanel extends BaseFormPanel{
 			protected void addCompont() {
 				this.addTextFieldComponent("name", "名称");
 				this.addTextFieldComponent("sort", "排序");
+				this.addTextFieldComponent("sort2", "排序");
 			}
 			
 		};
@@ -74,6 +75,5 @@ public class TestFileDBFormPanel extends BaseFormPanel{
 		}
 		return bean.getData();
 	}
-
 	
 }

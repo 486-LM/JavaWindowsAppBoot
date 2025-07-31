@@ -5,6 +5,7 @@ import java.util.Map;
 
 import com.tb.pro.common.Constant;
 import com.tb.pro.main.common.BaseFormPanel;
+import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.dao.UserDao;
 import com.tb.pro.main.entity.ComponentsInfo;
 
@@ -17,7 +18,7 @@ public class UserFormPanel extends BaseFormPanel{
 
 	private UserDao userDao;
 
-	public UserFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public UserFormPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 	}
 
@@ -27,14 +28,19 @@ public class UserFormPanel extends BaseFormPanel{
 		super.init();
 	}
 	
+
 	@Override
-	protected void addCompont() {
-		
-		//添加表单需要显示的字段
-		addTextFieldComponent("name", "姓名");
-		addTextFieldComponent("login_name", "登录名");
-		//addTextFieldComponent(Constant.LOGIN_PWD_CLOUMNNAME, "登录密码","******");
-		
+	protected BasePanel getForm(String name, ComponentsInfo parent, ComponentsInfo box) {
+		BasePanel basePanel = new BasePanel(name,parent,box,true) {
+
+			@Override
+			protected void addCompont() {
+				addTextFieldComponent("name", "姓名");
+				addTextFieldComponent("login_name", "登录名");
+			}
+			
+		};
+		return basePanel;
 	}
 
 	@Override

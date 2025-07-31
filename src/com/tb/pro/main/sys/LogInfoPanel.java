@@ -14,19 +14,17 @@ import com.tb.pro.main.entity.ComponentsInfo;
  *
  */
 public class LogInfoPanel extends BaseDetailPanel{
-	
-	
-	
 
-	public LogInfoPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public LogInfoPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
-		// TODO Auto-generated constructor stub
 	}
 
 
 
 	@Override
 	protected void init() {
+		width = 480;
+		height = 750;
 		super.init();
 	}
 
@@ -43,7 +41,7 @@ public class LogInfoPanel extends BaseDetailPanel{
 	}
 	
 	public void dialog() {
-		dialogOpen("日志面板", 480, 750, thisComponentsInfo,true,false);
+		dialogOpen("日志面板", width, height, thisComponentsInfo,true,false);
 	}
 
 	@Override

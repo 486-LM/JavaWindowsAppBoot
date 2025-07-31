@@ -18,7 +18,7 @@ import com.tb.pro.utils.JButtonUtils;
  */
 public class TopPanel extends BasePanel{
 	
-	public TopPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public TopPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 		// TODO Auto-generated constructor stub
 	}

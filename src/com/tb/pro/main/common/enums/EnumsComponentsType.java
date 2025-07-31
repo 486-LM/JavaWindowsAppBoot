@@ -11,6 +11,7 @@ public enum EnumsComponentsType {
 	Label("label","标签"),
 	ButtonNormal("buttonNormal","普通按钮"),
 	ButtonFile("buttonFile","文件按钮"),
+	ButtonFileLabel("ButtonFileLabel","文件按钮标签组"),
 	Table("table","表格"),
 	Tree("tree","树"),
 	scrollpanel("scrollpanel","滚动条"),

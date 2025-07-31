@@ -16,7 +16,7 @@ import com.tb.pro.utils.LogUtils;
  */
 public class BaseListPanel extends BasePanel{
 
-	public BaseListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, boolean followBox) {
+	public BaseListPanel(String instanceName, ComponentsInfo parent, ComponentsInfo box, Boolean followBox) {
 		super(instanceName, parent, box, followBox);
 		// TODO Auto-generated constructor stub
 	}
