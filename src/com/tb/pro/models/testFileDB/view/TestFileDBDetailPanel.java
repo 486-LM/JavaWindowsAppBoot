@@ -63,8 +63,8 @@ public class TestFileDBDetailPanel extends BaseDetailPanel{
 		}
 		List<Map<String, Object>> dataList = bean.getData();
 		dataList.addAll(dataList);
-		JTable jTable = JTableUtils.getTable(new Object[] {"id","名称","排序","名称","排序","名称","排序","名称","排序","名称","排序"}, new String[] {"id","name","sort","name","sort","name","sort","name","sort","name","sort"}
-		, 0, dataList);
+		JTable jTable = JTableUtils.getTable(new Object[] {"id","名称","排序"}, new String[] {"id","name","sort"}
+		, 0, dataList,3);
 		jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 		
 		addTableComponent("detailTable", jTable);

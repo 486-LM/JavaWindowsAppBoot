@@ -94,7 +94,7 @@ public class TestFileDBListPanel extends BaseListPanel{
 					return null;
 				}
 				JTable table = JTableUtils.getTable(new Object[] {"id","名称","排序"}, new String[] {"id","name","sort"},0, datasResult.getData());
-				
+				//table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 				return table;
 				
 			}
