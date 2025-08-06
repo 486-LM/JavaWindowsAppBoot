@@ -433,17 +433,6 @@ public abstract class BasePanel extends BaseDialog{
 		BasePanel basePanel = getTextFieldComponentItem(name, labelName,thisComponentsInfo,subBoxBasePanel);
 		addSubComponents(basePanel.thisComponentsInfo,true);
 	}
-	
-	/**
-	 * 添加输入框
-	 * @param name 查询字段名
-	 * @param labelName label显示字符串
-	 */
-	protected void addTableComponent(String name,JTable jTable) {
-		
-		BaseTablePanel baseTablePanel = getTableComponentItem(name, jTable,thisComponentsInfo,subBoxBasePanel);
-		addSubComponents(baseTablePanel.thisComponentsInfo,true);
-	}
 
 	/**
 	 * 文件按钮
@@ -506,30 +495,6 @@ public abstract class BasePanel extends BaseDialog{
 				jPanel.repaint();
 			}
 		};
-		
-		return itemPanel;
-		
-	}
-	
-	/**
-	 * 添加表格
-	 * @param name 组件名
-	 * @param tableData 表格数据
-	 */
-	private BaseTablePanel getTableComponentItem(String name,JTable jTable,ComponentsInfo parent,ComponentsInfo box) {
-		
-		BaseTablePanel itemPanel = new BaseTablePanel(name,parent,box,true) {
-			
-			@Override
-			protected JTable getDataTable(Map<String, Object> parameters) {
-				//jTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-				return jTable;
-			}
-			
-		};
-		
-		//构建一下panel，不然会无限构建
-		itemPanel.getPanel();
 		
 		return itemPanel;
 		

@@ -4,19 +4,26 @@ import java.awt.BorderLayout;
 import java.util.List;
 import java.util.Map;
 
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
+
+import org.apache.commons.lang3.StringUtils;
 
 import com.coolsn.modules.tb.tbToolsCommonUtils.model.result.TbToolsCommonResult;
 import com.google.common.collect.Maps;
+import com.tb.pro.common.enums.EnumsCommonTableMenu;
 import com.tb.pro.main.common.BaseListPanel;
 import com.tb.pro.main.common.BasePanel;
 import com.tb.pro.main.common.BaseQueryPanel;
 import com.tb.pro.main.common.BaseTablePanel;
 import com.tb.pro.main.common.enums.EnumsComponentsType;
 import com.tb.pro.main.entity.ComponentsInfo;
+import com.tb.pro.main.entity.TableMenuEntity;
 import com.tb.pro.models.testFileDB.dao.TestFileDao;
 import com.tb.pro.utils.JTableUtils;
 import com.tb.pro.utils.LogUtils;
+
+import net.sf.json.JSONArray;
 
 /**
  * 机构列表
@@ -81,6 +88,8 @@ public class TestFileDBListPanel extends BaseListPanel{
 			protected void init() {
 				super.init();
 				this.jPanel.setLayout(new BorderLayout());
+				this.showButtons.addAll(this.commonButtons);
+				this.showButtons.add(TableMenuEntity.init("test", "测试自定义按钮", true));
 			}
 
 			@Override
@@ -99,45 +108,44 @@ public class TestFileDBListPanel extends BaseListPanel{
 				
 			}
 
-
-
 			@Override
-			protected boolean deleteData(String id) {
-		        LogUtils.log(this.thisComponentsInfo,"删除id："+id,this.getClass());
-		        testFileDao.delete(id);
-				return true;
+			protected void menuClick(String code,List<Object> dataList) {
+		        LogUtils.log(this.thisComponentsInfo,"点击："+code+"，数据："+JSONArray.fromObject(dataList),this.getClass());
+		        //id
+		        String id = dataList.get(0).toString();
+		        
+		        if (StringUtils.equals(code, EnumsCommonTableMenu.DELETE.code)) {
+					//删除
+		        	int c = JOptionPane.showConfirmDialog(null, "确定删除吗？");
+                	if (c == JOptionPane.OK_OPTION) {
+			        	testFileDao.delete(id);
+					}
+		        	
+				}else if (StringUtils.equals(code, EnumsCommonTableMenu.DETAIL.code)) {
+					//详情
+					Map<String, Object> parameters = Maps.newHashMap();
+					parameters.put("id", id);
+					ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBDetailPanel", TestFileDBDetailPanel.class, EnumsComponentsType.BaseDetailPanel,_this.thisComponentsInfo, _this.subBoxBasePanel,parameters);
+					
+					if (componentsInfo != null) {
+						dialogOpen("详情", 510, 500, componentsInfo);
+					}
+					
+				}else if (StringUtils.equals(code, EnumsCommonTableMenu.UPDATE.code)) {
+					//修改
+					Map<String, Object> parameters = Maps.newHashMap();
+					parameters.put("id",id);
+					ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBFormPanel", TestFileDBFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel,parameters);
+					
+					if (componentsInfo != null) {
+						dialogOpen("修改", 510, 500, componentsInfo);
+					}
+					
+				}else if (StringUtils.equals(code, "test")) {
+					showMessage("test clicked !");
+				}
 			}
 			
-			@Override
-			protected ComponentsInfo updateButtonClick(String id) {
-
-				Map<String, Object> parameters = Maps.newHashMap();
-				parameters.put("id", id);
-				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBFormPanel", TestFileDBFormPanel.class, EnumsComponentsType.BaseFormPanel,_this.thisComponentsInfo, _this.subBoxBasePanel,parameters);
-				
-				if (componentsInfo != null) {
-					dialogOpen("修改", 510, 500, componentsInfo);
-					
-					return componentsInfo;
-				}else {
-					return null;
-				}
-			}
-
-			@Override
-			protected ComponentsInfo detailButtonClick(String id) {
-				
-				Map<String, Object> parameters = Maps.newHashMap();
-				parameters.put("id", id);
-				ComponentsInfo componentsInfo = BasePanel.getComponentCreateIfNotExsit("TestFileDBDetailPanel", TestFileDBDetailPanel.class, EnumsComponentsType.BaseDetailPanel,_this.thisComponentsInfo, _this.subBoxBasePanel,parameters);
-				
-				if (componentsInfo != null) {
-					dialogOpen("详情", 510, 500, componentsInfo);
-					return componentsInfo;
-				}else {
-					return null;
-				}
-			}
 		};
 	}
 	
