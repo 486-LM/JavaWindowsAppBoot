@@ -17,6 +17,15 @@ public class LogUtils {
 		
 		BaseDialog.showMessage(msg);
 		
+		wrang(componentsInfo, msg, class1, e);
+	}
+	
+	public static void wrang(String msg,Class<?> class1) {
+		wrang(null, msg, class1, null);
+	}
+	
+	public static void wrang(ComponentsInfo componentsInfo,String msg,Class<?> class1,Throwable e) {
+		
 		if (componentsInfo != null) {
 			String instanceName = BasePanel.getInstaceName(componentsInfo);
 			String belongTo = BasePanel.getInstaceName(componentsInfo.getParent());

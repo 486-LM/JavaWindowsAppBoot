@@ -16,7 +16,7 @@ public class DBFactory {
 			return new JdbcBuild() {
 			};
 		}else {
-			LogUtils.log("未找到合适的数据库模式，请检查Constant.DB.DB_TYPE的配置", DBFactory.class);
+			LogUtils.wrang("未找到合适的数据库模式，请检查Constant.DB.DB_TYPE的配置", DBFactory.class);
 		}
 		
 		return null;
